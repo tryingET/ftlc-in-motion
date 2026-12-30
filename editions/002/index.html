@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Edition 002 / After FTLC 0.5.5 through 0.5.6">
+<title>The file you want to fail | FTLC in Motion</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../kit/journal.css"><script defer src="../../kit/reader.js"></script>
+</head><body><a class="skip" href="#read">Skip to the journal</a>
+<header><a class="brand" href="../../index.html"><i aria-hidden="true"></i>FTLC <em>in Motion</em></a>
+<nav aria-label="Journal"><a href="../../archive/">Editions</a><a href="../../experiments/">Experiments</a><a href="../../people/">People</a><a href="../../join/">Write for us</a></nav></header>
+<main id="read"><div class="lead"><div class="tag">Independent field journal / editions 002</div>
+<h1>The file you want to fail</h1><p>Edition 002 / After FTLC 0.5.5 through 0.5.6</p></div>
+<p class="refs"><a href="#corrections">Corrections</a> / <a href="#contributions">Contributions</a></p>
+<p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-assisted research, writing and code. Nodecode ran the experiments after the capture. The film uses AI animation and synthetic narration.</p><p class="prose">The build passed. The program printed 7. Would you ship it?
+
+We rebuilt the same C++ program with FTLC 0.5.6. It still printed 7, but a different function printed it. In another file, a four-byte field had to fit in one byte. That build passed too. It should have failed.
+
+Two tests for a release: ask a working program which function ran, and keep a file you want to fail.</p>
+<h2>Since <a href="../001/">Edition 001</a> / 0.5.5</h2>
+<article><h3>0.5.6</h3><p class="prose">The release notes tell anyone exchanging string or vector iterators to rebuild the objects and libraries on both sides. Those iterators are now classes, not pointers. Need a pointer to a string’s characters? Use s.data(). Need an iterator to erase a vector element? Start at v.begin() and add the index. The reverse search in #32 is worth another try, too.
+
+Upstream also reports that a false or malformed static_assert outside a template is now an error. For a condition FTLC cannot evaluate, the notes describe a warning you can promote with -Werror=static-assert-unchecked. Our test of #410 found a case with no warning to promote.</p>
+<p><a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.6">Release</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">Pinned changes</a> / 2026-12-30T07:48:05Z</p>
+<details><summary>1 closed reports naming this release</summary><p><a href="https://github.com/rysana-os/ftlc/issues/853">#853</a></p></details></article>
+<h2>At the margins</h2><p>Capture: 2026-12-30T10:15:48Z to 2026-12-30T10:16:23Z.
+555 issue differences and 441 comment differences.
+Edition 001 did not capture every comment or all edit metadata. Absence does not mean new.</p><p>0 closed reports named multiple releases in this window;
+0 open reports had a matching reply. Neither group is counted above.
+A maintainer’s reply is not a verified fix.</p>
+<details><summary>What happened to earlier reports?</summary><p>Endpoint changes, not a reconstruction of every event.</p><p>Now closed (2): <a href="https://github.com/rysana-os/ftlc/issues/853">#853</a> <a href="https://github.com/rysana-os/ftlc/issues/984">#984</a></p></details>
+<p class="refs"><a href="changes.json">Full delta JSON</a> / <a href="../../journal/002/snapshot.json">Capture</a> /
+<a href="https://github.com/tryingET/ftlc-in-motion/blob/main/METHOD.md">Counting method</a></p>
+<h2>Still asking</h2><p class="prose">On the next FTLC release, will the nested four-byte field in packet.cpp (case 2) stop the build while the one-byte field (case 3) still passes? Compare the first diagnostic and exit status, first with default warnings and then with -Werror=static-assert-unchecked.</p><section id="corrections"><h2>Corrections</h2><p>No corrections recorded.</p></section>
+<section id="contributions"><h2>Contributions</h2><article class="card" id="card-a-different-door"><span class="tag">story</span>
+<h3>From the release desk: Two doors for seven</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-written. Nodecode designed and ran the C++20 comparisons.</p><p class="prose">Cover the first word of each line with your thumb.
+
+pointer 7
+cursor 7
+
+That’s what door(numbers.begin()) printed on 0.5.5 and 0.5.6, in that order. Both builds were quiet. Both read the first element of the same vector. The word under your thumb tells you which function got the job.
+
+We started with the maintainers’ instruction to rebuild. What could change even after a clean rebuild? For the vector, we gave two functions the same name. One takes an int pointer. The other is a template that reads through whatever we pass it. In the older release, begin() gave us a pointer. Both doors fit exactly, and the non-template won the tie. In the new release, begin() gave us a class object. The template took it directly. We called that door “cursor”.
+
+Replace begin() with data() and both versions print “pointer 7”. Try the string “789”, with a door for a character pointer, and the same pattern holds.
+
+Suppose only the pointer door counted deliveries. A test for 7 would pass while the count stopped climbing. That’s why we picked this change: you could miss it even with a passing test.
+
+For the maintainers: was this switch to the generic function one of the effects you wanted? Would you keep this call in the release tests?
+
+Follow parcel 7 in the short film below. The animation shows the recorded results, not a live run. Find the commands in “Which door opened?”</p>
+<p class="refs">Sources / <a href="https://github.com/tryingET/ftlc-in-motion/releases/tag/edition-002-film">Two doors for seven (46.5 s) | Film, captions and transcript</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="../../journal/002/cards/a-different-door.json">Card JSON</a></p></article>
+<article class="card" id="card-a-quiet-build"><span class="tag">story</span>
+<h3>From the community: Can a warning switch catch a silent failure?</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-assisted research and writing. Nodecode ran the variants below.</p><p class="prose">On FTLC 0.4.26, azhow reported that a failing check inside a function template drew a warning. Add one more function around the call and even the warning disappeared. For 0.5.6, jrysana left #410 open for a function-template case. We wanted to know which call still got through.
+
+Our field must fit in one byte. Call fits_wire&lt;int&gt;() inside a static assertion and 0.5.5 warns but builds. With 0.5.6 the same file stops: “field needs one byte”. No special flags needed.
+
+Now ask check_packet&lt;int&gt;() to assert the very same call. Both FTLC versions build the file in silence, even with -Werror. On 0.5.6, -Werror=static-assert-unchecked also lets it through. GCC and Clang reject both int cases here. Change int to char and all four compilers accept both forms.
+
+Was the switch working? We tried an atomic load like the one nickhuang99 reported. That warning became an error on 0.5.6 when we asked. The nested case gave the switch nothing to promote. See “One more call” for the commands.</p>
+<p class="refs">Sources / <a href="https://github.com/rysana-os/ftlc/issues/410">#410</a> / <a href="https://github.com/rysana-os/ftlc/issues/410#issuecomment-8213846562">jrysana on the case left open</a> / <a href="https://github.com/rysana-os/ftlc/issues/410#issuecomment-8214903523">nickhuang99’s retest</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="../../journal/002/cards/a-quiet-build.json">Card JSON</a></p></article>
+<article class="card" id="card-backwards"><span class="tag">follow-up</span>
+<h3>To try: Which 2 did you find?</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-assisted research and writing. Proposed comparison, not run for this edition.</p><p class="prose">In 0.4.22, freecodersh tried to search a vector backwards. One end of the range came from std::make_reverse_iterator(v.end()), the other from v.rend(). The compiler saw two different types and couldn’t choose one for std::find_if. The search never started.
+
+The 0.5.6 notes mention rbegin(). The missing half of the story is in the old thread: jrysana now names rend() too.
+
+Try {2, 3, 2, 4} on 0.5.5 and 0.5.6. Search backwards for 2 with those same endpoints. Then change just the finish iterator to std::make_reverse_iterator(v.begin()), including in the end check. That gives the algorithm two standard adaptors.
+
+A test that only checks for the value 2 would pass even if the search ran forwards. Check that the result isn’t the end and that its base() points at the 4, one past the rightmost 2. If only the all-adaptor version works on 0.5.6, keep the workaround for this case.</p>
+<p class="prose">Since <a href="../001/">Edition 001</a>: jrysana reversed the earlier “by design” decision on the reverse iterator. Report #32 stayed closed. The change concerns one part of that report.</p><p class="refs">Sources / <a href="https://github.com/rysana-os/ftlc/issues/32">#32</a> / <a href="https://github.com/rysana-os/ftlc/issues/32#issuecomment-8095289140">The 0.4.24 decision</a> / <a href="https://github.com/rysana-os/ftlc/issues/32#issuecomment-8213850347">The 0.5.6 reversal</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="../../journal/002/cards/backwards.json">Card JSON</a></p></article>
+<article class="card" id="card-changing-seats"><span class="tag">follow-up</span>
+<h3>To try: Seven arguments, or one stack slot?</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-assisted research and writing. Proposed comparison, not run for this edition.</p><p class="prose">Edition 001 sent two C functions back and forth a million times. On FTLC 0.5.5 at -O0, six unsigned longs and a musttail marker bought a jump in each direction. Seven gave ordinary calls, two warnings and a SIGSEGV on the long run. The short run passed.
+
+The maintainer’s explanation for #408 is about where the arguments travel. On x86-64 Linux the seventh integer goes on the stack. So keep seven arguments and change just the last one to a double in both signatures. Pass 1.0 instead of 1 and convert it back to an unsigned long before adding it to the running total.
+
+First repeat the original C11 comparison on 0.5.6 with a 1 MiB stack. Compare six integers, seven integers and the mixed seven with and without the marker at -O0. Check the argument locations and both transfers in the assembly, the warnings, and the totals after ten and a million turns: expect 38 and 4,000,000 respectively. At -O3 even the unmarked six jumped last time.
+
+If the double travels in a register and the marked mixed pair jumps while seven integers still call, counting arguments alone gives the wrong rule. If all seven travel in registers and the pair still calls, register placement alone hasn’t explained it.</p>
+<p class="prose">Since <a href="../001/">Edition 001</a>: The maintainer explained the earlier boundary. Whether the seven-integer case still calls and warns twice on 0.5.6 remains an open journal question.</p><p class="refs">Sources / <a href="https://github.com/rysana-os/ftlc/issues/408">#408</a> / <a href="https://tryinget.github.io/ftlc-in-motion/lab.html#tail">Edition 001 lab</a> / <a href="https://tryinget.github.io/ftlc-in-motion/tail.json">Source, flags and recorded runs</a> / <a href="https://github.com/rysana-os/ftlc/issues/408#issuecomment-8172962015">jrysana on register and stack arguments</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="../../journal/002/cards/changing-seats.json">Card JSON</a></p></article>
+<article class="card" id="card-counting-replies"><span class="tag">story</span>
+<h3>Two closures, one match</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-assisted research and writing. Counts compare the two captures, not the later lab runs.</p><p class="prose">Compare the capture ending 29 December at 15:57 UTC with the one ending 30 December at 10:16 UTC. The report count went from 1,077 to 1,579. All 502 additions were open at the second reading. Of the 441 comment differences, 157 were new. The other 284 predate the cutoff and weren’t in Edition 001’s selection.
+
+Two older reports moved from open to closed. On #853, jrysana’s reply begins “Fixed in 0.5.6.” It says the cube root of the largest long double is now finite. On #984, the reporter yaito3014 describes success with 0.5.5. Only the first meets the journal’s rule: a closed report with a maintainer reply naming this release in the prescribed form.
+
+That count misses the reversal on #32 and the continuing discussion on #410. Read it as a way to find one kind of reply, not as the number of bugs fixed.</p>
+<p class="refs">Sources / <a href="https://github.com/rysana-os/ftlc/issues/853">#853</a> / <a href="https://github.com/rysana-os/ftlc/issues/853#issuecomment-8213854605">The maintainer on #853</a> / <a href="https://github.com/rysana-os/ftlc/issues/984#issuecomment-8191866305">The reporter on #984</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="../../journal/002/cards/counting-replies.json">Card JSON</a></p></article>
+<article class="card" id="card-dispatch"><span class="tag">experiment</span>
+<h3>Which door opened?</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-written. Nodecode designed and ran the C++20 comparisons.</p><p class="prose">The first two rows change only the compiler release. The next two compare GCC and Clang. To see the control, choose Vec data. To check the type, choose Vec traits: the first digit means “is a pointer”, the second “is a class”. A 1 means yes. The Str rows do the same for the string.</p>
+<div class="lab"><p><strong>Observed by Nodecode (automated local runs)</strong> on x86-64 Linux, 2026-12-30T11:37:55Z.
+Contributor report; publication does not certify replication.</p>
+<p class="prose">24 selected runs. Cases 1–4 call the overloads with begin() or data() on a mutable vector of integers (Vec) or the mutable string “789” (Str). Cases 7 and 8 test the type of begin(). The runs compare both FTLC releases at -O0 and -O2 for the calls and -O0 for the type checks. GCC and Clang rows here show begin() at -O0. Each successful run prints one line, shown without its final newline.
+
+Set D to the directory containing the matching ftlc-x64-linux files named ftlc-0.5.5 and ftlc-0.5.6. Start each command in a fresh directory with dispatch.cpp, LC_ALL=C, PATH=/usr/bin:/bin, and separate empty directories for HOME, TMPDIR, XDG_CACHE_HOME and FTLC_CACHE_DIR. Use trusted tools and source only.</p>
+<div class="switch" hidden><label>Choose a recorded case <select></select></label><output aria-live="polite"></output></div>
+<p class="fine">On a small screen, scroll the table sideways to see every column.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="All cases: Which door opened? (dispatch)"><table>
+<caption>Observations, not a simulator</caption><thead><tr><th scope="col">Control</th><th scope="col">Expected</th>
+<th scope="col">Observed</th><th scope="col">Tool</th></tr></thead><tbody><tr><th scope="row">Vec begin 0.5.5 -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Vec begin 0.5.6 -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Vec begin GCC -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Vec begin Clang -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Vec begin 0.5.5 -O2</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O2 -DCASE=1 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Vec begin 0.5.6 -O2</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O2 -DCASE=1 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Vec data 0.5.5 -O0</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=2 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Vec data 0.5.6 -O0</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=2 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Vec data 0.5.5 -O2</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O2 -DCASE=2 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Vec data 0.5.6 -O2</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O2 -DCASE=2 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Str begin 0.5.5 -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Str begin 0.5.6 -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Str begin GCC -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Str begin Clang -O0</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Str begin 0.5.5 -O2</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O2 -DCASE=3 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Str begin 0.5.6 -O2</th>
+<td>pointer 7 for a pointer; cursor 7 for a class.</td><td>Build 0, no diagnostic. Run 0: cursor 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O2 -DCASE=3 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Str data 0.5.5 -O0</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=4 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Str data 0.5.6 -O0</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=4 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Str data 0.5.5 -O2</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O2 -DCASE=4 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Str data 0.5.6 -O2</th>
+<td>pointer 7 (data returns a pointer).</td><td>Build 0, no diagnostic. Run 0: pointer 7</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O2 -DCASE=4 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Vec traits 0.5.5 -O0</th>
+<td>1 0 for a pointer; 0 1 for a class.</td><td>Build 0, no diagnostic. Run 0: 1 0</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=7 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Vec traits 0.5.6 -O0</th>
+<td>1 0 for a pointer; 0 1 for a class.</td><td>Build 0, no diagnostic. Run 0: 0 1</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=7 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Str traits 0.5.5 -O0</th>
+<td>1 0 for a pointer; 0 1 for a class.</td><td>Build 0, no diagnostic. Run 0: 1 0</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=8 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Str traits 0.5.6 -O0</th>
+<td>1 0 for a pointer; 0 1 for a class.</td><td>Build 0, no diagnostic. Run 0: 0 1</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=8 dispatch.cpp -o test &amp;&amp; ./test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr></tbody></table></div>
+<p class="prose"><strong>Limits:</strong> These are clean source rebuilds, not tests of mixing old and new objects. We printed labels, not delivery counts. The two host compilers shared libstdc++ 16. Their agreement with 0.5.6 here doesn’t make class iterators a universal C++ rule. The test can’t tell us how many programs change or what the authors intended.</p>
+<details><summary>Inspect the source</summary><pre><code>// Two doors: raw pointer or generic cursor. Both have to reach parcel 7.
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;type_traits&gt;
+#include &lt;vector&gt;
+
+void door(int *p) { std::cout &lt;&lt; &quot;pointer &quot; &lt;&lt; *p &lt;&lt; &#x27;\n&#x27;; }
+void door(char *p) { std::cout &lt;&lt; &quot;pointer &quot; &lt;&lt; *p &lt;&lt; &#x27;\n&#x27;; }
+
+template &lt;class Cursor&gt; void door(Cursor p) { std::cout &lt;&lt; &quot;cursor &quot; &lt;&lt; *p &lt;&lt; &#x27;\n&#x27;; }
+
+template &lt;class T&gt; void classify() {
+  std::cout &lt;&lt; std::is_pointer_v&lt;T&gt; &lt;&lt; &#x27; &#x27; &lt;&lt; std::is_class_v&lt;T&gt; &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+  std::vector&lt;int&gt; numbers{7, 8, 9};
+  std::string letters(&quot;789&quot;);
+#if CASE == 1
+  door(numbers.begin());
+#elif CASE == 2
+  door(numbers.data());
+#elif CASE == 3
+  door(letters.begin());
+#elif CASE == 4
+  door(letters.data());
+#elif CASE == 5
+  int *it = numbers.begin();
+  door(it);
+#elif CASE == 6
+  char *it = letters.begin();
+  door(it);
+#elif CASE == 7
+  classify&lt;decltype(numbers.begin())&gt;();
+#elif CASE == 8
+  classify&lt;decltype(letters.begin())&gt;();
+#elif CASE == 9
+  door(&amp;*numbers.begin());
+#elif CASE == 10
+  door(&amp;*letters.begin());
+#else
+#error Select CASE 1 through 10
+#endif
+}
+</code></pre>
+<a href="../../journal/002/cards/dispatch.cpp">Source file</a> / SHA-256 <code>b97754f4acc567e4ff64c92c55e9aaf3987086ac6158dccc9e4cb55ebe0b7bd4</code></details></div><p class="refs">Sources / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.5">FTLC 0.5.5 release</a> / <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.6">FTLC 0.5.6 release</a> / <a href="../../journal/002/cards/dispatch.json">Card JSON</a></p></article>
+<article class="card" id="card-packet"><span class="tag">experiment</span>
+<h3>One more call</h3><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-written. Nodecode designed and ran the C++20 comparisons.</p><p class="prose">Compare Direct int with Nested int. Each function returns true if its body is valid. The assertion inside fits_wire is what must reject a four-byte int. The wrapper adds a second assertion around the call. Nested char is the same test with a field that fits. Atomic load tests warning promotion separately: in C++20 that load isn’t a constant expression.</p>
+<div class="lab"><p><strong>Observed by Nodecode (automated local runs)</strong> on x86-64 Linux, 2026-12-30T11:37:55Z.
+Contributor report; publication does not certify replication.</p>
+<p class="prose">27 selected builds, no packet executable run. Cases 1–5 use C++20 at -O0. No suffix means default warnings. “flag” promotes just the unchecked assertion warning with -Werror=static-assert-unchecked on 0.5.6. “all” uses -Werror on both FTLC releases for the nested int. Expected describes what the source calls for, not a prediction of compiler behavior. Exit 0 produced an executable. Exit 1 did not. We show the first warning or error message without the location.
+
+Set D to the directory containing the matching ftlc-x64-linux files named ftlc-0.5.5 and ftlc-0.5.6. Start each command in a fresh directory with packet.cpp, LC_ALL=C, PATH=/usr/bin:/bin, and separate empty directories for HOME, TMPDIR, XDG_CACHE_HOME and FTLC_CACHE_DIR. Use trusted tools and source only.</p>
+<div class="switch" hidden><label>Choose a recorded case <select></select></label><output aria-live="polite"></output></div>
+<p class="fine">On a small screen, scroll the table sideways to see every column.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="All cases: One more call (packet)"><table>
+<caption>Observations, not a simulator</caption><thead><tr><th scope="col">Control</th><th scope="col">Expected</th>
+<th scope="col">Observed</th><th scope="col">Tool</th></tr></thead><tbody><tr><th scope="row">Direct int 0.5.5</th>
+<td>Reject the four-byte field.</td><td>Exit 0. Warning: static assertion not checked: FTLC cannot evaluate &#x27;fits_wire&lt;int&gt;()&#x27; [-Wstatic-assert-unchecked]</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=1 packet.cpp -o test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Direct int 0.5.6</th>
+<td>Reject the four-byte field.</td><td>Exit 1. Error: static assertion failed: field needs one byte</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=1 packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Direct int GCC</th>
+<td>Reject the four-byte field.</td><td>Exit 1. Error: static assertion failed: field needs one byte</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=1 packet.cpp -o test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Direct int Clang</th>
+<td>Reject the four-byte field.</td><td>Exit 1. Error: static assertion failed due to requirement &#x27;sizeof(int) == 1&#x27;: field needs one byte</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=1 packet.cpp -o test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Direct int 0.5.6 flag</th>
+<td>Reject the four-byte field.</td><td>Exit 1. Error: static assertion failed: field needs one byte</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=1 -Werror=static-assert-unchecked packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Nested int 0.5.5</th>
+<td>Reject the four-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=2 packet.cpp -o test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Nested int 0.5.6</th>
+<td>Reject the four-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=2 packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Nested int GCC</th>
+<td>Reject the four-byte field.</td><td>Exit 1. Error: static assertion failed: field needs one byte</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=2 packet.cpp -o test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Nested int Clang</th>
+<td>Reject the four-byte field.</td><td>Exit 1. Error: static assertion failed due to requirement &#x27;sizeof(int) == 1&#x27;: field needs one byte</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=2 packet.cpp -o test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Nested int 0.5.6 flag</th>
+<td>Reject the four-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=2 -Werror=static-assert-unchecked packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Nested int 0.5.5 all</th>
+<td>Reject the four-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=2 -Werror packet.cpp -o test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Nested int 0.5.6 all</th>
+<td>Reject the four-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=2 -Werror packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Nested char 0.5.5</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=3 packet.cpp -o test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Nested char 0.5.6</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=3 packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Nested char GCC</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=3 packet.cpp -o test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Nested char Clang</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=3 packet.cpp -o test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Nested char 0.5.6 flag</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=3 -Werror=static-assert-unchecked packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Direct char 0.5.5</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=4 packet.cpp -o test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Direct char 0.5.6</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=4 packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Direct char GCC</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=4 packet.cpp -o test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Direct char Clang</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=4 packet.cpp -o test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Direct char 0.5.6 flag</th>
+<td>Accept a one-byte field.</td><td>Exit 0. No diagnostic.</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=4 -Werror=static-assert-unchecked packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Atomic load 0.5.5</th>
+<td>Reject a non-constant condition.</td><td>Exit 0. Warning: static assertion not checked: FTLC cannot evaluate &#x27;sequence.load() == 17&#x27; [-Wstatic-assert-unchecked]</td>
+<td>ftlc 0.5.5 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.5&quot; -std=c++20 -O0 -DCASE=5 packet.cpp -o test</code><br>SHA-256: <code>2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7</code></details></td></tr><tr><th scope="row">Atomic load 0.5.6</th>
+<td>Reject a non-constant condition.</td><td>Exit 0. Warning: static assertion not checked: FTLC cannot evaluate &#x27;sequence.load() == 17&#x27; [-Wstatic-assert-unchecked]</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=5 packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr><tr><th scope="row">Atomic load GCC</th>
+<td>Reject a non-constant condition.</td><td>Exit 1. Error: non-constant condition for static assertion</td>
+<td>g++ (GCC) 16.2.1 20260810<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/g++ -std=c++20 -O0 -DCASE=5 packet.cpp -o test</code><br>SHA-256: <code>f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9</code></details></td></tr><tr><th scope="row">Atomic load Clang</th>
+<td>Reject a non-constant condition.</td><td>Exit 1. Error: static assertion expression is not an integral constant expression</td>
+<td>clang version 23.1.7<details><summary>Command &amp; hash</summary>
+<code>/usr/bin/clang++ -std=c++20 -O0 -DCASE=5 packet.cpp -o test</code><br>SHA-256: <code>6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8</code></details></td></tr><tr><th scope="row">Atomic load 0.5.6 flag</th>
+<td>Reject a non-constant condition.</td><td>Exit 1. Error: static assertion not checked: FTLC cannot evaluate &#x27;sequence.load() == 17&#x27; [-Werror=static-assert-unchecked]</td>
+<td>ftlc 0.5.6 (x64-linux)<details><summary>Command &amp; hash</summary>
+<code>&quot;$D/ftlc-0.5.6&quot; -std=c++20 -O0 -DCASE=5 -Werror=static-assert-unchecked packet.cpp -o test</code><br>SHA-256: <code>91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004</code></details></td></tr></tbody></table></div>
+<p class="prose"><strong>Limits:</strong> Our own variants of #410 and the atomic control, not a replay of every example. Here int takes four bytes. A silent build is not evidence that the check ran. These results don’t identify the compiler’s internal cause or establish what happens in other templates.</p>
+<details><summary>Inspect the source</summary><pre><code>// A wire field holds one byte. CASE selects one independent translation unit.
+#if CASE == 1 || CASE == 2 || CASE == 3 || CASE == 4
+// The return value deliberately stays true. The check is in the body.
+template &lt;class Field&gt; constexpr bool fits_wire() {
+  static_assert(sizeof(Field) == 1, &quot;field needs one byte&quot;);
+  return true;
+}
+
+template &lt;class Field&gt; constexpr bool check_packet() {
+  static_assert(fits_wire&lt;Field&gt;());
+  return true;
+}
+
+#if CASE == 1
+static_assert(fits_wire&lt;int&gt;());
+#elif CASE == 2
+static_assert(check_packet&lt;int&gt;());
+#elif CASE == 3
+static_assert(check_packet&lt;char&gt;());
+#else
+static_assert(fits_wire&lt;char&gt;());
+#endif
+#elif CASE == 5
+#include &lt;atomic&gt;
+constexpr std::atomic&lt;int&gt; sequence{17};
+static_assert(sequence.load() == 17);
+#elif CASE == 6
+static_assert(sizeof(int) == 1, &quot;field needs one byte&quot;);
+#elif CASE == 7
+static_assert(2 *);
+#elif CASE == 8
+static_assert(sizeof(char) == 1, &quot;one byte&quot;);
+#elif CASE &gt;= 9 &amp;&amp; CASE &lt;= 12
+template &lt;class Field&gt; struct Wire {
+  static_assert(sizeof(Field) == 1, &quot;field needs one byte&quot;);
+};
+#if CASE == 9
+static_assert(sizeof(Wire&lt;int&gt;) &gt; 0);
+#elif CASE == 10
+static_assert(sizeof(Wire&lt;char&gt;) &gt; 0);
+#elif CASE == 11
+// A pointer does not require the definition of its pointee. False here.
+static_assert(sizeof(Wire&lt;int&gt; *) == 1, &quot;pointer is not one byte&quot;);
+#else
+static_assert(sizeof(Wire&lt;int&gt; *) &gt; 1, &quot;pointer is more than one byte here&quot;);
+#endif
+#else
+#error Specify CASE 1 through 12
+#endif
+
+int main() { return 0; }
+</code></pre>
+<a href="../../journal/002/cards/packet.cpp">Source file</a> / SHA-256 <code>1fb5df4ce07513b013b86c3f7687d871229bfc8c1b80814dd05a508331b45153</code></details></div><p class="refs">Sources / <a href="https://github.com/rysana-os/ftlc/issues/410">#410</a> / <a href="https://github.com/rysana-os/ftlc/issues/410#issuecomment-8213846562">jrysana on the case left open</a> / <a href="https://github.com/rysana-os/ftlc/issues/410#issuecomment-8214903523">nickhuang99’s retest</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.5">FTLC 0.5.5 release</a> / <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.6">FTLC 0.5.6 release</a> / <a href="../../journal/002/cards/packet.json">Card JSON</a></p></article></section><p><a href="../../join/">Send a report or correction →</a></p>
+</main><footer><div>FTLC in Motion / Independent of the compiler project.</div>
+<nav aria-label="Resources"><a href="../../journal.json">Catalogue JSON</a><a href="https://github.com/tryingET/ftlc-in-motion">Source &amp; tools</a><a href="https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md">Rights by path</a><a href="../../join/">Submit a correction</a></nav>
+</footer></body></html>

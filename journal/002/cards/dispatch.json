@@ -1,0 +1,225 @@
+{
+  "assistance": "AI-written. Nodecode designed and ran the C++20 comparisons.",
+  "author": "tryingET",
+  "cases": [
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test && ./test",
+      "control": "Vec begin 0.5.5 -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test && ./test",
+      "control": "Vec begin 0.5.6 -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "/usr/bin/g++ -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test && ./test",
+      "control": "Vec begin GCC -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "g++ (GCC) 16.2.1 20260810",
+      "toolSHA256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    },
+    {
+      "command": "/usr/bin/clang++ -std=c++20 -O0 -DCASE=1 dispatch.cpp -o test && ./test",
+      "control": "Vec begin Clang -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "clang version 23.1.7",
+      "toolSHA256": "6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O2 -DCASE=1 dispatch.cpp -o test && ./test",
+      "control": "Vec begin 0.5.5 -O2",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O2 -DCASE=1 dispatch.cpp -o test && ./test",
+      "control": "Vec begin 0.5.6 -O2",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O0 -DCASE=2 dispatch.cpp -o test && ./test",
+      "control": "Vec data 0.5.5 -O0",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=2 dispatch.cpp -o test && ./test",
+      "control": "Vec data 0.5.6 -O0",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O2 -DCASE=2 dispatch.cpp -o test && ./test",
+      "control": "Vec data 0.5.5 -O2",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O2 -DCASE=2 dispatch.cpp -o test && ./test",
+      "control": "Vec data 0.5.6 -O2",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test && ./test",
+      "control": "Str begin 0.5.5 -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test && ./test",
+      "control": "Str begin 0.5.6 -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "/usr/bin/g++ -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test && ./test",
+      "control": "Str begin GCC -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "g++ (GCC) 16.2.1 20260810",
+      "toolSHA256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    },
+    {
+      "command": "/usr/bin/clang++ -std=c++20 -O0 -DCASE=3 dispatch.cpp -o test && ./test",
+      "control": "Str begin Clang -O0",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "clang version 23.1.7",
+      "toolSHA256": "6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O2 -DCASE=3 dispatch.cpp -o test && ./test",
+      "control": "Str begin 0.5.5 -O2",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O2 -DCASE=3 dispatch.cpp -o test && ./test",
+      "control": "Str begin 0.5.6 -O2",
+      "expected": "pointer 7 for a pointer; cursor 7 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: cursor 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O0 -DCASE=4 dispatch.cpp -o test && ./test",
+      "control": "Str data 0.5.5 -O0",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=4 dispatch.cpp -o test && ./test",
+      "control": "Str data 0.5.6 -O0",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O2 -DCASE=4 dispatch.cpp -o test && ./test",
+      "control": "Str data 0.5.5 -O2",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O2 -DCASE=4 dispatch.cpp -o test && ./test",
+      "control": "Str data 0.5.6 -O2",
+      "expected": "pointer 7 (data returns a pointer).",
+      "observed": "Build 0, no diagnostic. Run 0: pointer 7",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O0 -DCASE=7 dispatch.cpp -o test && ./test",
+      "control": "Vec traits 0.5.5 -O0",
+      "expected": "1 0 for a pointer; 0 1 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: 1 0",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=7 dispatch.cpp -o test && ./test",
+      "control": "Vec traits 0.5.6 -O0",
+      "expected": "1 0 for a pointer; 0 1 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: 0 1",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.5\" -std=c++20 -O0 -DCASE=8 dispatch.cpp -o test && ./test",
+      "control": "Str traits 0.5.5 -O0",
+      "expected": "1 0 for a pointer; 0 1 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: 1 0",
+      "tool": "ftlc 0.5.5 (x64-linux)",
+      "toolSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=8 dispatch.cpp -o test && ./test",
+      "control": "Str traits 0.5.6 -O0",
+      "expected": "1 0 for a pointer; 0 1 for a class.",
+      "observed": "Build 0, no diagnostic. Run 0: 0 1",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    }
+  ],
+  "edition": "002",
+  "id": "dispatch",
+  "issue": null,
+  "kind": "experiment",
+  "limits": "These are clean source rebuilds, not tests of mixing old and new objects. We printed labels, not delivery counts. The two host compilers shared libstdc++ 16. Their agreement with 0.5.6 here doesn’t make class iterators a universal C++ rule. The test can’t tell us how many programs change or what the authors intended.",
+  "method": "24 selected runs. Cases 1–4 call the overloads with begin() or data() on a mutable vector of integers (Vec) or the mutable string “789” (Str). Cases 7 and 8 test the type of begin(). The runs compare both FTLC releases at -O0 and -O2 for the calls and -O0 for the type checks. GCC and Clang rows here show begin() at -O0. Each successful run prints one line, shown without its final newline.\n\nSet D to the directory containing the matching ftlc-x64-linux files named ftlc-0.5.5 and ftlc-0.5.6. Start each command in a fresh directory with dispatch.cpp, LC_ALL=C, PATH=/usr/bin:/bin, and separate empty directories for HOME, TMPDIR, XDG_CACHE_HOME and FTLC_CACHE_DIR. Use trusted tools and source only.",
+  "observedAt": "2026-12-30T11:37:55Z",
+  "observer": "Nodecode (automated local runs)",
+  "sourceSHA256": "b97754f4acc567e4ff64c92c55e9aaf3987086ac6158dccc9e4cb55ebe0b7bd4",
+  "sources": [
+    {
+      "label": "0.5.6 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13"
+    },
+    {
+      "label": "FTLC 0.5.5 release",
+      "url": "https://github.com/rysana-os/ftlc/releases/tag/0.5.5"
+    },
+    {
+      "label": "FTLC 0.5.6 release",
+      "url": "https://github.com/rysana-os/ftlc/releases/tag/0.5.6"
+    }
+  ],
+  "target": "x86-64 Linux",
+  "text": "The first two rows change only the compiler release. The next two compare GCC and Clang. To see the control, choose Vec data. To check the type, choose Vec traits: the first digit means “is a pointer”, the second “is a class”. A 1 means yes. The Str rows do the same for the string.",
+  "title": "Which door opened?",
+  "written": "2026-12-30T12:50:38Z"
+}

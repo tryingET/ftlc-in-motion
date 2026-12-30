@@ -9,19 +9,100 @@
       "source": "edition.json",
       "through": "0.5.5",
       "title": "The third light"
+    },
+    {
+      "cards": [
+        {
+          "issue": null,
+          "kind": "story",
+          "path": "editions/002/#card-a-different-door",
+          "source": "journal/002/cards/a-different-door.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        },
+        {
+          "issue": 410,
+          "kind": "story",
+          "path": "editions/002/#card-a-quiet-build",
+          "source": "journal/002/cards/a-quiet-build.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        },
+        {
+          "issue": 32,
+          "kind": "follow-up",
+          "path": "editions/002/#card-backwards",
+          "source": "journal/002/cards/backwards.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        },
+        {
+          "issue": 408,
+          "kind": "follow-up",
+          "path": "editions/002/#card-changing-seats",
+          "source": "journal/002/cards/changing-seats.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        },
+        {
+          "issue": 853,
+          "kind": "story",
+          "path": "editions/002/#card-counting-replies",
+          "source": "journal/002/cards/counting-replies.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        },
+        {
+          "issue": null,
+          "kind": "experiment",
+          "path": "editions/002/#card-dispatch",
+          "source": "journal/002/cards/dispatch.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        },
+        {
+          "issue": 410,
+          "kind": "experiment",
+          "path": "editions/002/#card-packet",
+          "source": "journal/002/cards/packet.json",
+          "target": null,
+          "written": "2026-12-30T12:50:38Z"
+        }
+      ],
+      "delta": "editions/002/changes.json",
+      "number": "002",
+      "path": "editions/002/",
+      "previous": "001",
+      "source": "journal/002/edition.json",
+      "through": "0.5.6",
+      "title": "The file you want to fail"
     }
   ],
   "generated": {
-    "archive/index.html": "98c1ec40c57b154b98ddc95a3e2816fa4cf1671a95b9a52c2689d29dc0d09b51",
-    "editions/001/index.html": "f8e2fd937c63a81187b2c74da58dd9e292ce10a6711f1ec4d4dcb27012c80354",
-    "experiments/index.html": "48c4b7cc1088cf049af4c92d3adbb775580143f23d949a8713a57014e6d10e13",
+    "archive/index.html": "9abd8aae1ade64b9b37f05fdd992877f35c48d849b4a4af82ebef2a7f14f160b",
+    "editions/001/index.html": "1485091be839008e2a3bf1e06863e81a0191f745eb959174a6ff182fc0639c14",
+    "editions/002/changes.json": "6b7f39fefd2e5d943d688434d3f2062b354cce55715b6c888b1204078da96970",
+    "editions/002/index.html": "543e9c67e295d59d01ae1ee6b495912191fb8ea1c8228f1baaefb68c6f3ba711",
+    "experiments/index.html": "58ee34df8d6c887c49e5ffad7426850b2cbf31160067feb2f38264f595cf23e7",
     "join/index.html": "e31b5a8e066d89c9869aefff9249df5d2080e4d2407c2941a6259332c3ac5305",
     "people/index.html": "721d0f66d4bdb8f147679417f54cce71001c3f127f565d71d491f5f3bcccdfa1"
   },
-  "latest": "001",
+  "latest": "002",
   "notice": "https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md",
   "originalCommit": "0b67cbb3de3f560947add1aafa8fd3e8aa4e312b",
-  "records": {},
+  "records": {
+    "journal/002/cards/a-different-door.json": "927df4ca6deb55de9734081e2963692fc09b73b00477003c4907964f7437021c",
+    "journal/002/cards/a-quiet-build.json": "dc87379b197e8d594dc04372f6a124a800eff4ee081b0b8247a205cf650fb7b4",
+    "journal/002/cards/backwards.json": "95118abcad0e682a86df2febca3d5bc69aa687c586755e5c67b27d76606afb28",
+    "journal/002/cards/changing-seats.json": "9b7e6ead1a78ffc4d4ba766b4884cbb817d9a31d1130bd37ccc8454f9f3ce45e",
+    "journal/002/cards/counting-replies.json": "09243a0aec6cedce8efe4f46995069bb91384773ece08d2f04c299a9922c6d50",
+    "journal/002/cards/dispatch.cpp": "b97754f4acc567e4ff64c92c55e9aaf3987086ac6158dccc9e4cb55ebe0b7bd4",
+    "journal/002/cards/dispatch.json": "1fefc04927ce2a11cb775ff2d989e3827b44ec89c6e1488221fbbd92850121d3",
+    "journal/002/cards/packet.cpp": "1fb5df4ce07513b013b86c3f7687d871229bfc8c1b80814dd05a508331b45153",
+    "journal/002/cards/packet.json": "c655ee8a44fd488602ffe30d2a7629f197f3d4050d8e6004f9225e48f420370d",
+    "journal/002/edition.json": "2635bdf12ac31f3a9d6772d4bf7093e753f7985fefa886b565fa2452999a99b7",
+    "journal/002/snapshot.json": "179b7fb1d783de257b27e241ae29614db511674c67228765c910809e65334e7c"
+  },
   "rehearsal": false,
   "schema": "motion.catalogue.v1"
 }

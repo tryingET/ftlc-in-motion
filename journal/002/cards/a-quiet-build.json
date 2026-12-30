@@ -1,0 +1,25 @@
+{
+  "assistance": "AI-assisted research and writing. Nodecode ran the variants below.",
+  "author": "tryingET",
+  "edition": "002",
+  "id": "a-quiet-build",
+  "issue": 410,
+  "kind": "story",
+  "sources": [
+    {
+      "label": "jrysana on the case left open",
+      "url": "https://github.com/rysana-os/ftlc/issues/410#issuecomment-8213846562"
+    },
+    {
+      "label": "nickhuang99’s retest",
+      "url": "https://github.com/rysana-os/ftlc/issues/410#issuecomment-8214903523"
+    },
+    {
+      "label": "0.5.6 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13"
+    }
+  ],
+  "text": "On FTLC 0.4.26, azhow reported that a failing check inside a function template drew a warning. Add one more function around the call and even the warning disappeared. For 0.5.6, jrysana left #410 open for a function-template case. We wanted to know which call still got through.\n\nOur field must fit in one byte. Call fits_wire<int>() inside a static assertion and 0.5.5 warns but builds. With 0.5.6 the same file stops: “field needs one byte”. No special flags needed.\n\nNow ask check_packet<int>() to assert the very same call. Both FTLC versions build the file in silence, even with -Werror. On 0.5.6, -Werror=static-assert-unchecked also lets it through. GCC and Clang reject both int cases here. Change int to char and all four compilers accept both forms.\n\nWas the switch working? We tried an atomic load like the one nickhuang99 reported. That warning became an error on 0.5.6 when we asked. The nested case gave the switch nothing to promote. See “One more call” for the commands.",
+  "title": "From the community: Can a warning switch catch a silent failure?",
+  "written": "2026-12-30T12:50:38Z"
+}

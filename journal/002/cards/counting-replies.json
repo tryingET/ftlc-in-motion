@@ -1,0 +1,25 @@
+{
+  "assistance": "AI-assisted research and writing. Counts compare the two captures, not the later lab runs.",
+  "author": "tryingET",
+  "edition": "002",
+  "id": "counting-replies",
+  "issue": 853,
+  "kind": "story",
+  "sources": [
+    {
+      "label": "The maintainer on #853",
+      "url": "https://github.com/rysana-os/ftlc/issues/853#issuecomment-8213854605"
+    },
+    {
+      "label": "The reporter on #984",
+      "url": "https://github.com/rysana-os/ftlc/issues/984#issuecomment-8191866305"
+    },
+    {
+      "label": "0.5.6 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13"
+    }
+  ],
+  "text": "Compare the capture ending 29 December at 15:57 UTC with the one ending 30 December at 10:16 UTC. The report count went from 1,077 to 1,579. All 502 additions were open at the second reading. Of the 441 comment differences, 157 were new. The other 284 predate the cutoff and weren’t in Edition 001’s selection.\n\nTwo older reports moved from open to closed. On #853, jrysana’s reply begins “Fixed in 0.5.6.” It says the cube root of the largest long double is now finite. On #984, the reporter yaito3014 describes success with 0.5.5. Only the first meets the journal’s rule: a closed report with a maintainer reply naming this release in the prescribed form.\n\nThat count misses the reversal on #32 and the continuing discussion on #410. Read it as a way to find one kind of reply, not as the number of bugs fixed.",
+  "title": "Two closures, one match",
+  "written": "2026-12-30T12:50:38Z"
+}
