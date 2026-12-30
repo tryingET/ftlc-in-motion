@@ -1,0 +1,14 @@
+{
+  "assistance": "AI-assisted research, writing and code. Nodecode ran the experiments after the capture. The film uses AI animation and synthetic narration.",
+  "author": "tryingET",
+  "introduction": "The build passed. The program printed 7. Would you ship it?\n\nWe rebuilt the same C++ program with FTLC 0.5.6. It still printed 7, but a different function printed it. In another file, a four-byte field had to fit in one byte. That build passed too. It should have failed.\n\nTwo tests for a release: ask a working program which function ran, and keep a file you want to fail.",
+  "number": "002",
+  "previous": "001",
+  "questions": "On the next FTLC release, will the nested four-byte field in packet.cpp (case 2) stop the build while the one-byte field (case 3) still passes? Compare the first diagnostic and exit status, first with default warnings and then with -Werror=static-assert-unchecked.",
+  "releases": {
+    "0.5.6": "The release notes tell anyone exchanging string or vector iterators to rebuild the objects and libraries on both sides. Those iterators are now classes, not pointers. Need a pointer to a string’s characters? Use s.data(). Need an iterator to erase a vector element? Start at v.begin() and add the index. The reverse search in #32 is worth another try, too.\n\nUpstream also reports that a false or malformed static_assert outside a template is now an error. For a condition FTLC cannot evaluate, the notes describe a warning you can promote with -Werror=static-assert-unchecked. Our test of #410 found a case with no warning to promote."
+  },
+  "snapshotSHA256": "179b7fb1d783de257b27e241ae29614db511674c67228765c910809e65334e7c",
+  "title": "The file you want to fail",
+  "written": "2026-12-30T12:50:38Z"
+}

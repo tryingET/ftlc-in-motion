@@ -1,0 +1,31 @@
+{
+  "assistance": "AI-assisted research and writing. Proposed comparison, not run for this edition.",
+  "author": "tryingET",
+  "edition": "002",
+  "id": "changing-seats",
+  "issue": 408,
+  "kind": "follow-up",
+  "outcome": "The maintainer explained the earlier boundary. Whether the seven-integer case still calls and warns twice on 0.5.6 remains an open journal question.",
+  "previous": "001",
+  "sources": [
+    {
+      "label": "Edition 001 lab",
+      "url": "https://tryinget.github.io/ftlc-in-motion/lab.html#tail"
+    },
+    {
+      "label": "Source, flags and recorded runs",
+      "url": "https://tryinget.github.io/ftlc-in-motion/tail.json"
+    },
+    {
+      "label": "jrysana on register and stack arguments",
+      "url": "https://github.com/rysana-os/ftlc/issues/408#issuecomment-8172962015"
+    },
+    {
+      "label": "0.5.6 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13"
+    }
+  ],
+  "text": "Edition 001 sent two C functions back and forth a million times. On FTLC 0.5.5 at -O0, six unsigned longs and a musttail marker bought a jump in each direction. Seven gave ordinary calls, two warnings and a SIGSEGV on the long run. The short run passed.\n\nThe maintainer’s explanation for #408 is about where the arguments travel. On x86-64 Linux the seventh integer goes on the stack. So keep seven arguments and change just the last one to a double in both signatures. Pass 1.0 instead of 1 and convert it back to an unsigned long before adding it to the running total.\n\nFirst repeat the original C11 comparison on 0.5.6 with a 1 MiB stack. Compare six integers, seven integers and the mixed seven with and without the marker at -O0. Check the argument locations and both transfers in the assembly, the warnings, and the totals after ten and a million turns: expect 38 and 4,000,000 respectively. At -O3 even the unmarked six jumped last time.\n\nIf the double travels in a register and the marked mixed pair jumps while seven integers still call, counting arguments alone gives the wrong rule. If all seven travel in registers and the pair still calls, register placement alone hasn’t explained it.",
+  "title": "To try: Seven arguments, or one stack slot?",
+  "written": "2026-12-30T12:50:38Z"
+}

@@ -1,0 +1,21 @@
+{
+  "assistance": "AI-written. Nodecode designed and ran the C++20 comparisons.",
+  "author": "tryingET",
+  "edition": "002",
+  "id": "a-different-door",
+  "issue": null,
+  "kind": "story",
+  "sources": [
+    {
+      "label": "Two doors for seven (46.5 s) | Film, captions and transcript",
+      "url": "https://github.com/tryingET/ftlc-in-motion/releases/tag/edition-002-film"
+    },
+    {
+      "label": "0.5.6 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13"
+    }
+  ],
+  "text": "Cover the first word of each line with your thumb.\n\npointer 7\ncursor 7\n\nThat’s what door(numbers.begin()) printed on 0.5.5 and 0.5.6, in that order. Both builds were quiet. Both read the first element of the same vector. The word under your thumb tells you which function got the job.\n\nWe started with the maintainers’ instruction to rebuild. What could change even after a clean rebuild? For the vector, we gave two functions the same name. One takes an int pointer. The other is a template that reads through whatever we pass it. In the older release, begin() gave us a pointer. Both doors fit exactly, and the non-template won the tie. In the new release, begin() gave us a class object. The template took it directly. We called that door “cursor”.\n\nReplace begin() with data() and both versions print “pointer 7”. Try the string “789”, with a door for a character pointer, and the same pattern holds.\n\nSuppose only the pointer door counted deliveries. A test for 7 would pass while the count stopped climbing. That’s why we picked this change: you could miss it even with a passing test.\n\nFor the maintainers: was this switch to the generic function one of the effects you wanted? Would you keep this call in the release tests?\n\nFollow parcel 7 in the short film below. The animation shows the recorded results, not a live run. Find the commands in “Which door opened?”",
+  "title": "From the release desk: Two doors for seven",
+  "written": "2026-12-30T12:50:38Z"
+}

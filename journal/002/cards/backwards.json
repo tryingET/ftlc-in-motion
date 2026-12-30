@@ -1,0 +1,27 @@
+{
+  "assistance": "AI-assisted research and writing. Proposed comparison, not run for this edition.",
+  "author": "tryingET",
+  "edition": "002",
+  "id": "backwards",
+  "issue": 32,
+  "kind": "follow-up",
+  "outcome": "jrysana reversed the earlier “by design” decision on the reverse iterator. Report #32 stayed closed. The change concerns one part of that report.",
+  "previous": "001",
+  "sources": [
+    {
+      "label": "The 0.4.24 decision",
+      "url": "https://github.com/rysana-os/ftlc/issues/32#issuecomment-8095289140"
+    },
+    {
+      "label": "The 0.5.6 reversal",
+      "url": "https://github.com/rysana-os/ftlc/issues/32#issuecomment-8213850347"
+    },
+    {
+      "label": "0.5.6 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13"
+    }
+  ],
+  "text": "In 0.4.22, freecodersh tried to search a vector backwards. One end of the range came from std::make_reverse_iterator(v.end()), the other from v.rend(). The compiler saw two different types and couldn’t choose one for std::find_if. The search never started.\n\nThe 0.5.6 notes mention rbegin(). The missing half of the story is in the old thread: jrysana now names rend() too.\n\nTry {2, 3, 2, 4} on 0.5.5 and 0.5.6. Search backwards for 2 with those same endpoints. Then change just the finish iterator to std::make_reverse_iterator(v.begin()), including in the end check. That gives the algorithm two standard adaptors.\n\nA test that only checks for the value 2 would pass even if the search ran forwards. Check that the result isn’t the end and that its base() points at the 4, one past the rightmost 2. If only the all-adaptor version works on 0.5.6, keep the workaround for this case.",
+  "title": "To try: Which 2 did you find?",
+  "written": "2026-12-30T12:50:38Z"
+}
