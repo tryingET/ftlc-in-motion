@@ -148,6 +148,70 @@ if (yours) {
       : `open for ${age(d.from)} at the capture, ${comments}.`;
     get('told').replaceChildren(before, link, ` filed ${stamp(d.from)}, ${end}`);
   }
+  // The prompt and the command are printed in the page. Only digits and a checked version go in.
+  const templates = {prompt: get('prompt').textContent, closing: get('closing').textContent};
+  const copies = {prompt: 'Copy the prompt', closing: 'Copy the command'};
+  let current = '';
+  function fill() {
+    const version = get('worked').value.trim();
+    const ready = /^\d+$/.test(current) && /^\d{1,3}\.\d{1,3}\.\d{1,4}$/.test(version);
+    get('prompt').textContent = templates.prompt.replaceAll('NUMBER', current || 'NUMBER');
+    get('closing').textContent = ready
+      ? templates.closing.replace('NUMBER', current).replace('VERSION', version)
+      : current ? 'Type the version you tested. Then the command appears here.' : 'Pick your report first.';
+    get('by-hand').hidden = !!current;
+    for (const button of document.querySelectorAll('[data-copy]')) {
+      button.disabled = button.dataset.copy === 'prompt' ? !current : !ready;
+      button.textContent = copies[button.dataset.copy];
+    }
+    for (const button of get('waiting').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', button.value === current);
+    }
+  }
+  function check(number) {
+    current = number;
+    get('worked').value = '';
+    get('check-title').textContent = `Is #${number} already fixed? Check it with your own agent`;
+    get('check').open = true;
+    fill();
+    get('check').scrollIntoView({block: 'nearest'});
+    get('check-title').focus({preventScroll: true});
+  }
+  function offer(numbers) {
+    const buttons = numbers.map(number => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = number;
+      button.textContent = `#${number}`;
+      button.addEventListener('click', () => check(number));
+      return button;
+    });
+    get('waiting').replaceChildren(numbers.length > 1 ? 'Already fixed? Pick one to check: ' : 'Already fixed? Check it: ', ...buttons);
+    get('waiting').hidden = !numbers.length;
+    if (current && !numbers.includes(current)) {
+      current = '';
+      get('check').open = false;
+      get('check-title').textContent = 'Is your report already fixed? Check it with your own agent';
+    }
+    fill();
+  }
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const source = get(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        getSelection().selectAllChildren(source);
+        button.textContent = 'Selected. Now press copy';
+      }
+    });
+  }
+  get('by-hand').textContent = 'First pick your report above.';
+  get('tested').hidden = false;
+  get('worked').addEventListener('input', fill);
+
   function choose() {
     const term = get('who').value.trim().toLowerCase().replace(/^#(?=\d+$)/, '');
     const found = accounts.get(term) || (facts.has(term) ? [term] : []);
@@ -155,6 +219,7 @@ if (yours) {
     section.classList.toggle('chosen', mine.size > 0);
     for (const mark of marks) mark.classList.toggle('me', mine.has(mark.dataset.n));
     const waiting = found.filter(n => !facts.get(n).to).sort((a, b) => a - b);
+    offer(waiting);
     if (!term) get('told').textContent = 'Tap or point at a thread or a block, or type a name.';
     else if (!found.length) get('told').textContent = 'No report under that name yet.';
     else if (found.length === 1) tell('', found[0]);
@@ -169,7 +234,11 @@ if (yours) {
     });
     picture.addEventListener('click', event => {
       held = !!event.target.dataset.n;
-      if (held) tell('', event.target.dataset.n);
+      if (held) {
+        const number = event.target.dataset.n;
+        tell('', number);
+        if (!get('who').value) offer(facts.get(number).to ? [] : [number]);
+      }
     });
   }
   get('who').addEventListener('input', () => { held = false; choose(); });
