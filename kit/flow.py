@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime
 from math import ceil
 
-from . import doors
+from . import doors, retest
 from .display import report
 from .history import attribution
 from .press import date
@@ -178,7 +178,6 @@ def table(order, rows, per):
 
 
 def facts(item, rows, old, quiet):
-    latest = item['snapshot']['releases'][-1]['tag']
     output = []
     minutes = {r['number']: int(hours(r['created'], r['closed']) * 60) for r in rows if r['replied']}
     if minutes:
@@ -188,7 +187,7 @@ def facts(item, rows, old, quiet):
         length = f'{best} min' if best < 120 else f'{best // 60} hours'
         output.append(f'''<b>{length}</b> from filing to closing for {' and '.join(report(r['number']) for r in quick)}. The maintainer’s {'reply says' if len(quick) == 1 else 'replies say'} {names}. No other report with such a reply closed faster.''')
     if old:
-        output.append(f'''<b>{old:,}</b> reports had been open for 3 days or more at the capture. {quiet:,} of them had no comment. Is one yours? Try your program on {latest}. If the result has changed, say so in the thread.''')
+        output.append(f'''<b>{old:,}</b> reports had been open for 3 days or more at the capture. {quiet:,} of them had no comment. Is one yours? <a href="#check">Then check it on the newest release.</a>''')
     example = doors.CLOSED if doors.active(item) else ''
     output.append(f'''<b>Closed is not always fixed.</b> {example}And a row shows when a report was filed, not which version had the bug.''')
     return '<div class="facts">' + ''.join(f'<p>{text}</p>' for text in output) + '</div>'
@@ -209,7 +208,8 @@ def section(item):
 <p class="kicker">Every report &nbsp; / &nbsp; {date(wide.zero)} to {date(snapshot['end'])}</p><h2>Where did all the reports go?</h2>
 <p class="intro">{len(rows):,} filed. {closed:,} closed.{lead}</p>
 <div id="yours" class="interactive" hidden><label for="who">Find your reports</label><input type="search" id="who" list="names" placeholder="GitHub name or #number" autocomplete="off"><datalist id="names"></datalist>
-<p id="told" role="status"></p></div>
+<p id="told" role="status"></p><p id="waiting" hidden></p></div>
+{retest.panel()}
 {wide.svg(old)}{tall.svg(old)}
 <p class="note">Each block is an open report. Bright ones have a comment. Each thread is a closed report and ends when it was closed. The count uses the release named in the maintainer’s “Fixed in” reply ({replied:,} reports), otherwise the newest release at closing time ({closed - replied:,}).</p>
 {facts(item, rows, old, quiet)}{table(order, rows, wide.per)}</div></section>'''
