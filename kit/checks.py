@@ -13,7 +13,9 @@ from .pages import render
 ASSETS = {'kit/journal.css', 'kit/reader.js'}
 OTHER = {'.gitattributes', '.gitignore', 'motion.py', 'Justfile', 'README.md', 'CONTRIBUTING.md',
          'METHOD.md', 'NOTICE.md', 'LICENSES/Frontier-Labs-Rider.txt', '.github/CODEOWNERS',
-         '.github/pull_request_template.md', '.github/workflows/journal.yml'}
+         '.github/pull_request_template.md', '.github/workflows/journal.yml',
+         'skills/ftlc-report-issue/SKILL.md', 'skills/ftlc-report-issue/NOTICE.md',
+         'skills/ftlc-report-issue/LICENSE', 'skills/ftlc-report-issue/scripts/draft.py'}
 TOOLS = r'(?:(?:kit|tests)/[a-z_]+\.py|skills/motion-[a-z-]+/SKILL\.md)'
 
 
