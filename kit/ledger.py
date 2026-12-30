@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from html import escape as h
 
-from . import doors, flow
+from . import doors, flow, people
 from .display import link, report
 from .history import attribution
 from .press import date
@@ -130,51 +130,6 @@ def movement(rows, missing, previous, current):
 <th scope="col">Closed at {last}</th></tr></thead><tbody>{''.join(changes)}</tbody></table></div>{absent}'''
 
 
-def reporter_matrix(people, tags, noun):
-    head = ''.join(f'<th scope="col">{tag}</th>' for tag in tags)
-    body = []
-    for account, entries in people:
-        counts = Counter(row['tag'] for row in entries if row['after'] == 'open')
-        if counts:
-            cells = ''.join(f'<td>{counts[tag]}</td>' if counts[tag] else '<td class="zero">·</td>' for tag in tags)
-            name = link(f'#account-{account}', entries[0]['login'])
-            body.append(f'<tr><th scope="row">{name}</th>{cells}<td>{sum(counts.values())}</td></tr>')
-    return f'''<details id="people-matrix" open><summary>Reporter × release matrix / {len(body)} {noun} with open reports</summary>
-<div class="tablebox heat" tabindex="0" role="region" aria-label="Open reports by filing release and account"><table>
-<caption>All open reports by filing window. A dot means zero. Choose a reporter to see their reports below.</caption>
-<thead><tr><th scope="col">Reporter</th>{head}<th scope="col">Total</th></tr></thead><tbody>{''.join(body)}</tbody></table></div></details>'''
-
-
-def ledger_row(account, entries, index, maxima, links, matched, readings):
-    name = h(entries[0]['login'])
-    groups = defaultdict(list)
-    for row in entries:
-        groups[row['tag'], row['before'], row['after']].append(row['number'])
-    items = []
-    for (tag, before, after), numbers in groups.items():
-        start = {'new': 'filed since', 'unseen': 'not seen'}.get(before, before)
-        journey = after if before == 'first' else f'{start} → {after}'
-
-        def jump(number):
-            follow = ' '+link('#'+links[number], 'story') if number in links else ''
-            mark = ' <strong>match</strong>' if number in matched else ''
-            other = ''.join(' '+link(f'../{serial}/#report-{number}', label)
-                            for serial, label, seen in readings if number in seen)
-            return f'<span id="report-{number}">{report(number)}{mark}{follow}{other}</span>'
-
-        items.append(f'<li data-tag="{tag}" data-from="{before}" data-to="{after}"><b>{tag} / {journey}</b> '
-                     + ' '.join(jump(n) for n in sorted(numbers)) + '</li>')
-    open_tags = [r['tag'] for r in entries if r['after'] == 'open']
-    count = sum(r['number'] in matched for r in entries)
-    return f'''<details class="reporter" id="account-{account}" data-open="{len(open_tags)}" data-matches="{count}">
-<summary><span class="rank">{index}</span><b class="who">{name}</b>
-<span class="score good">{bar(count, maxima[0])}<strong>{count}</strong><span>matched</span></span>
-<span class="score">{bar(len(open_tags), maxima[1])}<strong>{len(open_tags)}</strong><span>open</span></span>
-<span class="since"><span class="sr-only">Earliest open window: </span>{open_tags[0] if open_tags else 'None'}</span>
-<span class="switch" aria-hidden="true"></span></summary>
-<div class="entry"><ul class="ids">{''.join(items)}</ul></div></details>'''
-
-
 def neighbours(site, item):
     """Only offer an issue link where the other capture actually contains it."""
     readings = []
@@ -189,51 +144,15 @@ def matrix_nav(readings):
     return ' / '.join(link('../'+number+'/#matrix', 'Matrix '+label) for number, label, _ in readings)
 
 
-def ledger(item, rows, tags, readings):
-    first = item['number'] == '001'
-
-    accounts, links = defaultdict(list), {}
+def board(site, item, rows, tags, readings):
+    links = {}
     for card in item['cards']:
         if card['issue'] and card['kind'] not in ('profile', 'correction'):
             links.setdefault(card['issue'], 'card-'+card['id'])
     if doors.active(item):
         links.update({n: 'journey-'+str(n) for n in doors.THREADS})
-    keys = {}
-    for row in sorted(rows, key=lambda x: (x['created'], x['number'])):
-        uid = keys.setdefault(row['login'], 'name-'+str(row['number'])) if first else row['account']
-        accounts[uid].append(row)
-    replies = attribution(item['snapshot'], [r['tag'] for r in item['releases']]) if first else item['delta']
-    matched = {n for matches in replies['matched'].values() for n in matches}
-
-    def key(pair):
-        _, entries = pair
-        return (-sum(r['number'] in matched for r in entries), -sum(r['after'] == 'open' for r in entries),
-                entries[0]['login'].casefold())
-    people = sorted(accounts.items(), key=key)
-    maxima = tuple(max(-key(p)[i] for p in people) for i in (0, 1))
-    panels = ''.join(ledger_row(uid, group, i, maxima, links, matched, readings) for i, (uid, group) in enumerate(people, 1))
-    choices = ''.join(f'<option>{tag}</option>' for tag in tags)
-    noun = 'names' if first else 'accounts'
-    guide = ('Edition 001 recorded public names, not account IDs. We group exact spellings in this reading only.' if first else
-             f'Each line shows the filing window and the state at Editions {item["previous"]} → {item["number"]}. “Filed since” means after the earlier cutoff.')
-    states = [('first-open', 'Open'), ('first-closed', 'Closed')] if first else [
-        ('open-open', 'Open both times'), ('open-closed', 'Open → closed'), ('closed-open', 'Closed → open'),
-        ('closed-closed', 'Closed both times'), ('new-open', 'Filed since → open'), ('new-closed', 'Filed since → closed'),
-        ('unseen-open', 'Not seen → open'), ('unseen-closed', 'Not seen → closed')]
-    routes = ''.join(f'<option value="{code}">{label}</option>' for code, label in states)
-    arrows = 'Use the arrows beside a report to follow its number into another edition.' if readings else ''
-    return f'''<section class="wrap section" id="board"><div class="duo"><div><p class="kicker">People / The ledger</p>
-<h2>{len(people)} {noun}.<br>Find a report.</h2></div><div><p>{guide} {arrows}</p>
-<p class="note">Matched counts closed reports with a qualifying reply for one new release. Open covers all windows. Bars use their column maximum. These are not ratings. We follow reports by number, not by name.</p></div></div>
-{reporter_matrix(people, tags, noun)}
-<div id="filters" class="interactive" hidden>
-<label>Reporter or issue<input type="search" id="find" autocomplete="off" placeholder="Name or #number"></label>
-<label>Filed under<select id="when"><option value="">All windows</option>{choices}</select></label>
-<label>Journey<select id="route"><option value="">Any status</option>{routes}</select></label>
-<label>Order by<select id="sort"><option value="matches">Fix replies</option><option value="open">Open reports</option><option value="name">Account name</option></select></label>
-<button type="button" id="clear">Clear</button></div><p id="visible" class="note" aria-live="polite"></p>
-<div class="guide" aria-hidden="true"><span>No.</span><span>Reporter</span><span>Matched / {maxima[0]} max</span><span>Open / {maxima[1]} max</span><span>Earliest</span></div>
-<div id="ledger" data-noun="{noun}">{panels}</div></section>'''
+    stories = {p['name'] for p in site.editions['001']['people']}
+    return people.section(item, rows, tags, readings, links, stories)
 
 
 def original(site, item):
@@ -247,9 +166,9 @@ def original(site, item):
     return f'''<section class="on-dark section" id="matrix"><div class="wrap">
 <p class="kicker">The filing tide / Edition 001</p><h2>570 lights still on.</h2>
 <p class="reading">Each light is an open report in the 29 December capture. A window is the release current when it was filed, not necessarily the version tested. Narrow screens show bars.</p>
-<p><a href="#board">Find a reporter ↓</a> &nbsp; <a href="#filters" class="filter-link" hidden>Search by issue ↓</a> &nbsp; {matrix_nav(readings)}</p>
+<p><a href="#board">Find a person or report ↓</a> &nbsp; {matrix_nav(readings)}</p>
 {windows(item, rows, tags)}<div class="endlinks"><a href="../../observatory.html#tide">Original chart and method →</a>
-<a class="button" href="../../observatory.html#board">Meet the reporters →</a></div></div></section>{ledger(item, rows, tags, readings)}'''
+<a class="button" href="../../observatory.html#board">Meet the reporters →</a></div></div></section>{board(site, item, rows, tags, readings)}'''
 
 
 def census(site, previous, item):
@@ -264,7 +183,7 @@ def census(site, previous, item):
     return f'''{flow.section(item)}<section class="on-dark section" id="matrix"><div class="wrap" id="tide">
 <div class="duo"><div><p class="kicker">The filing tide / {previous['number']} → {item['number']}</p><h2>{len(opened):,} open.<br>{len(carried):,} carried over.</h2>
 <p>Of the reports open at both readings, {sum(r['comments'] for r in carried):,} had a different number of comments. The two captures can’t tell us every event in between.</p>
-<p>{matrix_nav(readings)} / <a href="#board">Find a reporter ↓</a> <a href="#filters" class="filter-link" hidden>Search by issue ↓</a></p></div>
+<p>{matrix_nav(readings)} / <a href="#board">Find a person or report ↓</a></p></div>
 <div>{movement(rows, missing, previous, item)}</div></div>
 <p class="reading">One square per open report. Choose a release to see who filed what. The release was current when the report arrived, not necessarily when a problem began. Narrow screens show bars instead.</p>
-{windows(item, rows, tags, previous['number'])}</div></section>{ledger(item, rows, tags, readings)}'''
+{windows(item, rows, tags, previous['number'])}</div></section>{board(site, item, rows, tags, readings)}'''
