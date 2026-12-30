@@ -59,6 +59,14 @@ These are portable instructions, not a required agent runtime. From this checkou
 
 Only `collect` (upstream public data) and `verify-live` (this journal's public site) contact remote servers. Git operations are separate. No automatic posting, model calls or media production. The [method](METHOD.md) describes the evidence, what the checks can prove, and the difference between a closed report and a verified fix.
 
+### Found a compiler problem instead?
+
+Use [ftlc-report-issue](skills/ftlc-report-issue/SKILL.md) to decide privately whether to report it. Try: “FTLC and Clang disagree on my example. What evidence is missing? Don't run code or go online.” The skill separates a new report from a follow-up or a reason to stop. It never submits anything.
+
+Use the [browser form](https://tryinget.github.io/ftlc-in-motion/contribute.html#report-lab) to organize notes you already have. Use the skill to investigate what happened and decide whether a draft is warranted.
+
+Read it here or copy the [whole folder](skills/ftlc-report-issue), including its notice and license. Its optional Python 3.11+ formatter works offline, without `motion.py`. Live checks and running examples need separate permission.
+
 ## What stays put
 
 The first issue stays at the [original address](https://tryinget.github.io/ftlc-in-motion/). Its [companion](https://tryinget.github.io/ftlc-in-motion/editions/001/) carries dated corrections and additions. The [machine-readable catalogue](https://tryinget.github.io/ftlc-in-motion/journal.json) points to the latest edition and its sources. All 49 original paths remain in Git. Five pages gained journal links, `edition.json` gained a catalogue pointer, and `checksums.txt` was refreshed. [The original files and hashes](https://github.com/tryingET/ftlc-in-motion/tree/0b67cbb3de3f560947add1aafa8fd3e8aa4e312b) remain available together.
