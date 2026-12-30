@@ -1,0 +1,64 @@
+name: Journal
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  history:
+    name: Published history
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Compare Git objects independently of the generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import re, subprocess
+          from hashlib import sha256
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          # pull_request checks out the synthetic merge. Its first parent is the actual base.
+          git('rev-parse', '--verify', 'HEAD^2')
+          base = git('rev-parse', '--verify', 'HEAD^1').decode().strip()
+          original = '0b67cbb3de3f560947add1aafa8fd3e8aa4e312b'
+          git('merge-base', '--is-ancestor', base, 'HEAD')
+          files = git('ls-tree', '-r', '-z', '--name-only', original).split(b'\0')[:-1]
+          hashes = b''.join(sha256(git('show', 'HEAD:'+p.decode())).hexdigest().encode()+b'  '+p+b'\n'
+                            for p in sorted(files))
+          if sha256(hashes).hexdigest() != 'e4dcdcae7204f30d4f2781a344c5be6e4133955983a0a8f251779b66d91062f7':
+              raise SystemExit('Published edition changed')
+          paths = git('diff', '--name-only', '--no-renames', '-z', base, 'HEAD').split(b'\0')[:-1]
+          if any(p.startswith(b'journal/') for p in paths):
+              git('diff', '--exit-code', '--quiet', '--diff-filter=a', '--no-renames', base, 'HEAD', '--', 'journal/')
+              article = rb'(journal/.+|journal\.json|(archive|experiments|join|people)/index\.html|editions/[0-9]{3}/(index\.html|changes\.json))'
+              if not all(re.fullmatch(article, p) for p in paths):
+                  raise SystemExit('Keep contributions separate from kit and policy changes')
+          for entry in git('ls-tree', '-r', '-z', 'HEAD').split(b'\0')[:-1]:
+              if not entry.startswith(b'100644 blob '):
+                  raise SystemExit('Only plain, non-executable files belong on the site')
+          print('Published paths checked against Git objects.')
+          PY
+  edition:
+    name: Offline edition
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check committed output and run offline tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse --verify HEAD^2 >/dev/null
+          python3 -B motion.py check --base HEAD^1
+          python3 -B -m unittest discover -s tests -v
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
