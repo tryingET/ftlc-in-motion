@@ -76,18 +76,103 @@
       "source": "journal/002/edition.json",
       "through": "0.5.6",
       "title": "The file you want to fail"
+    },
+    {
+      "cards": [
+        {
+          "issue": 1061,
+          "kind": "story",
+          "path": "editions/003/#card-ask-first",
+          "source": "journal/003/cards/ask-first.json",
+          "target": null,
+          "written": "2026-12-30T22:07:50Z"
+        },
+        {
+          "issue": null,
+          "kind": "story",
+          "path": "editions/003/#card-nosy-operator",
+          "source": "journal/003/cards/nosy-operator.json",
+          "target": null,
+          "written": "2026-12-30T22:07:50Z"
+        },
+        {
+          "issue": 542,
+          "kind": "story",
+          "path": "editions/003/#card-empty-tank",
+          "source": "journal/003/cards/empty-tank.json",
+          "target": null,
+          "written": "2026-12-30T22:45:26Z"
+        },
+        {
+          "issue": 605,
+          "kind": "follow-up",
+          "path": "editions/003/#card-left-out-test",
+          "source": "journal/003/cards/left-out-test.json",
+          "target": null,
+          "written": "2026-12-30T22:45:26Z"
+        },
+        {
+          "issue": 408,
+          "kind": "follow-up",
+          "path": "editions/003/#card-seventh-seat",
+          "source": "journal/003/cards/seventh-seat.json",
+          "target": null,
+          "written": "2026-12-30T22:45:26Z"
+        },
+        {
+          "issue": null,
+          "kind": "story",
+          "path": "editions/003/#card-last-word",
+          "source": "journal/003/cards/last-word.json",
+          "target": null,
+          "written": "2026-12-30T22:50:19Z"
+        },
+        {
+          "issue": 410,
+          "kind": "experiment",
+          "path": "editions/003/#card-packet",
+          "source": "journal/003/cards/packet.json",
+          "target": null,
+          "written": "2026-12-30T22:50:19Z"
+        },
+        {
+          "issue": null,
+          "kind": "story",
+          "path": "editions/003/#card-right-step",
+          "source": "journal/003/cards/right-step.json",
+          "target": null,
+          "written": "2026-12-30T22:50:19Z"
+        },
+        {
+          "issue": null,
+          "kind": "experiment",
+          "path": "editions/003/#card-steps",
+          "source": "journal/003/cards/steps.json",
+          "target": null,
+          "written": "2026-12-30T22:50:19Z"
+        }
+      ],
+      "delta": "editions/003/changes.json",
+      "number": "003",
+      "path": "editions/003/",
+      "previous": "002",
+      "source": "journal/003/edition.json",
+      "through": "0.5.8",
+      "title": "Right step, wrong floor"
     }
   ],
   "generated": {
-    "archive/index.html": "ac7529590f84b4bf1acdac941a934b57e64625c5328adbccce890287eb1987f7",
-    "editions/001/index.html": "de2d4708f5c62ee9320338f304d655cfdeac3d1b7f1df8f2c04f61f0348f5993",
+    "archive/index.html": "5b7a9633a72db90df576ef2cb2d20312ca201ac68369813ba6111e732fc28779",
+    "editions/001/index.html": "613f590aea6fdcafd090b132bda3674fa5cdfa1c1f2d4dac3845dbff0a89c870",
     "editions/002/changes.json": "6b7f39fefd2e5d943d688434d3f2062b354cce55715b6c888b1204078da96970",
-    "editions/002/index.html": "5643c7b034efc25c59dee9958cdae5ab8c7eeaf27d25794934de0bed2ed7e5a3",
-    "experiments/index.html": "80423f439591bbe223211df99de6dac6f61b71136c0cafa60fe7259fe3fc1268",
+    "editions/002/index.html": "56d8cb9e3df27b7a936f43ed696009424fadb6c6105add1a41206174f65b8441",
+    "editions/003/changes.json": "ab7082aa08a0619b2167d55f40dc1d57bc6513c3304cbb5c9bc4369f890de96d",
+    "editions/003/index.html": "44ad8f22c10ec63bd68abcc0939460693fdfc94c2982fc99175912236f814449",
+    "experiments/index.html": "4243538079ee1a732dd1799c897ebfb9c684c3900b773d64be440b260899408e",
     "join/index.html": "5d5bf6701506c06213313797abac44b205c715d65b2e376912aa358a995c1b02",
-    "people/index.html": "b5f742ff87d0f741a81edbec4367ad6db4e9208b873bfd63db7c23dba9daf857"
+    "people/index.html": "311e98136ce7a2163fe7fb889a8518f38b28cccc76ef7e025b94bd992cf71489"
   },
-  "latest": "002",
+  "latest": "003",
   "notice": "https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md",
   "originalCommit": "0b67cbb3de3f560947add1aafa8fd3e8aa4e312b",
   "records": {
@@ -101,7 +186,24 @@
     "journal/002/cards/packet.cpp": "1fb5df4ce07513b013b86c3f7687d871229bfc8c1b80814dd05a508331b45153",
     "journal/002/cards/packet.json": "c655ee8a44fd488602ffe30d2a7629f197f3d4050d8e6004f9225e48f420370d",
     "journal/002/edition.json": "2635bdf12ac31f3a9d6772d4bf7093e753f7985fefa886b565fa2452999a99b7",
-    "journal/002/snapshot.json": "179b7fb1d783de257b27e241ae29614db511674c67228765c910809e65334e7c"
+    "journal/002/snapshot.json": "179b7fb1d783de257b27e241ae29614db511674c67228765c910809e65334e7c",
+    "journal/003/cards/ask-first.json": "fb3584612d7c267b871259cedda93c0ce555e485c0c7bbf07cbdf53086b847f8",
+    "journal/003/cards/empty-tank.json": "42be17b46f6609e24857df8a99d0a41d725fe46e5963f3cfd4917f571b1d25d2",
+    "journal/003/cards/last-word.json": "a7be4c7ac8694b122f8069f2b4053d2a5a766580bed6c6e26bce7d170d6d1e18",
+    "journal/003/cards/left-out-test.json": "dcb04c9a93b37e0e8438703e84a32577d8f0ba3e1aae728de810e1acaf480238",
+    "journal/003/cards/nosy-operator.json": "a28edc1a9c758c80d8f2b7368b6800bbacea55b973fd099438b137cc59efd243",
+    "journal/003/cards/packet.cpp": "1fb5df4ce07513b013b86c3f7687d871229bfc8c1b80814dd05a508331b45153",
+    "journal/003/cards/packet.json": "977cc7c3bc215cf466867bbb3ecf2d60ca78da1042ca8063e302a3940eb4e1c9",
+    "journal/003/cards/right-step.json": "703016c0a5b7a2295cc5487bf0b657fbe42023037fa5b96e2d5656ea9c83fd2a",
+    "journal/003/cards/seventh-seat.json": "d41a63984c544e474582203a691f5ae0d39dc3ccd2322d0b29dd2ab6b03b9d7e",
+    "journal/003/cards/steps.json": "34497f6b1a61b36120b24c359f6ef655386652b9334c339c70e010c2d19cd930",
+    "journal/003/cards/steps/a.cpp": "76fa06bd5c20d1b5c43a28134ad73eb15c5ad025fd8ec3f638623f4ce2cd4ba7",
+    "journal/003/cards/steps/b.cpp": "14cbea48cf042ab3cdcd617a243339ce30a228c8e0b382120228e63ac136d734",
+    "journal/003/cards/steps/steps.h": "563fa2eb120e9e8fda35d16963ffe0b7e4ff3690d07e1d38b3759e30b50ffb47",
+    "journal/003/checks.json": "5bc735659f957dc24a4e1e92b0fe4c9d28f6cb2bbbe0403129e9949b3c8c6791",
+    "journal/003/edition.json": "e6a28aa5f6c4613c937049587e26e98318f92c5277485581ec3209d71b65bc63",
+    "journal/003/readings/0.5.7.json": "6b78cb1704a5b47343b4983f7b5188c63380ee699c9f2d04b82d9db8e83a30d6",
+    "journal/003/snapshot.json": "65426f88df077dc9174f20d336ce4937587e2bc2149d2bb202fff46585d2430f"
   },
   "rehearsal": false,
   "schema": "motion.catalogue.v1"
