@@ -6,10 +6,10 @@ description: >-
   C/C++, compiler crashes, duplicate checks and retests after a fix. Not for
   filing, feature requests, patching FTLC, or writing articles.
 compatibility: Python 3.11+ standard library for offline formatting. Live checks need authorized read access to GitHub and an isolated, trusted toolchain.
-license: LicenseRef-Motion-No-Training-2 (see LICENSE and NOTICE.md)
+license: MIT
 metadata:
   owner: tryingET
-  version: "1.0.0"
+  version: "1.0.1"
   last_verified: "2026-12-30"
 ---
 
@@ -20,7 +20,8 @@ metadata:
 Return **one decision** and the evidence that would change it. Work privately.
 Never post, reopen, upload, create a PR, or change the user's compiler. No
 permission to run code, use a service or disclose input follows from this skill.
-Read [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE) before using hosted tools.
+
+Skill: [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for source credits.
 
 ## Workflow: establish what failed
 

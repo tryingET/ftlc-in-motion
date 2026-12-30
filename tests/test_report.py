@@ -1,5 +1,6 @@
 """Synthetic cases exercise formatting only. No compiler, GitHub or user files."""
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -133,8 +134,12 @@ class Report(unittest.TestCase):
         self.assertEqual({name for name in checks.OTHER if name.startswith(prefix)}, names)
         for name in ('case.json', 'scripts/other.py', 'draft.md'):
             self.assertIsNone(re.fullmatch(checks.TOOLS, prefix + name))
+        notice = (ROOT / 'NOTICE.md').read_text('utf-8')
+        self.assertIn(f'| `{prefix}` | [MIT License]({prefix}LICENSE)', notice)
+        self.assertIn('`skills/motion-*/`', notice)
         rider = ROOT / 'LICENSES/Frontier-Labs-Rider.txt'
-        self.assertEqual((SKILL / 'LICENSE').read_bytes(), rider.read_bytes())
+        self.assertEqual(hashlib.sha256(rider.read_bytes()).hexdigest(),
+                         '5c9e77a8adf38808d3f3e99878f56ea672a0a46352d290d1301f0a85e8fa8f26')
         self.assertIn(f']({prefix}SKILL.md)', (ROOT / 'README.md').read_text('utf-8'))
 
     def test_standalone(self):
@@ -145,4 +150,11 @@ class Report(unittest.TestCase):
         self.assertIn(CASE['template'], guide)
         self.assertNotRegex(guide, r'\bmotion-[a-z]+|/(?:home|Users|scratch)/|file://|\.\./')
 
-        self.assertIn('LicenseRef-Motion-No-Training-2', (SKILL / 'LICENSE').read_text('utf-8'))
+    def test_mit_only(self):
+        # GitHub's MIT template with the original copyright line and LF endings.
+        expected = 'ee5474fbf192c4bf231dfda879d4e8ecd5cad5021dc860fd8bff94011a679260'
+        self.assertEqual(hashlib.sha256((SKILL / 'LICENSE').read_bytes()).hexdigest(), expected)
+        guide = (SKILL / 'SKILL.md').read_text('utf-8')
+        self.assertEqual(re.findall(r'^license: (.*)$', guide, re.M), ['MIT'])
+        for path in (SKILL / 'NOTICE.md', SKILL / 'SKILL.md', SKILL / 'scripts/draft.py'):
+            self.assertNotRegex(path.read_text('utf-8'), r'(?i)LicenseRef-|Frontier Labs|\b(?:rider|train(?:ing)?|distill(?:ation)?)\b')

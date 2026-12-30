@@ -1,57 +1,21 @@
-FTLC in Motion | Contributor kit license
-MIT-based grant with Frontier Labs Rider, version 2 (no training)
-LicenseRef-Motion-No-Training-2
+MIT License
 
 Copyright (c) 2026 the contributors
 
-This is a custom license, not the standard MIT License. See NOTICE.md for
-scope. “Work” means the material the rightsholders offer under these terms.
-It does not include unrelated inputs, independent facts, or third-party
-material merely because the kit reads, displays or links to them.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of the Work to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Work, and to permit persons to whom the Work is
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-1. Include the above copyright notice and this entire license, including
-   the unmodified rider, in all copies or substantial portions of the Work
-   and derivative works. Keep these conditions on the covered material in
-   any redistribution or sublicense. Do not grant contrary permissions.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-2. FRONTIER LABS RIDER | Use tools freely. Do not train on the Work.
-
-   Anyone may use the Work with local or hosted tools, including AI models,
-   assistants and agent fleets. This includes the providers operating those
-   tools. Reading, processing prompts, inference, retrieval, search indexing,
-   analysis, evaluation, debugging, generating changes and publishing results
-   are permitted, subject to the no-training condition below. A provider's
-   identity does not bar it from providing those services.
-
-   No one may use the Work or its derivatives, directly or indirectly, to
-   train, pretrain, fine-tune, distill or otherwise update a machine-learning
-   model's learned parameters. No one may prepare, collect, supply or use
-   training data for that purpose from the Work or its derivatives. This
-   includes using an agent's answers, summaries, demonstrations, traces,
-   labels, synthetic examples or other transformations of the Work to teach
-   another model. Calling a training step “evaluation” does not exempt it.
-   Do not commission or authorize another party to do any of these things.
-
-   This condition applies equally to individuals, employers, employees,
-   contractors, tool and service providers, labs (including OpenAI, Anthropic,
-   xAI and PRC frontier labs), affiliates, and anyone operating agents or
-   fleets on their own or another's behalf. It follows the covered material
-   through intermediaries. It does not claim rights over independent work
-   simply because an author used a tool.
-
-   This rider controls in case of conflict. Violation terminates the
-   violator's permissions under this license. Nothing here limits uses that
-   applicable law permits without a license.
-
-THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE
-WORK.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
