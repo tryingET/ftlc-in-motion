@@ -10,7 +10,15 @@ from .common import SITE, need, safe, sha, unique, web, write
 from .frozen import ORIGINAL
 from .pages import render
 
-ASSETS = {'kit/journal.css', 'kit/reader.js'}
+# Finished films are not part of an ordinary contribution. Pin each approved file.
+MEDIA = {
+    'kit/media/quay.webp': 'a87621b6b9676fd396a5086b3fac30212c6681bd72155f830f605a9522ce8953',
+    'kit/media/two-doors.mp4': '1a166360ba335a8ad6273bada610127925fb2e9953c995359c448c0c45bfe56f',
+    'kit/media/two-doors.vtt': 'bd6dbc326d33b540029affd04507cc60c3d86cdc234e791103ff9265b9fbe73f',
+    'kit/media/two-doors.webp': 'fd8817cdf5f268d329f197e3eb7f338db56b730c752b0dd02d8f6f886b2406a4',
+}
+ASSETS = {'kit/journal.css', 'kit/reader.js'} | MEDIA.keys()
+
 OTHER = {'.gitattributes', '.gitignore', 'motion.py', 'Justfile', 'README.md', 'CONTRIBUTING.md',
          'METHOD.md', 'NOTICE.md', 'LICENSES/Frontier-Labs-Rider.txt', '.github/CODEOWNERS',
          '.github/pull_request_template.md', '.github/workflows/journal.yml',
@@ -169,7 +177,10 @@ def scope(root, site, outputs, base):
         need(not check_mode or not path.stat().st_mode & 0o111, f'executable file: {name}')
         if name not in site.originals:
             limit = 8_000_000 if name.endswith(('/snapshot.json', '/changes.json')) else 2_000_000
+            if name == 'kit/media/two-doors.mp4':
+                limit = 4_071_119
             need(path.stat().st_size <= limit, f'file budget exceeded: {name}')
+
     if not base:
         return
     try:
@@ -200,7 +211,10 @@ def check(root, site, base=None, sample=False):
     if not sample:
         scope(root, site, outputs, base)
     names = public(site, outputs)
+    for name, digest in MEDIA.items():
+        need(sha(safe(root, name).read_bytes()) == digest, f'{name}: film asset differs')
     count = links(root, names)
+
     print(f'{len(site.editions)} edition(s), {len(site.originals)} original paths, '
           f'{len(site.sources)} added records, {count} link checks. '
           + (f'History checked against {base}.' if base else 'No Git base comparison.'))

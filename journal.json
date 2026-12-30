@@ -79,13 +79,13 @@
     }
   ],
   "generated": {
-    "archive/index.html": "9abd8aae1ade64b9b37f05fdd992877f35c48d849b4a4af82ebef2a7f14f160b",
-    "editions/001/index.html": "1485091be839008e2a3bf1e06863e81a0191f745eb959174a6ff182fc0639c14",
+    "archive/index.html": "2c2e81ba578a04db20136a8ebc29dc33bccd246d3c1b4388f1421bf093a1d82f",
+    "editions/001/index.html": "a613dcd1a5f25600964b8aced027e20483e4112515942b3a59c4a9ed16674284",
     "editions/002/changes.json": "6b7f39fefd2e5d943d688434d3f2062b354cce55715b6c888b1204078da96970",
-    "editions/002/index.html": "543e9c67e295d59d01ae1ee6b495912191fb8ea1c8228f1baaefb68c6f3ba711",
-    "experiments/index.html": "58ee34df8d6c887c49e5ffad7426850b2cbf31160067feb2f38264f595cf23e7",
-    "join/index.html": "e31b5a8e066d89c9869aefff9249df5d2080e4d2407c2941a6259332c3ac5305",
-    "people/index.html": "721d0f66d4bdb8f147679417f54cce71001c3f127f565d71d491f5f3bcccdfa1"
+    "editions/002/index.html": "f61aa1b5c3fc6d389138404b9015b5e6c8ebdbbf015343c0f67a73710c5ba323",
+    "experiments/index.html": "80423f439591bbe223211df99de6dac6f61b71136c0cafa60fe7259fe3fc1268",
+    "join/index.html": "5d5bf6701506c06213313797abac44b205c715d65b2e376912aa358a995c1b02",
+    "people/index.html": "b5f742ff87d0f741a81edbec4367ad6db4e9208b873bfd63db7c23dba9daf857"
   },
   "latest": "002",
   "notice": "https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md",

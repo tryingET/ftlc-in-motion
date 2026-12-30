@@ -93,9 +93,10 @@ def verify(root, names, url=SITE):
             need(mime in expected.get(path.suffix, {mime}), f'{route}: {mime}')
             need(sha(reply.read(path.stat().st_size + 1)) == digest, f'{address}: different bytes')
         print(f'{digest}  {address}', flush=True)
-    req = Request(url+'third-light.mp4', headers={**headers, 'Range': 'bytes=1-16'})
-    with opener.open(req, timeout=30) as reply:
-        local = (root / 'third-light.mp4').read_bytes()
-        need(reply.status == 206 and reply.headers['Content-Range'] == f'bytes 1-16/{len(local)}'
-             and reply.read(17) == local[1:17], 'video range mismatch')
+    for movie in sorted(name for name in names if name.endswith('.mp4')):
+        req = Request(url+movie, headers={**headers, 'Range': 'bytes=1-16'})
+        with opener.open(req, timeout=30) as reply:
+            local = safe(root, movie).read_bytes()
+            need(reply.status == 206 and reply.headers['Content-Range'] == f'bytes 1-16/{len(local)}'
+                 and reply.read(17) == local[1:17], f'{movie}: video range mismatch')
     print(f'{len(paths)} matching URLs and video seeking. .nojekyll checked in Git only.')

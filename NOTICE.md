@@ -15,7 +15,8 @@ Check the service and workspace settings before sending covered material.
 | `journal/` | Original new editorial contributions (including examples) are submitted under the same rider. Attribution stays with their authors. Facts, upstream metadata and credited quotations retain their own status. |
 | `editions/`, `archive/`, `experiments/`, `people/`, `join/`, `journal.json` | Mixed generated output. The new design and original contributions carry the rider. Displaying earlier text, third-party material or facts does not change their terms. |
 | `skills/ftlc-report-issue/` | [MIT License](skills/ftlc-report-issue/LICENSE) only, for the entire folder. No separate notice file is required. |
-| `motion.py`, `kit/`, `tests/`, `skills/motion-*/`, `*.md` at the root, `Justfile`, `.github/`, `.gitattributes`, `.gitignore` | New contributor kit, including its documentation, templates and checks: the custom license above. |
+| `kit/media/` | No new grant. Finished films, captions and opening frames retain their existing terms, including the [Edition 002 film credits](https://github.com/tryingET/ftlc-in-motion/releases/tag/edition-002-film). |
+| `motion.py`, `kit/` except `kit/media/`, `tests/`, `skills/motion-*/`, `*.md` at the root, `Justfile`, `.github/`, `.gitattributes`, `.gitignore` | New contributor kit, including its documentation, templates and checks: the custom license above. |
 | `LICENSES/Frontier-Labs-Rider.txt` | Carry this license text, including the rider, verbatim with the covered material. Permission to modify the kit does not permit changing its terms. |
 
 Submitting a contribution means you have the right to publish it and grant the

@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.230
+Watch parcel number seven. Which door will it take?
+
+2
+00:00:04.217 --> 00:00:07.507
+Each door stands for a function. The compiler picks one.
+
+3
+00:00:08.467 --> 00:00:11.427
+With the older compiler, I take the door on the left.
+
+4
+00:00:12.383 --> 00:00:15.303
+Build me again with the new release. Now I go right.
+
+5
+00:00:16.300 --> 00:00:18.880
+Check only the number, and you miss the change.
+
+6
+00:00:19.842 --> 00:00:22.772
+For this vector, the old version gives me a pointer.
+
+7
+00:00:23.758 --> 00:00:27.108
+Now I get a class object. That selects the other function.
+
+8
+00:00:28.092 --> 00:00:30.912
+Try a string of digits. The same thing happens.
+
+9
+00:00:31.883 --> 00:00:33.943
+What if I ask for a pointer instead?
+
+10
+00:00:34.925 --> 00:00:37.585
+Both versions send me through the door on the left.
+
+11
+00:00:38.550 --> 00:00:42.680
+When you rebuild, check which function runs, even if the number looks right.
+
+12
+00:00:43.675 --> 00:00:45.385
+Is this the switch you wanted?

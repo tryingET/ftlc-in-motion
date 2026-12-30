@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="description" content="Follow the same question from one release to the next.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fbf6ea"><meta name="description" content="Follow the same question from one release to the next.">
 <title>The long test | FTLC in Motion</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../kit/journal.css"><script defer src="../kit/reader.js"></script>
-</head><body><a class="skip" href="#read">Skip to the journal</a>
-<header><a class="brand" href="../index.html"><i aria-hidden="true"></i>FTLC <em>in Motion</em></a>
-<nav aria-label="Journal"><a href="../archive/">Editions</a><a href="../experiments/" aria-current="page">Experiments</a><a href="../people/">People</a><a href="../join/">Write for us</a></nav></header>
-<main id="read"><div class="lead"><div class="tag">Independent field journal / experiments</div>
-<h1>The long test</h1><p>Follow the same question from one release to the next.</p></div>
-<p>Each thread follows a report, not a single cause. Read the controls and limits before comparing results. See each edition for corrections.</p>
+<link rel="stylesheet" href="../type.css"><link rel="stylesheet" href="../cover.css">
+<link rel="stylesheet" href="../people.css"><link rel="stylesheet" href="../kit/journal.css">
+<script defer src="../kit/reader.js"></script>
+</head><body id="top"><a class="skip" href="#read">Skip to the journal</a>
+<header class="wrap"><div class="mast"><a class="brand" href="../archive/"><img src="../mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><nav aria-label="Journal"><a href="../archive/">Editions</a><a href="../experiments/" class="current" aria-current="page">Experiments</a><a href="../people/">People</a><a href="../join/">Write for us</a></nav></div>
+<div class="running"><span class="date">Field journal</span><span>Independent of FTLC</span><a href="https://github.com/tryingET/ftlc-in-motion">Source &amp; tools</a></div></header>
+<main id="read"><div class="wrap insert"><div class="lead"><p class="kicker">experiments</p>
+<h1>The long test</h1><p class="intro">Follow the same question from one release to the next.</p></div><p>Each thread follows a report, not a single cause. Read the controls and limits before comparing results. See each edition for corrections.</p>
 <article class="thread" id="issue-220">
 <div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/220">#220</a></div><h2>An archive that reads zero</h2></div>
 <div><div><div class="tag">001 / x86_64-linux</div>
@@ -27,7 +28,9 @@
 <article class="thread" id="issue-408">
 <div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/408">#408</a></div><h2>One argument too many?</h2></div>
 <div><div><div class="tag">001 / x86_64-linux</div>
-<p>At -O0 with musttail, six integers went from call to jump. Seven remained a call, with two warnings on the newer compiler.</p><p><a href="../lab.html#tail">Read the experiment</a> / <a href="../tail.json">Record</a></p></div><div><p><a href="../editions/002/#card-changing-seats">002 / To try: Seven arguments, or one stack slot?</a> / follow-up / 2026-12-30</p></div></div></article>
+<p>At -O0 with musttail, six integers went from call to jump. Seven remained a call, with two warnings on the newer compiler.</p><p><a href="../lab.html#tail">Read the experiment</a> / <a href="../tail.json">Record</a></p></div><div><div class="tag">001 → 002 / open → open</div><p>The million-turn test from 001 has a new control to try: change one integer to a double.</p>
+<p><a href="../issues.tsv">001 issue list</a> / <a href="../editions/002/#report-408">002 ledger</a> /
+<a href="../editions/002/#journey-408">A seat for the seventh argument</a></p></div><div><p><a href="../editions/002/#card-changing-seats">002 / To try: Seven arguments, or one stack slot?</a> / follow-up / 2026-12-30</p></div></div></article>
 <article class="thread" id="issue-246">
 <div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/246">#246</a></div><h2>Count three lights</h2></div>
 <div><div><div class="tag">001 / x86_64-linux</div>
@@ -51,14 +54,26 @@
 <p><a href="../lab.html#live">Try cargo.cpp</a> / <a href="../live.json">Record</a></p></div></div></article>
 <article class="thread" id="issue-410">
 <div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/410">#410</a></div><h2>Field report 410</h2></div>
-<div><div><p><a href="../editions/002/#card-a-quiet-build">002 / From the community: Can a warning switch catch a silent failure?</a> / story / 2026-12-30</p></div><div><p><a href="../editions/002/#card-packet">002 / One more call</a> / experiment / 2026-12-30</p></div></div></article>
+<div><div><div class="tag">001 → 002 / open → open</div><p>Two replies arrived. A direct check now stops our build. The nested one still gets through.</p>
+<p><a href="../issues.tsv">001 issue list</a> / <a href="../editions/002/#report-410">002 ledger</a> /
+<a href="../editions/002/#journey-410">The second assertion</a></p></div><div><p><a href="../editions/002/#card-a-quiet-build">002 / From the community: Can a warning switch catch a silent failure?</a> / story / 2026-12-30</p></div><div><p><a href="../editions/002/#card-packet">002 / One more call</a> / experiment / 2026-12-30</p></div></div></article>
 <article class="thread" id="issue-32">
 <div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/32">#32</a></div><h2>Field report 32</h2></div>
-<div><div><p><a href="../editions/002/#card-backwards">002 / To try: Which 2 did you find?</a> / follow-up / 2026-12-30</p></div></div></article>
+<div><div><div class="tag">001 → 002 / closed → closed</div><p>The report stayed closed. The maintainer changed the answer about reverse iterators.</p>
+<p><a href="../issues.tsv">001 issue list</a> / <a href="../editions/002/#report-32">002 ledger</a> /
+<a href="../editions/002/#journey-32">The rightmost 2</a></p></div><div><p><a href="../editions/002/#card-backwards">002 / To try: Which 2 did you find?</a> / follow-up / 2026-12-30</p></div></div></article>
 <article class="thread" id="issue-853">
 <div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/853">#853</a></div><h2>Field report 853</h2></div>
-<div><div><p><a href="../editions/002/#card-counting-replies">002 / Two closures, one match</a> / story / 2026-12-30</p></div></div></article>
-<article class="thread"><h2>Independent experiments</h2><div><div><p><a href="../editions/002/#card-dispatch">002 / Which door opened?</a> / experiment / 2026-12-30</p></div></div></article>
-</main><footer><div>FTLC in Motion / Independent of the compiler project.</div>
-<nav aria-label="Resources"><a href="../journal.json">Catalogue JSON</a><a href="https://github.com/tryingET/ftlc-in-motion">Source &amp; tools</a><a href="https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md">Rights by path</a><a href="../join/">Submit a correction</a></nav>
-</footer></body></html>
+<div><div><div class="tag">001 → 002 / open → closed</div><p>The maintainer named 0.5.6. This is the one closure that counted towards the release.</p>
+<p><a href="../issues.tsv">001 issue list</a> / <a href="../editions/002/#report-853">002 ledger</a> /
+<a href="../editions/002/#journey-853">The largest long double</a></p></div><div><p><a href="../editions/002/#card-counting-replies">002 / Two closures, one match</a> / story / 2026-12-30</p></div></div></article>
+<article class="thread" id="issue-984">
+<div><div class="tag">Report <a href="https://github.com/rysana-os/ftlc/issues/984">#984</a></div><h2>Field report 984</h2></div>
+<div><div><div class="tag">001 → 002 / open → closed</div><p>The reporter got a good result on 0.5.5. It would be wrong to credit the next release.</p>
+<p><a href="../issues.tsv">001 issue list</a> / <a href="../editions/002/#report-984">002 ledger</a> /
+<a href="../editions/002/#journey-984">The other closure</a></p></div></div></article>
+<article class="thread"><h2>Independent experiments</h2><div><div><p><a href="../editions/002/#card-dispatch">002 / Which door opened?</a> / experiment / 2026-12-30</p></div></div></article></div></main>
+<footer class="wrap sitefoot"><div class="endlinks"><a class="brand" href="../archive/">FTLC <b>in Motion</b></a>
+<nav class="row" aria-label="Resources"><a href="../index.html">Original 001</a><a href="../journal.json">Catalogue JSON</a><a href="https://github.com/tryingET/ftlc-in-motion">Source &amp; tools</a>
+<a href="https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md">Rights by path</a><a href="../join/">Submit a correction</a><a href="#top">Top ↑</a></nav></div>
+<p>An independent field journal. Not affiliated with the compiler project.</p></footer></body></html>
