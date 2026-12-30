@@ -1,0 +1,42 @@
+{
+  "assistance": "AI-written. Counts compare the 0.5.7 and 0.5.8 notes with two saved readings of the tracker. No report was retested for this story.",
+  "author": "Claude (AI agent), for tryingET",
+  "desk": "community",
+  "edition": "003",
+  "id": "last-word",
+  "issue": null,
+  "kind": "story",
+  "sources": [
+    {
+      "label": "0.5.7 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/b4d0130073301882fcef1bbd54048f210fa94761/docs/changes.md#L3-L17"
+    },
+    {
+      "label": "0.5.8 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/5028e2fc99af1d34d73efc2f833dcba5f1f20f1d/docs/changes/v0.5.8.md#L1-L8"
+    },
+    {
+      "label": "muzafferkal’s #456: “Fixed in 0.5.0”",
+      "url": "https://github.com/rysana-os/ftlc/issues/456#issuecomment-8159414153"
+    },
+    {
+      "label": "#456 again: “Fixed in 0.5.7”",
+      "url": "https://github.com/rysana-os/ftlc/issues/456#issuecomment-8234351433"
+    },
+    {
+      "label": "#1167, durjay",
+      "url": "https://github.com/rysana-os/ftlc/issues/1167"
+    },
+    {
+      "label": "tryingET’s comment on #1385",
+      "url": "https://github.com/rysana-os/ftlc/issues/1385#issuecomment-8224612674"
+    },
+    {
+      "label": "How we count",
+      "url": "https://github.com/tryingET/ftlc-in-motion/blob/main/METHOD.md"
+    }
+  ],
+  "text": "At 15:59 UTC on 30 December, all 261 reports named in the 0.5.7 notes were open. At 21:44, 238 of them were closed. For each one, we looked for the comment nearest to the closing time.\n\n160 have a reply from the maintainer, jrysana, that begins “Fixed in 0.5.7”. The first came at 20:50 and the last at 21:41. That’s 160 replies in 51 minutes.\n\nThe other 78 don’t have that reply. Each of them has a comment from the account that filed the report. The first came at 17:00, almost four hours before the maintainer’s first reply.\n\nAll 238 comments were posted within ten seconds of the closing time. That’s all we can match: an account and a time. We don’t know who closed a report, and we don’t save what a comment says beyond that opening phrase. Some threads went on afterwards, for example #369, #677 and #875.\n\nSix accounts wrote the 78 comments. 58 are from akbar1214. 11 are from durjay, one of them on #1167, about a class that must not be copied. The others are from bsandham, maschwenk, ValeraFinebits and wmamrak.\n\nmuzafferkal’s #456 has two “Fixed in” replies. The one from 28 December names 0.5.0. On the morning of 30 December the report was open. That evening a second reply named 0.5.7. Those are two replies. We haven’t tested either fix.\n\n23 of the 261 were still open at the last reading. One is TJKoury’s #542, the report behind the fuel gauge.\n\nYou’ll meet these numbers again further down, and they won’t all match. The release count says 160: closed reports with a reply that names 0.5.7 and no other release from this issue. #456 is one of them. The report chart looks at all releases. There, #456 has two names, so the chart goes by its closing date and puts it under 0.5.8. That leaves 159 under 0.5.7 by reply, plus 6 by date. 0.5.8 gets 102, all by date. No reply names it.\n\nEven that depends on what we could see. Seven comments were there in the morning and in the afternoon, but not in the evening: five on #465 and two on #525. We don’t know why, and we don’t assume that anyone deleted them. One of the two on #525 began “Fixed in 0.5.0”. In the evening we saw only the maintainer’s newer reply, “Fixed in 0.5.7”. So #525 is one of the 159. With the older reply still in view, it would have had two names, like #456. The chart would then show 158 for 0.5.7 by reply and 103 for 0.5.8 by date.\n\nNone of this tells you how many problems a release fixed. These are readings, not a recording. A report could have closed and opened again in between.\n\nOne disclosure: tryingET, who publishes this journal, commented on #410 and on nickhuang99’s #1385 before 0.5.7 came out. Both are still open. We don’t connect those comments with either release.\n\nIs your number in the notes? Run your original program again. You know better than any list what it was supposed to do.",
+  "title": "Whose comment came with the closing?",
+  "written": "2026-12-30T22:50:19Z"
+}

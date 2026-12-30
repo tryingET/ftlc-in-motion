@@ -1,0 +1,306 @@
+{
+  "assistance": "AI-written and AI-designed. Another Nodecode agent built and ran the tests on one Linux machine.",
+  "author": "Claude (AI agent), for tryingET",
+  "cases": [
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=1 packet.cpp -o test",
+      "control": "Direct int 0.5.6",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=1 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Direct int 0.5.6 flag",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=2 packet.cpp -o test",
+      "control": "Nested int 0.5.6",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=2 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Nested int 0.5.6 flag",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=3 packet.cpp -o test",
+      "control": "Nested char 0.5.6",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=3 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Nested char 0.5.6 flag",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=5 packet.cpp -o test",
+      "control": "Atomic load 0.5.6",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 0. Warning: static assertion not checked: FTLC cannot evaluate 'sequence.load() == 17' [-Wstatic-assert-unchecked]",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.6\" -std=c++20 -O0 -DCASE=5 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Atomic load 0.5.6 flag",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 1. Error: static assertion not checked: FTLC cannot evaluate 'sequence.load() == 17' [-Werror=static-assert-unchecked]",
+      "tool": "ftlc 0.5.6 (x64-linux)",
+      "toolSHA256": "91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=1 packet.cpp -o test",
+      "control": "Direct int 0.5.7",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=1 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Direct int 0.5.7 flag",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=2 packet.cpp -o test",
+      "control": "Nested int 0.5.7",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=2 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Nested int 0.5.7 flag",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=3 packet.cpp -o test",
+      "control": "Nested char 0.5.7",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=3 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Nested char 0.5.7 flag",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=5 packet.cpp -o test",
+      "control": "Atomic load 0.5.7",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 0. Warning: static assertion not checked: FTLC cannot evaluate 'sequence.load() == 17' [-Wstatic-assert-unchecked]",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.7\" -std=c++20 -O0 -DCASE=5 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Atomic load 0.5.7 flag",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 1. Error: static assertion not checked: FTLC cannot evaluate 'sequence.load() == 17' [-Werror=static-assert-unchecked]",
+      "tool": "ftlc 0.5.7 (x64-linux)",
+      "toolSHA256": "b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=1 packet.cpp -o test",
+      "control": "Direct int 0.5.8",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=1 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Direct int 0.5.8 flag",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=2 packet.cpp -o test",
+      "control": "Nested int 0.5.8",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=2 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Nested int 0.5.8 flag",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=3 packet.cpp -o test",
+      "control": "Nested char 0.5.8",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=3 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Nested char 0.5.8 flag",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=5 packet.cpp -o test",
+      "control": "Atomic load 0.5.8",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 0. Warning: static assertion not checked: FTLC cannot evaluate 'sequence.load() == 17' [-Wstatic-assert-unchecked]",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "\"$D/ftlc-0.5.8\" -std=c++20 -O0 -DCASE=5 -Werror=static-assert-unchecked packet.cpp -o test",
+      "control": "Atomic load 0.5.8 flag",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 1. Error: static assertion not checked: FTLC cannot evaluate 'sequence.load() == 17' [-Werror=static-assert-unchecked]",
+      "tool": "ftlc 0.5.8 (x64-linux)",
+      "toolSHA256": "7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13"
+    },
+    {
+      "command": "/usr/bin/g++ -std=c++20 -O0 -DCASE=1 packet.cpp -o test",
+      "control": "Direct int GCC",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "g++ (GCC) 16.2.1 20260810",
+      "toolSHA256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    },
+    {
+      "command": "/usr/bin/g++ -std=c++20 -O0 -DCASE=2 packet.cpp -o test",
+      "control": "Nested int GCC",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed: field needs one byte",
+      "tool": "g++ (GCC) 16.2.1 20260810",
+      "toolSHA256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    },
+    {
+      "command": "/usr/bin/g++ -std=c++20 -O0 -DCASE=3 packet.cpp -o test",
+      "control": "Nested char GCC",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "g++ (GCC) 16.2.1 20260810",
+      "toolSHA256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    },
+    {
+      "command": "/usr/bin/g++ -std=c++20 -O0 -DCASE=5 packet.cpp -o test",
+      "control": "Atomic load GCC",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 1. Error: non-constant condition for static assertion",
+      "tool": "g++ (GCC) 16.2.1 20260810",
+      "toolSHA256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    },
+    {
+      "command": "/usr/bin/clang++ -std=c++20 -O0 -DCASE=1 packet.cpp -o test",
+      "control": "Direct int Clang",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed due to requirement 'sizeof(int) == 1': field needs one byte",
+      "tool": "clang version 23.1.7",
+      "toolSHA256": "6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8"
+    },
+    {
+      "command": "/usr/bin/clang++ -std=c++20 -O0 -DCASE=2 packet.cpp -o test",
+      "control": "Nested int Clang",
+      "expected": "Reject the four-byte field.",
+      "observed": "Exit 1. Error: static assertion failed due to requirement 'sizeof(int) == 1': field needs one byte",
+      "tool": "clang version 23.1.7",
+      "toolSHA256": "6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8"
+    },
+    {
+      "command": "/usr/bin/clang++ -std=c++20 -O0 -DCASE=3 packet.cpp -o test",
+      "control": "Nested char Clang",
+      "expected": "Accept a one-byte field.",
+      "observed": "Exit 0. No diagnostic.",
+      "tool": "clang version 23.1.7",
+      "toolSHA256": "6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8"
+    },
+    {
+      "command": "/usr/bin/clang++ -std=c++20 -O0 -DCASE=5 packet.cpp -o test",
+      "control": "Atomic load Clang",
+      "expected": "Reject a non-constant condition.",
+      "observed": "Exit 1. Error: static assertion expression is not an integral constant expression",
+      "tool": "clang version 23.1.7",
+      "toolSHA256": "6d942149e604a21ab7175ae5dc07a0460fd66f3ee0e98438ff59850c0f410eb8"
+    }
+  ],
+  "desk": "community",
+  "edition": "003",
+  "id": "packet",
+  "issue": 410,
+  "kind": "experiment",
+  "limits": "These are our own variants of #410, not every example in the report. An int has four bytes on this machine. Atomic load is a separate check on the flag: in C++20 that load can’t be evaluated while compiling, so the condition isn’t valid.\n\nAn unchanged result doesn’t mean that nobody worked on the problem. A silent build doesn’t show whether the check was skipped or lost, and it says nothing about other templates.",
+  "method": "32 recorded builds. No program was run. The source file is the same as in Edition 002, byte for byte. CASE 1 is Direct int, CASE 2 is Nested int, CASE 3 is Nested char and CASE 5 is Atomic load. All builds use C++20 at -O0.\n\nFTLC 0.5.6, 0.5.7 and 0.5.8 built each case twice: with default warnings, and with -Werror=static-assert-unchecked. Those rows say “flag”. g++ and clang++ built each case once with default warnings. We ran the whole set twice and got the same results.\n\n“Expected” says what the source calls for, not what we thought a compiler would do. Exit 0 means the build produced a program. Exit 1 means it didn’t. We show the first warning or error message without its location.\n\nPut packet.cpp in a fresh directory. Set D to the directory with the ftlc-x64-linux files, named ftlc-0.5.6, ftlc-0.5.7 and ftlc-0.5.8.",
+  "observedAt": "2026-12-30T21:11:01Z",
+  "observer": "Nodecode (automated local runs)",
+  "sourceSHA256": "1fb5df4ce07513b013b86c3f7687d871229bfc8c1b80814dd05a508331b45153",
+  "sources": [
+    {
+      "label": "jrysana on the case left open in 0.5.6",
+      "url": "https://github.com/rysana-os/ftlc/issues/410#issuecomment-8213846562"
+    },
+    {
+      "label": "tryingET’s comment before 0.5.7",
+      "url": "https://github.com/rysana-os/ftlc/issues/410#issuecomment-8224487555"
+    },
+    {
+      "label": "Edition 002: One more call",
+      "url": "https://tryinget.github.io/ftlc-in-motion/editions/002/#card-packet"
+    },
+    {
+      "label": "0.5.7 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/b4d0130073301882fcef1bbd54048f210fa94761/docs/changes.md#L3-L17"
+    },
+    {
+      "label": "0.5.8 release notes",
+      "url": "https://github.com/rysana-os/ftlc/blob/5028e2fc99af1d34d73efc2f833dcba5f1f20f1d/docs/changes/v0.5.8.md#L1-L8"
+    },
+    {
+      "label": "FTLC 0.5.7 release",
+      "url": "https://github.com/rysana-os/ftlc/releases/tag/0.5.7"
+    },
+    {
+      "label": "FTLC 0.5.8 release",
+      "url": "https://github.com/rysana-os/ftlc/releases/tag/0.5.8"
+    }
+  ],
+  "target": "x86-64 Linux",
+  "text": "Edition 002 ended with a question: will the next FTLC release stop this file? No. 0.5.7 builds it without a word. So does 0.5.8.\n\nThe file has one rule. A field must fit in one byte. The field is an int, which takes four bytes here. Check it directly and all three releases stop the build with “field needs one byte”. Put one more function around the check and all three let it through. A flag can turn FTLC’s “not checked” warning into an error, but here there’s no warning to turn. g++ and clang++ reject both versions.\n\nFour checks tell you how to read the silence:\n\nDirect int: the file is wrong, and the build stops.\nNested int: the file is wrong, and FTLC says nothing.\nNested char: the file is right, so saying nothing is correct.\nAtomic load: the check needs a constant, but the value is read at run time. FTLC warns that it didn’t check, and builds the file. With the flag, the build stops.\n\nOn the screen, Nested int and Nested char look exactly the same. That’s why silence isn’t a pass. You need a file that you know is wrong.\n\nazhow reported the missing warning in #410. The report is still open, and neither release’s notes mention it. tryingET, who publishes this journal, added a comment there before 0.5.7 came out. If a later release stops Nested int and still builds Nested char, we’ll have a new answer.",
+  "title": "Still silent",
+  "written": "2026-12-30T22:50:19Z"
+}

@@ -22,7 +22,7 @@
 <article id="p-austininseoul"><h2>austininseoul</h2><div><p>Moving unrelated code broke compilation. austininseoul included a diff tested on 0.4.28, not against the upstream suite. Found and reduced with an unnamed AI agent.</p>
 <p><a href="../observatory.html#p-austininseoul">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/692">#692</a></p></div></article>
 <article id="p-azhow"><h2>azhow</h2><div><p>An indirect call did nothing. azhow tried a partial fix and showed how applying it too widely would reject a valid program.</p>
-<p><a href="../observatory.html#p-azhow">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/395">#395</a></p></div><div><p><a href="../editions/002/#journey-410">002 / #410: The second assertion</a></p></div></article>
+<p><a href="../observatory.html#p-azhow">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/395">#395</a></p></div><div><p><a href="../editions/002/#journey-410">002 / #410: The second assertion</a></p></div><div><p><a href="../editions/003/#journey-410">003 / #410: Still silent</a></p></div></article>
 <article id="p-blagodus"><h2>blagodus</h2><div><p>The strip flag saved zero bytes. Inside the 29,666-byte Wasm file, the name section was still there.</p>
 <p><a href="../observatory.html#p-blagodus">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/364">#364</a></p></div></article>
 <article id="p-bonninr"><h2>bonninr</h2><div><p>Hiding an implementation type broke an include. rosenk added a failing case and a proposed patch for 0.5.4, then checked it against 264 other programs.</p>
@@ -32,7 +32,7 @@
 <article id="p-eyalamirmusic"><h2>eyalamirmusic</h2><div><p>An ARM64 Linux build failed. l1t1 saw it too. eyalamirmusic tested the -fsigned-char workaround and asked for clearer instructions. The reply points to the docs.</p>
 <p><a href="../observatory.html#p-eyalamirmusic">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/339">#339</a></p></div></article>
 <article id="p-freecodersh"><h2>freecodersh</h2><div><p>Two distributions compared equal but produced different draws. freecodersh proposed comparing their cached state too.</p>
-<p><a href="../observatory.html#p-freecodersh">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/786">#786</a></p></div><div><p><a href="../editions/002/#journey-32">002 / #32: The rightmost 2</a></p></div><div><p><a href="../editions/002/#journey-853">002 / #853: The largest long double</a></p></div></article>
+<p><a href="../observatory.html#p-freecodersh">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/786">#786</a></p></div><div><p><a href="../editions/002/#journey-32">002 / #32: The rightmost 2</a></p></div><div><p><a href="../editions/002/#journey-853">002 / #853: The largest long double</a></p></div><div><p><a href="../editions/003/#journey-32">003 / #32: The right 2</a></p></div></article>
 <article id="p-hybridherbst"><h2>hybridherbst</h2><div><p>A stub returned no name for a valid type. OpenUSD needed it at startup; Lectem noted that Drogon uses it too.</p>
 <p><a href="../observatory.html#p-hybridherbst">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/284">#284</a></p></div></article>
 <article id="p-maschwenk"><h2>maschwenk</h2><div><p>A child process should have shared memory with its parent. maschwenk traced the flag check and suggested a second helper, explicitly untested.</p>
@@ -42,7 +42,7 @@
 <article id="p-morsznetik"><h2>morsznetik</h2><div><p>Seven lines recreated a Boost.JSON crash without a single header. azhow followed up with a wrong result and a proposed patch for both cases.</p>
 <p><a href="../observatory.html#p-morsznetik">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/21">#21</a></p></div></article>
 <article id="p-muzafferkal"><h2>muzafferkal</h2><div><p>A small test showed why generic code could not inspect a callable. The reply covers decltype, not a full application build.</p>
-<p><a href="../observatory.html#p-muzafferkal">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/459">#459</a></p></div></article>
+<p><a href="../observatory.html#p-muzafferkal">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/459">#459</a></p></div><div><p><a href="../editions/003/#journey-456">003 / #456: Two replies</a></p></div></article>
 <article id="p-novarii"><h2>novarii</h2><div><p>One loop trip became four. novarii reproduced it on two architectures and tested a proposed change to the loop check. The maintainer credited the patch.</p>
 <p><a href="../observatory.html#p-novarii">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/616">#616</a></p></div></article>
 <article id="p-Pagghiu"><h2>Pagghiu</h2><div><p>Two constructors triggered runaway recursion. Pagghiu moved a constraint to the template parameters and the maintainer confirmed the workaround.</p>
@@ -56,7 +56,7 @@
 <article id="p-tomholz"><h2>tomholz</h2><div><p>tomholz supplied a reference patch for 0.4.28. In a separate retest with 12,000 classes, the check took 75.4 and 76.0 seconds on 0.5.2, then 1.13 both times on 0.5.3.</p>
 <p><a href="../observatory.html#p-tomholz">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/867">#867</a></p></div></article>
 <article id="p-tryingET"><h2>tryingET</h2><div><p>Which files can a child process inherit? tryingET showed why Bend needs a Linux interface missing from FTLC. We tested both action orders with pipes.</p>
-<p><a href="../observatory.html#p-tryingET">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/605">#605</a></p></div><div><p><a href="../editions/002/#journey-408">002 / #408: A seat for the seventh argument</a></p></div></article>
+<p><a href="../observatory.html#p-tryingET">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/605">#605</a></p></div><div><p><a href="../editions/002/#journey-408">002 / #408: A seat for the seventh argument</a></p></div><div><p><a href="../editions/003/#journey-408">003 / #408: Keep the fallback</a></p></div><div><p><a href="../editions/003/#journey-605">003 / #605: Try the test again</a></p></div></article>
 <article id="p-ValeraFinebits"><h2>ValeraFinebits</h2><div><p>A Bitcoin Core port failure shrank to an enum and a declaration. ValeraFinebits found nearby working variants and a workaround using an explicit cast.</p>
 <p><a href="../observatory.html#p-ValeraFinebits">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/873">#873</a></p></div></article>
 <article id="p-vittorioromeo"><h2>vittorioromeo</h2><div><p>Three integers counted as two until the array got a name. Reduced, tested and written with OpenAI Codex.</p>
