@@ -76,7 +76,7 @@ def resolve(root, target, originals, sources):
         matches = [row for row in table(root, name) if row[field] == fragment]
         need(len(matches) == 1, f'no unique {field}')
         return '\t'.join(matches[0].values())
-    if Path(name).suffix in {'.cpp', '.c', '.vtt', '.tsv'}:
+    if Path(name).suffix in {'.cpp', '.c', '.h', '.vtt', '.tsv'}:
         need(re.fullmatch('L[1-9][0-9]*', fragment), 'use #L followed by a line number')
         return path.read_text('utf-8').splitlines()[int(fragment[1:]) - 1]
     raise ValueError(f'no correction adapter for {name}; use a sourced note')
@@ -88,7 +88,7 @@ def check_correction(root, card, originals, sources):
         need(name in sources and name.split('/')[1] == card['edition'],
              'place a correction alongside its target edition')
         if '/cards/' in name:
-            subject = load(root / Path(name).with_suffix('.json'))
+            subject = load(root / Path(*Path(name).parts[:4]).with_suffix('.json'))
             need(subject['written'] < card['written'], 'must correct an earlier card')
     else:
         need(card['edition'] == '001', 'place original corrections in 001')

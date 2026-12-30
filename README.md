@@ -25,6 +25,8 @@ python3 motion.py rehearse --preview
 
 Open the printed local URL. Try both settings of the practice experiment. Read its complete table, find the follow-up to #408 and open the correction in Edition 001. **This is invented material, not another published release.** Ctrl-C removes the temporary site. Use `python3 motion.py preview` for the real one. Neither command executes submitted examples.
 
+To practice two releases in one issue, run `python3 motion.py rehearse --pair --preview`. Look for #20001. It closed after the second release. Which one did the reply name? The answer is the first, `99.0.0`. In your real checkout, `python3 motion.py watch` shows what earlier experiments left open, even if the tracker did not move.
+
 ### Make one contribution
 
 From the root of your fork's clone, [configure `upstream` and start a fresh branch](CONTRIBUTING.md) based on `upstream/main`:
@@ -49,13 +51,14 @@ These are portable instructions, not a required agent runtime. From this checkou
 
 | If you want to… | Read | Start with `python3 motion.py` |
 | --- | --- | --- |
+| Pick up an old investigation | [motion-return](skills/motion-return/SKILL.md) | `watch`, then `watch --json` |
 | Find changes since the last edition | [motion-release-digest](skills/motion-release-digest/SKILL.md) | `collect winter`, then `digest winter --json` |
 | Start a guest edition | [motion-new-edition](skills/motion-new-edition/SKILL.md) | `new winter` |
 | Send a short sourced story | [motion-investigate](skills/motion-investigate/SKILL.md) | `add story 001 my-observation` |
 | Design a test, not claim a result | [motion-investigate](skills/motion-investigate/SKILL.md) | `investigate 408 seven` |
 | Add a recorded comparison | [motion-add-experiment](skills/motion-add-experiment/SKILL.md) | `add experiment 001 seven --source .local/seven.c` |
 | Credit a public contribution | [motion-contributor-profile](skills/motion-contributor-profile/SKILL.md) | `add profile 001 reporter` |
-| Report later evidence | [motion-follow-up](skills/motion-follow-up/SKILL.md) | `add follow-up 002 seven-again` once 002 exists |
+| Report later evidence | [motion-follow-up](skills/motion-follow-up/SKILL.md) | `add follow-up 002 seven-again` for a return to 001 |
 | Fix an earlier statement | [motion-correction](skills/motion-correction/SKILL.md) | `add correction 001 wording` |
 | Check a proposed change | [motion-check](skills/motion-check/SKILL.md) | `check --base upstream/main` on a fork |
 

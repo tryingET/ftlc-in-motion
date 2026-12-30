@@ -4,7 +4,7 @@ from collections import defaultdict
 from html import escape as h
 
 from .common import REPO, encode, sha
-from . import doors, front, magazine
+from . import doors, features, front, magazine
 from .display import amendments, card_notice, link, report
 from .press import page
 from .frozen import ORIGINAL
@@ -65,8 +65,34 @@ def histories(site):
                 name = reports[n]['login']
                 if name in people and old[n]['login'] == name:
                     people[name].append('<div>'+notice+'<p>'+link(path+'#journey-'+str(n), f'002 / #{n}: '+title)+'</p></div>')
+        # A question can be answered in a feature, even without a new card on that issue.
+        feature = features.selected(item)
+        if feature:
+            number = item['number']
+            path = '../' + url(number)
+            reports = {r['number']: r for r in item['snapshot']['issues']}
+            prior = {r['number']: r for r in site.editions[item['previous']]['snapshot']['issues']}
+            cards = {c['id']: c for c in item['cards']}
+            for n, (title, source) in feature.journeys.items():
+                row = reports[n]
+                login = row['login']
+                if (login not in people or not row.get('account') or login != prior[n]['login'] or
+                        row['account'] != prior[n].get('account')):
+                    continue  # never infer a person from a matching historical spelling alone
+                notice = (card_notice(item, cards[source], path) if source in cards else
+                          amendments(item, f'journal/{number}/edition.json#{source}', prefix=path))
+                route = link(path + f'#journey-{n}', f'{number} / #{n}: {title}')
+                people[login].append(f'<div>{notice}<p>{route}</p></div>')
+            covered = {(c['issue'], '#card-'+c['id']) for c in item['cards']
+                       if c['kind'] not in ('profile', 'correction')}
+            for n, (target, title) in feature.continuations.items():
+                if (n, target) not in covered:
+                    source = feature.journeys[n][1]
+                    notice = (card_notice(item, cards[source], path) if source in cards else
+                              amendments(item, f'journal/{number}/edition.json#{source}', prefix=path))
+                    answer = link('../'+url(number)+target, number+' / '+title)
+                    labs[n].append(f'<div>{notice}<p>{answer}</p></div>')
         for card in item['cards']:
-
             notice = card_notice(item, card, '../'+url(item['number']))
             if card['kind'] == 'profile':
                 login = spellings.setdefault(card['login'].casefold(), card['login'])
@@ -123,6 +149,10 @@ python3 motion.py preview</code></pre>
 def later_reports(site, number):
     links = []
     for later, edition in site.editions.items():
+        feature = features.selected(edition)
+        if feature and edition['previous'] == number:
+            for n, (anchor, title) in feature.continuations.items():
+                links.append(link('../'+later+'/'+anchor, f'{later} / #{n}: {title}'))
         for card in edition['cards']:
             if card['kind'] == 'follow-up' and card['previous'] == number:
                 where = '../'+later+'/#card-'+card['id']

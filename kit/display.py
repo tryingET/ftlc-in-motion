@@ -2,7 +2,7 @@
 
 from html import escape as h
 
-from .common import REPO, UPSTREAM
+from .common import REPO, UPSTREAM, changelog
 from .frozen import ORIGINAL
 
 def link(url, label):
@@ -25,7 +25,13 @@ def experiment(root, card):
 <td>{h(row['expected'])}</td><td>{h(row['observed'])}</td>
 <td>{h(row['tool'])}<details><summary>Command &amp; hash</summary>
 <code>{h(row['command'])}</code><br>SHA-256: <code>{row['toolSHA256']}</code></details></td></tr>''')
-    code = (root / card['source']).read_text('utf-8')
+    programs = []
+    for path, digest in card['programs'].items():
+        code = (root / path).read_text('utf-8')
+        name = path.split('/')[-1] if 'files' in card else 'Source file'
+        title = 'Inspect the source' + (': ' + name if 'files' in card else '')
+        programs.append(f'<details><summary>{h(title)}</summary><pre><code>{h(code)}</code></pre>\n'
+                        f'{link("../../"+path, name)} / SHA-256 <code>{digest}</code></details>')
     return f'''<div class="lab"><p class="note"><strong>Observed by {h(card['observer'])}</strong> on {h(card['target'])}, {card['observedAt']}.
 Contributor report; publication does not certify replication.</p>
 <details><summary>Method and setup</summary><p class="prose">{h(card['method'])}</p></details>
@@ -35,8 +41,7 @@ Contributor report; publication does not certify replication.</p>
 <caption>Observations, not a simulator</caption><thead><tr><th scope="col">Control</th><th scope="col">Expected</th>
 <th scope="col">Observed</th><th scope="col">Tool</th></tr></thead><tbody>{''.join(records)}</tbody></table></div>
 <p class="prose"><strong>Limits:</strong> {h(card['limits'])}</p>
-<details><summary>Inspect the source</summary><pre><code>{h(code)}</code></pre>
-{link('../../'+card['source'], 'Source file')} / SHA-256 <code>{card['sourceSHA256']}</code></details></div>'''
+{''.join(programs)}</div>'''
 
 
 def amendments(item, *targets, prefix='', label='Corrected'):
@@ -53,7 +58,7 @@ def amendments(item, *targets, prefix='', label='Corrected'):
 
 
 def card_notice(item, card, prefix=''):
-    return amendments(item, card['path'], card.get('source'), prefix=prefix)
+    return amendments(item, card['path'], *card.get('programs', {}), prefix=prefix)
 
 
 def correction(card):
@@ -62,7 +67,7 @@ def correction(card):
     where = '../../' + (target if path.endswith('.html') else path)
     direct = ''
     if '/cards/' in path:
-        slug = path.split('/')[-1].split('.')[0]
+        slug = path.split('/')[3].split('.')[0]
         direct = link('#card-'+slug, 'the original card') + ' / '
     return f'''<p>Corrects {direct}{link(where, target)}</p>
 
@@ -71,7 +76,7 @@ def correction(card):
 <dt>Why</dt><dd class="prose">{h(card['reason'])}</dd></dl>'''
 
 
-def contribution(root, item, card, *, after='', title=None, spread=False):
+def contribution(root, item, card, *, after='', play='', title=None, spread=False):
     kind = card['kind']
     detail = ''
     if kind == 'experiment':
@@ -100,7 +105,7 @@ def contribution(root, item, card, *, after='', title=None, spread=False):
     return f'''<article class="card" id="card-{card['id']}"><div class="{spread_class}">
 <div><span class="tag">{kind}</span>{heading}{notice}{opening}{byline(card)}</div>
 <div><p class="prose">{words}</p>{after}</div></div>
-{detail}<p class="refs">Sources / {' / '.join(cites)}</p></article>'''
+{play}{detail}<p class="refs">Sources / {' / '.join(cites)}</p></article>'''
 
 
 def dispatch(root, item, printed=None):
@@ -138,7 +143,7 @@ Later observations belong to the edition that reports them.</p>'''
 
 def release_notes_url(row):
     notes = row['notes']
-    return f"{UPSTREAM}/blob/{row['commit']}/docs/changes.md#L{notes['first']}-L{notes['last']}"
+    return f"{UPSTREAM}/blob/{row['commit']}/{changelog(row['tag'])}#L{notes['first']}-L{notes['last']}"
 
 
 def movement(item):

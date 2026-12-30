@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from html import escape as h
 
-from . import doors, flow, people
+from . import doors, features, flow, people
 from .display import link, report
 from .history import attribution
 from .press import date
@@ -113,21 +113,66 @@ def windows(item, rows, tags, previous=None):
 <p class="note">{tags[-1]} was still the newest release at the capture. A fix reply is a maintainer’s comment that starts with “Fixed in” and names a release. A report can have one and still be open.{caveat}</p></div>'''
 
 
+def signed(value):
+    return f'+{value:,}' if value > 0 else f'−{-value:,}' if value else '0'
+
+
+def pointers(rows, shown=6):
+    """Straight to the reports in this edition's ledger. A long list ends in the people section."""
+    numbers = sorted(r['number'] for r in rows)
+    more = f' and {len(numbers) - shown:,} more under <a href="#board">People</a>' if len(numbers) > shown else ''
+    return ' '.join(f'<a href="#report-{n}">#{n}</a>' for n in numbers[:shown]) + more
+
+
 def movement(rows, missing, previous, current):
-    transitions = Counter((r['before'], r['after']) for r in rows)
+    """An account of two readings. Earlier balance, differences, later balance: each column adds up."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row['before'], row['after']].append(row)
+    count = Counter({key: len(group) for key, group in groups.items()})
+    gone = Counter(issue['state'].lower() for issue in missing.values())
     first, last = previous['number'], current['number']
+
+    def balance(kind, edition, opened, closed):
+        end = edition['snapshot']['end']
+        return f'''<tr class="{kind}" role="row"><th scope="row" role="rowheader" abbr="Edition {edition['number']}"><b>Edition {edition['number']}</b>
+<small>Reading ended <time datetime="{end}">{date(end)}, <span>{end[11:19]} UTC</span></time></small>
+<small>{opened + closed:,} in total</small></th>
+<td class="left" role="cell" data-label="Open">{opened:,}</td><td class="done" role="cell" data-label="Closed">{closed:,}</td></tr>'''
+
+    def change(short, label, opened, closed, detail=''):
+        # The short name keeps a list of links out of the header a screen reader repeats.
+        detail = f'\n<small>{detail}</small>' if detail else ''
+        return (f'<tr role="row"><th scope="row" role="rowheader" abbr="{short}">{label}{detail}</th>\n'
+                f'<td class="left" role="cell" data-label="Open">{signed(opened)}</td>'
+                f'<td class="done" role="cell" data-label="Closed">{signed(closed)}</td></tr>')
+
+    fresh, early = (count[state, 'open'] + count[state, 'closed'] for state in ('new', 'unseen'))
+    quick, shut, back = groups['new', 'closed'], groups['open', 'closed'], groups['closed', 'open']
+    changes = [change(f'Filed after {first}', f'<b>{fresh:,}</b> filed after the {first} reading ended', count['new', 'open'], count['new', 'closed'],
+                      'Already closed: ' + pointers(quick) if quick else ''),
+               change('Open, then closed', f'Open in {first}, closed in {last}', -len(shut), len(shut), pointers(shut)),
+               change('Closed, then open', f'Closed in {first}, open in {last}', len(back), -len(back), pointers(back))]
+    if early:
+        changes.append(change(f'Not in {first}', f'<b>{early:,}</b> filed by the end of the {first} reading, but not in it',
+                              count['unseen', 'open'], count['unseen', 'closed'],
+                              pointers(groups['unseen', 'open'] + groups['unseen', 'closed'])))
+    if missing:
+        changes.append(change(f'Not seen in {last}', f'<b>{len(missing):,}</b> in {first}, not seen in {last}', -gone['open'], -gone['closed']))
+    before = [sum(count[state, after] for after in ('open', 'closed')) + gone[state] for state in ('open', 'closed')]
+    after = [sum(r['after'] == state for r in rows) for state in ('open', 'closed')]
     absent = ''
     if missing:
-        absent = (f'<details><summary>{len(missing):,} no longer observed. Not counted as closures.</summary><p>' +
-                  ' '.join(map(report, sorted(missing))) + '</p></details>')
-    changes = []
-    for state, label in [('open', 'Open'), ('closed', 'Closed'), ('new', 'Filed since'), ('unseen', 'Earlier, not captured')]:
-        opened, closed = transitions[state, 'open'], transitions[state, 'closed']
-        if opened or closed:
-            changes.append(f'<tr><th scope="row">{label}</th><td>{opened:,}</td><td>{closed:,}</td></tr>')
-    return f'''<div class="tablebox transitions" tabindex="0" role="region" aria-label="Earlier and later status"><table>
-<caption>Where the reports went</caption><thead><tr><th scope="col">At {first}</th><th scope="col">Open at {last}</th>
-<th scope="col">Closed at {last}</th></tr></thead><tbody>{''.join(changes)}</tbody></table></div>{absent}'''
+        # The state is the earlier one. We don't know the later one.
+        lists = ''.join(f'<p>{state.capitalize()} in the {first} reading: ' +
+                        ' '.join(report(n) for n in sorted(missing) if missing[n]['state'].lower() == state) + '</p>'
+                        for state in ('open', 'closed') if gone[state])
+        absent = f'<details><summary>{len(missing):,} no longer observed. Not counted as closures.</summary>{lists}</details>'
+    # Large text turns the rows into blocks. The roles keep it a table for screen readers.
+    return f'''<div class="reckoning"><table class="balance" role="table"><caption>What changed from {first} to {last}</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Reports</th><th scope="col" role="columnheader" class="left">Open</th><th scope="col" role="columnheader" class="done">Closed</th></tr></thead>
+<tbody role="rowgroup">{balance('then', previous, *before)}{''.join(changes)}{balance('now', current, *after)}</tbody></table></div>
+<p class="note">Open both times: {count['open', 'open']:,}. Closed both times: {count['closed', 'closed']:,}. A reading goes through the tracker page by page, so it isn’t a single moment. Closed doesn’t mean fixed, and the tracker may have moved on since.</p>{absent}'''
 
 
 def neighbours(site, item):
@@ -151,6 +196,8 @@ def board(site, item, rows, tags, readings):
             links.setdefault(card['issue'], 'card-'+card['id'])
     if doors.active(item):
         links.update({n: 'journey-'+str(n) for n in doors.THREADS})
+    if feature := features.selected(item):
+        links.update({n: f'journey-{n}' for n in feature.journeys})
     stories = {p['name'] for p in site.editions['001']['people']}
     return people.section(item, rows, tags, readings, links, stories)
 

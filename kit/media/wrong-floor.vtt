@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.110
+I should be on floor two. Why am I on floor three?
+
+2
+00:00:04.092 --> 00:00:07.782
+The other lift climbs one floor per call. I climb two floors.
+
+3
+00:00:08.758 --> 00:00:11.508
+Call us in turn, twice each. Where should we stop?
+
+4
+00:00:12.467 --> 00:00:15.697
+The other lift should reach floor two. I should reach floor four.
+
+5
+00:00:16.675 --> 00:00:19.695
+We stand for two files. Each should keep its own count.
+
+6
+00:00:20.675 --> 00:00:24.105
+With the older release, every call goes up just one floor.
+
+7
+00:00:25.092 --> 00:00:28.392
+List my file first, and every call goes up two floors.
+
+8
+00:00:29.383 --> 00:00:32.063
+The next release gives me back my two floors.
+
+9
+00:00:33.050 --> 00:00:36.700
+But I start where the other lift stopped. So I land on floor three.
+
+10
+00:00:37.675 --> 00:00:41.475
+Swap the template for a plain counter, and we both stop correctly.
+
+11
+00:00:42.467 --> 00:00:45.417
+With the newest release, the template version works too.
+
+12
+00:00:46.383 --> 00:00:49.383
+Write down the answer you expect before you run the test.
+
+13
+00:00:50.342 --> 00:00:52.552
+Are two of your files sharing a lift?
