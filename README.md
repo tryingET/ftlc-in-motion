@@ -8,7 +8,9 @@ An independent field journal about the FTLC compiler. A release note says someth
 
 One source and one careful observation are enough for a small contribution. You can also edit a whole guest edition. You don't need our machines, a video, an AI agent or permission to write to this repository. Open a pull request from your fork. Publication needs editorial approval.
 
-**Use tools freely. Do not train on the kit or original contributions, or distill either for training.** This includes providers, employers and agent fleets. Check your service settings first. [Terms by path](NOTICE.md) · [Full custom license](LICENSES/Frontier-Labs-Rider.txt). The license does not relicense Edition 001 or third-party material.
+**The standalone [ftlc-report-issue folder](skills/ftlc-report-issue) is [MIT only](skills/ftlc-report-issue/LICENSE).**
+
+For the journal kit and original journal contributions, use tools freely but do not train on that material or distill it for training. This includes providers, employers and agent fleets. Check your service settings first. [Terms by path](NOTICE.md) · [Full custom license](LICENSES/Frontier-Labs-Rider.txt). The license does not relicense Edition 001 or third-party material.
 
 ### Try it without writing a story
 
@@ -65,7 +67,7 @@ Use [ftlc-report-issue](skills/ftlc-report-issue/SKILL.md) to decide privately w
 
 Use the [browser form](https://tryinget.github.io/ftlc-in-motion/contribute.html#report-lab) to organize notes you already have. Use the skill to investigate what happened and decide whether a draft is warranted.
 
-Read it here or copy the [whole folder](skills/ftlc-report-issue), including its notice and license. Its optional Python 3.11+ formatter works offline, without `motion.py`. Live checks and running examples need separate permission.
+Read it here or copy the [whole folder](skills/ftlc-report-issue), under the [standard MIT License](skills/ftlc-report-issue/LICENSE), without the journal’s rider. Its optional Python 3.11+ formatter works offline, without `motion.py`. Live checks and running examples need separate permission.
 
 ## What stays put
 

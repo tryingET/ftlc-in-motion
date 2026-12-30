@@ -2,7 +2,12 @@
 
 Start with a small, answerable question. For example: *At six arguments we saw a jump. What did we actually observe at seven?* A useful answer can be “we didn't measure that.” You may send one card, a group of related cards, or a full guest edition. **No film or agent required.**
 
-Before sharing anything, read [NOTICE.md](NOTICE.md) and the [custom license](LICENSES/Frontier-Labs-Rider.txt). New original contributions use those terms. People and tools may use the kit and original contributions. Nobody may use that material, its derivatives or transformations such as agent answers to train or distill for training. Check provider and employer settings before sharing. Send only public evidence you have a right to publish. Everything merged here may be served on the web, including source, tests and commit history.
+Read [NOTICE.md](NOTICE.md) for the terms you grant on original contributions to each path.
+
+- Everything in `skills/ftlc-report-issue/` uses the [MIT License](skills/ftlc-report-issue/LICENSE) alone.
+- The journal kit and original journal contributions use the [custom license](LICENSES/Frontier-Labs-Rider.txt). People and tools may use that material. Nobody may use that material, its derivatives or transformations such as agent answers to train or distill for training. Check provider and employer settings before sharing.
+
+Send only public evidence you have a right to publish. Everything merged here may be served on the web, including source, tests and commit history.
 
 ## Start a branch
 

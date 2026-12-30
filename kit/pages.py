@@ -113,7 +113,7 @@ def join():
 python3 motion.py add story 001 my-report</code></pre>
 <p>Fill the file it names. Use only material you can publish.</p></article>
 <article><h2>Bring your agent</h2><p>Choose a {link(REPO+'/tree/main/skills', 'journal skill')}. Have it collect evidence, prepare the same files and show you the diff. Check the original sources yourself.</p>
-<p>Tools are welcome. No training on the kit or original contributions. Don’t distill either for training, even through agents. Check your settings and {link(REPO+'/blob/main/NOTICE.md', 'read the terms')} first.</p></article>
+<p>Tools are welcome. Don’t train on the journal kit or original journal contributions, or distill either for training, even through agents. Check your settings and {link(REPO+'/blob/main/NOTICE.md', 'read the terms')} first. The separate ftlc-report-issue skill is {link(REPO+'/blob/main/skills/ftlc-report-issue/LICENSE', 'MIT only')}.</p></article>
 <article><h2>Check and propose</h2><pre><code>python3 motion.py build
 python3 motion.py check --base upstream/main
 python3 motion.py preview</code></pre>
