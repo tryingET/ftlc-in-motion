@@ -11,7 +11,7 @@ from .common import SITE, need, safe, sha
 
 PREFIX = urlsplit(SITE).path
 MIME = {'.mp4': 'video/mp4', '.vtt': 'text/vtt', '.js': 'text/javascript',
-        '.cpp': 'text/plain', '.c': 'text/plain', '.tsv': 'text/tab-separated-values'}
+        '.h': 'text/plain', '.cpp': 'text/plain', '.c': 'text/plain', '.tsv': 'text/tab-separated-values'}
 
 
 def urls(names):

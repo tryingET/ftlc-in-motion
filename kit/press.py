@@ -3,7 +3,7 @@
 from html import escape as h
 
 from .common import REPO
-from . import doors
+from . import doors, features
 
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
@@ -29,7 +29,7 @@ def mast(depth, section, item):
 <span>{span(item)}</span><span>An independent field journal</span>
 <span class="row"><a href="{depth}archive/">All editions</a><a href="#corrections">Corrections</a><a href="{depth}join/">Write for us</a></span>'''
         if 'delta' in item:
-            feature = 'Film' if doors.active(item) else 'Cover'
+            feature = 'Film' if doors.active(item) or features.selected(item) else 'Cover'
             nav = f'''<a href="#film" class="current" aria-current="page">{feature}</a><a href="#releases">Releases</a><a href="#replay">Playground</a>
 <a href="#board">People</a><a href="#reports">Reports</a><a href="#matrix">Matrix</a><a href="#sources">Sources</a>'''
     return f'''<header class="wrap"><div class="mast">{brand}<nav aria-label="Journal">{nav}</nav></div>
@@ -43,6 +43,11 @@ def page(section, title, deck, content, preview=False, item=None, full=False):
         content = f'''<div class="wrap insert"><div class="lead"><p class="kicker">{h(section.replace('/', ' / '))}</p>
 <h1>{h(title)}</h1><p class="intro">{h(deck)}</p></div>{content}</div>'''
     edition = ' '+item['number'] if item else ''
+    resources, css = '', ''
+    if profile := features.selected(item):
+        css = f' class="magazine {profile.style}"'
+        resources = (f'<link rel="stylesheet" href="{depth}kit/{profile.style}.css">'
+                     f'<script defer src="{depth}kit/{profile.style}.js"></script>')
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +58,7 @@ def page(section, title, deck, content, preview=False, item=None, full=False):
 <link rel="stylesheet" href="{depth}type.css"><link rel="stylesheet" href="{depth}cover.css">
 <link rel="stylesheet" href="{depth}people.css"><link rel="stylesheet" href="{depth}kit/journal.css">
 <script defer src="{depth}kit/reader.js"></script>
-</head><body id="top"><a class="skip" href="#read">Skip to the journal</a>{flag}
+{resources}</head><body id="top"{css}><a class="skip" href="#read">Skip to the journal</a>{flag}
 {mast(depth, section, item)}
 <main id="read">{content}</main>
 <footer class="wrap sitefoot"><div class="endlinks"><a class="brand" href="{depth}archive/">FTLC <b>in Motion</b></a>

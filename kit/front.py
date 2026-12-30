@@ -3,7 +3,7 @@
 from datetime import datetime
 from html import escape as h
 
-from . import doors
+from . import doors, features
 from .display import link
 from .press import date, span
 
@@ -46,6 +46,12 @@ def frame(item, reader, path):
     if first:
         still, title, length = 'third-light', 'The third light', '55.5 s'
         scene = 'A lighthouse shines across the bay. Three lights mark the way home.'
+    elif profile := features.selected(item):
+        poster = f'../kit/media/{profile.film}.webp'
+        return f'''<figure><a href="{reader}#film"><img width="1920" height="1080" src="{poster}"
+alt="{h(profile.art.ALT)}"></a>
+<figcaption class="running"><a href="{reader}#film"><span aria-hidden="true">▶</span> {h(profile.art.INVITE)} / {h(profile.art.DURATION)}</a>
+<span>Opening frame / AI film &amp; voice</span></figcaption></figure>'''
     elif doors.active(item):
         still, title, length = 'two-doors', 'Two doors for seven', '46.5 s'
         scene = 'Parcel 7 at a fork between two loading bays marked Pointer and Cursor.'
@@ -77,7 +83,12 @@ def issue(site, item):
         lead = item['introduction'].strip().splitlines()[0]
         question = h(lead if len(lead) <= 200 else lead[:199]+'…')
     fixes = sum(card['kind'] == 'correction' for card in item['cards'])
-    trail = link(path+'#journeys', 'Five follow-ups') if doors.active(item) else link(reader+'#replay', 'Playground')
+    if profile := features.selected(item):
+        trail = link(path+'#journeys', profile.art.RETURNING)
+    elif doors.active(item):
+        trail = link(path+'#journeys', 'Five follow-ups')
+    else:
+        trail = link(reader+'#replay', 'Playground')
     return f'''<article class="front" id="edition-{serial}" aria-labelledby="title-{serial}">
 <div class="cover"><div class="headline">
 <p class="kicker">{latest}Edition {serial} / <time datetime="{item['written']}">{date(item['written'])}</time></p>

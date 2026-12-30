@@ -4,8 +4,19 @@ for (const lab of document.querySelectorAll('.lab')) {
   const selector = panel.querySelector('select');
   const rows = [...lab.querySelectorAll('tbody tr')];
   for (const row of rows) selector.add(new Option(row.cells[0].textContent));
+  // An answer under the game would also give it away. Never infer a row for a blank choice.
+  const game = !!lab.parentElement.querySelector('.liftanswers');
+  if (game) {
+    selector.add(new Option('—', ''), 0);
+    selector.selectedIndex = 0;
+  }
   const update = () => {
-    const chosen = rows[selector.selectedIndex];
+    const chosen = rows[selector.selectedIndex - Number(game)];
+    if (!chosen) {
+      panel.querySelector('output').textContent = '';
+      for (const row of rows) row.classList.remove('selected');
+      return;
+    }
     const [, expected, observed] = chosen.cells;
     panel.querySelector('output').textContent =
       `Expected: ${expected.textContent} / Observed: ${observed.textContent}`;

@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .common import VERSION, decode, encode, match, need, now, positive, sha, unique, write
+from .common import VERSION, changelog, decode, encode, match, need, now, positive, sha, unique, write
 from .history import MAINTAINER, POLICY, digest, named_version
 
 API = 'https://api.github.com/repos/rysana-os/ftlc/'
@@ -92,7 +92,7 @@ def section(get, release):
     tag = release['tag']
     obj, _ = get('commits/' + tag, {})
     commit = match('[a-f0-9]{40}', obj['sha'], 'tag commit')
-    obj, _ = get('contents/docs/changes.md', {'ref': commit})
+    obj, _ = get('contents/' + changelog(tag), {'ref': commit})
     need(obj['encoding'] == 'base64', 'missing changelog bytes; check GitHub’s 1 MB contents limit')
     data = base64.b64decode(''.join(obj['content'].split()), validate=True)
     # GitHub line anchors count LF, not form feeds or Unicode paragraph separators.

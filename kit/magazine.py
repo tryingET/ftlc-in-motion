@@ -2,7 +2,7 @@
 
 from html import escape as h
 
-from . import doors, ledger
+from . import doors, features, ledger
 from .common import REPO, UPSTREAM
 from .display import (amendments, byline, card_notice, contribution, dispatch, excluded, first_edition,
                       link, movement, release_notes_url, report)
@@ -84,7 +84,17 @@ def releases(item, field, themed):
 <a href="#sources">How we counted ↓</a></div></div><div class="log">{''.join(log)}</div></section>'''
 
 
+def receipts(item):
+    if not item.get('readings'):
+        return ''
+    folder = '../../journal/'+item['number']+'/readings/'
+    return '<p id="receipts">'+' / '.join(
+        link(folder+t+'.json', 'Capture / '+t) for t in item['releases'] if t in item['readings'])+'</p>'
+
+
 def sources(root, item, themed):
+    profile = features.selected(item)
+    art = profile.art if profile else doors if themed else None
     snap, delta = item['snapshot'], item['delta']
     caveat = ('Edition 001 did not capture every comment or all edit metadata. Absence does not mean new.'
               if delta['priorPartial'] else 'Absence in one capture does not prove a deletion.')
@@ -94,11 +104,13 @@ def sources(root, item, themed):
 {excluded(delta)}{movement(item)}</div><div><p class="kicker">Field records</p>
 <p><a href="changes.json">Full delta JSON</a> / <a href="../../journal/{item['number']}/snapshot.json">Capture</a> /
 {link(REPO+'/blob/main/METHOD.md', 'Counting method')}</p>{byline(item)}
-{doors.transcript(root) if themed else ''}</div></div></section>'''
+{receipts(item)}{art.transcript(root) if art else ''}</div></div></section>'''
 
 
 def desks(item, themed):
-    groups = {key: list(ids) if themed else [] for key, ids in doors.DESKS.items()}
+    profile = features.selected(item)
+    groups = {key: list(ids) if themed or profile else []
+              for key, ids in (profile.desks if profile else doors.DESKS).items()}
     printed = {slug for group in groups.values() for slug in group}
     for card in item['cards']:
         if card['kind'] != 'correction' and card['id'] not in printed:
@@ -110,21 +122,27 @@ def desks(item, themed):
 def edition(root, site, item, contents):
     previous = site.editions[item['previous']]
     themed = doors.active(item)
+    profile = features.selected(item)
+    art = profile.art if profile else None
+    if profile:
+        # Keep the presentation join outside the archival record and the watch feed.
+        item = dict(item, observations=profile.records.read(root, site, item, profile.checks))
     field = f"journal/{item['number']}/edition.json#/"
     groups = desks(item, themed)
     cards = {card['id']: card for card in item['cards']}
     printed = [slug for group in groups.values() for slug in group]
     intro = item['introduction'].split('\n\n', 1)
-    cover = doors.cover() if themed else f'''<section class="wrap cover" id="film"><div class="headline">
+    cover = art.cover(item) if art else doors.cover() if themed else f'''<section class="wrap cover" id="film"><div class="headline">
 <p class="kicker">Field report / FTLC {span(item)}</p><h1>{h(item['title'])}</h1></div>
 <div><p class="intro">{h(intro[0])}</p><a class="textlink" href="#releases">Read the release notebook ↓</a></div></section>'''
     cover_notice = amendments(item, field+'title', field+'author', field+'assistance', field+'written')
-    opening = h(item['title']) if themed else 'Inside the issue.'
+    opening = h(item['title']) if themed or profile else 'Inside the issue.'
+    jumps = ''.join(link('#'+key, label) for key, label in art.STRIP) if art else ''
     foreword = f'''<section class="wrap section duo read-in" id="contributions">
 <div><p class="kicker">In this edition &nbsp; / &nbsp; {h(item['author'])}</p><h2>{opening}</h2>
-{cover_notice}{amendments(item, field+'introduction')}{'<p class="intro">'+h(intro[0])+'</p>' if themed else ''}</div>
+{cover_notice}{amendments(item, field+'introduction')}{'<p class="intro">'+h(intro[0])+'</p>' if themed or profile else ''}</div>
 <div><p class="prose">{h(intro[1]) if len(intro)>1 else ''}</p>
-<nav class="row textlink" aria-label="Desks"><a href="#release-desk">From the release desk</a><a href="#community">From the community</a><a href="#asking">Open questions ↓</a>{'<a href="#journeys">Five follow-ups ↓</a>' if themed else ''}</nav></div></section>'''
+<nav class="row textlink" aria-label="Desks"><a href="#release-desk">From the release desk</a><a href="#community">From the community</a><a href="#asking">Open questions ↓</a>{'<a href="#journeys">Five follow-ups ↓</a>' if themed else jumps}</nav></div></section>'''
 
     def articles(key):
         output = []
@@ -137,25 +155,32 @@ def edition(root, site, item, contents):
                     after = '<p>The film is now at the top of this page: <a href="#film">watch it ↑</a> / '+link(doors.FILM, 'Film and credits')+'</p>'
             if themed and slug in ('dispatch', 'packet'):
                 output += [card_notice(item, card), doors.bench(card) if slug == 'dispatch' else doors.packet_bench(card)]
-            html = contribution(root, item, card, after=after, title=title, spread=card['kind'] != 'experiment')
+            play = ''
+            if art:
+                after = art.after(item, card)
+                if slug in profile.experiments:
+                    play = art.play(item, card)
+            html = contribution(root, item, card, after=after, play=play, title=title,
+                                spread=card['kind'] != 'experiment')
             output.append(f'<div class="wrap">{html}</div>')
         return ''.join(output)
 
     release = articles('release')
     community = articles('community') or '<p class="wrap">No community report in this issue yet. <a href="../../join/">Send one →</a></p>'
     lab = ''
-    if not themed:
+    if not themed and not art:
         links = ' / '.join(link('#card-'+c['id'], c['title']) for c in cards.values() if c['kind'] == 'experiment')
         lab = f'''<section id="replay" class="on-dark section"><div class="wrap"><p class="kicker">Playground</p>
 <h2>Inspect the tests.</h2><p>{links or 'No recorded experiment in this edition.'}</p>
 <a href="../../experiments/">Follow the experiments across editions →</a></div></section>'''
+    question = ' id="questions"' if art else ''
     return f'''{cover}{digest(item, themed)}<div class="wrap">{contents}</div>{foreword}
 <section id="release-desk"><header class="wrap desk"><p class="kicker">01 / What changed when we rebuilt?</p><h2>From the release desk</h2></header>
 {release}{releases(item, field, themed)}{lab}</section>
 <section id="community"><header class="wrap desk"><p class="kicker">02 / What did programmers discover?</p><h2>From the community</h2></header>
-{community}</section>{journey(previous, item, cards) if themed else ''}
+{community}</section>{art.journeys(item, previous) if art else journey(previous, item, cards) if themed else ''}
 <section id="asking"><header class="wrap desk"><p class="kicker">03 / What would settle it?</p><h2>Still asking</h2>
-{amendments(item, field+'questions')}<p class="intro prose">{h(item['questions'])}</p></header>
+{amendments(item, field+'questions')}<p{question} class="intro prose">{h(item['questions'])}</p></header>
 {articles('asking')}<p class="wrap send"><a class="textlink" href="../../join/">Bring a result to the next issue →</a></p></section>
 {ledger.census(site, previous, item)}{sources(root, item, themed)}<div class="wrap section rule">{dispatch(root, item, printed)}
 {neighbours(site, item)}</div>'''

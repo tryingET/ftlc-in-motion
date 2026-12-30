@@ -30,16 +30,31 @@ def complete(root, filename, **fields):
     write(path, encode(item), replace=True)
 
 
-def make(root, source):
+def make(root, source, pair=False):
     for name in set(frozen.inventory(source)) | checks.ASSETS:
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, root / name)
     base = journal.read(root)
     record = snapshot(base.latest['snapshot'])
-    folder = journal.new(root, base, record, lambda: DRAFT)
+    summaries = {'99.0.0': 'Practice reading a changelog.'}
+    earlier = []
+    if pair:
+        # The report closes after release two but the reply names the first release.
+        earlier.append(record)
+        published = '2026-12-30T00:02:00Z'
+        closed = '2026-12-30T00:06:00Z'
+        release = dict(record['releases'][-1], tag='99.0.1', published=published, id=1000, commit='b'*40,
+                       notes=dict(first=1, last=3, sha256=sha(b'fictional second')))
+        issue = dict(record['issues'][0], updated=closed, state='CLOSED', closed=closed, count=1)
+        reply = dict(history.MAINTAINER, id=1234, number=20001, created=closed, updated=closed,
+                     bodySHA256=sha(b'Fixed in 99.0.0.'), prefix='Fixed in 99.0.0.')
+        record = dict(record, start=closed, end=closed, releases=record['releases']+[release],
+                      issues=[issue], comments=[reply])
+        summaries['99.0.1'] = 'The report closed later. Read the reply to find the named release.'
+    folder = journal.new(root, base, record, lambda: DRAFT, readings=earlier)
     complete(root, folder/'edition.json', title='Practice only: the return value',
              introduction='Invented data. This is not a real release or a real test.',
-             releases={'99.0.0': 'Practice reading a changelog.'}, questions='What variation would matter?')
+             releases=summaries, questions='What variation would matter?')
     site = journal.read(root)
     example = root / 'tiny.c'
     write(example, SOURCE)
@@ -64,13 +79,15 @@ def make(root, source):
     return journal.read(root)
 
 
-def rehearse(source, preview, port):
+def rehearse(source, preview, port, pair=False):
     with TemporaryDirectory(prefix='motion-') as name:
         root = Path(name)
-        site = make(root, source)
+        site = make(root, source, pair)
         checks.build(root, site, sample=True)
         names = checks.check(root, site, sample=True)
         print('Rehearsal: guest edition, story, experiment, profile, follow-up, and 001 correction.')
+        if pair:
+            print('Two fictional releases: #20001 closes under 99.0.1; the reply names 99.0.0.')
         if preview:
             serve.preview(root, names, port, start='editions/002/')
     print('Practice files removed. No checkout changes.')

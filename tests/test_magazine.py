@@ -5,13 +5,66 @@ import re
 import tempfile
 import unittest
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from kit import checks, journal, ledger, pages, practice
 from kit.common import ROOT, encode, load, sha
 
 
-class PublishedReader(unittest.TestCase):
+class ArchiveAssertions(unittest.TestCase):
+    def assert_archive(self, site, front, films):
+        """Use publication records, not the renderer or a fixed latest number, as oracle."""
+        numbers = sorted(site.editions, reverse=True)
+        articles = re.findall(r'<article class="front" id="edition-([0-9]+)".*?</article>', front, re.S)
+        self.assertEqual(articles, numbers)
+        self.assertEqual(front.count('Latest / Edition '), 1)
+        rows = dict(re.findall(r'<article class="front" id="edition-([0-9]+)"(.*?)</article>', front, re.S))
+        for number in numbers:
+            entry = rows[number]
+            item = site.editions[number]
+            snap = item['snapshot']
+            prev = site.editions[item['previous']]['snapshot'] if item['previous'] else None
+            cutoff = snap['end']
+            first = len(prev['releases']) if prev else len(snap['releases']) - len(item['releases'])
+            start = snap['releases'][first-1]
+            new = snap['releases'][first:]
+            period = datetime.fromisoformat(new[-1]['published']) - datetime.fromisoformat(start['published'])
+            m, s = divmod(int(period.total_seconds()), 60)
+            path = f'../editions/{number}/'
+            reader = path if prev else '../index.html'
+            latest = 'Latest / ' if number == numbers[0] else ''
+            self.assertIn(f'<p class="kicker">{latest}Edition {number} / <time datetime="{item["written"]}">', entry)
+            self.assertIn(f'FTLC {start["tag"]} → {new[-1]["tag"]}</p>', entry)
+            self.assertIn(f'{len(new)} release{"s" if len(new) > 1 else ""} covered</dt>', entry)
+            self.assertIn(f'Release span / {m//60} h {m%60:02} min {s:02} s</dt>', entry)
+            self.assertIn(f'Issue count / UTC</dt><dd><time datetime="{cutoff}">', entry)
+            self.assertIn(f', {cutoff[11:16]}</time>', entry)
+            opened = {r['number'] for r in snap['issues'] if r['state'] == 'OPEN'}
+            if prev:
+                opened &= {r['number'] for r in prev['issues'] if r['state'] == 'OPEN'}
+            label = 'open at both counts' if prev else 'open reports'
+            self.assertIn(f'href="{path}#matrix">{len(opened):,} {label} →</a>', entry)
+            self.assertIn(f'href="{reader}">Read {number} →', entry)
+            for fragment in ('corrections', 'contributions'):
+                self.assertIn(f'href="{path}#{fragment}"', entry)
+            if prev:
+                self.assertEqual(re.findall(r'href="[^"]*#v([0-9.]+)"', entry), [r['tag'] for r in new])
+                for r in new:
+                    self.assertIn(f'href="{path}#v{r["tag"]}">{r["tag"]}</a>', entry)
+            self.assertNotIn('<video', entry)
+            if number in films:
+                self.assertEqual(re.findall(r'<img [^>]*src="(.*?)"', entry), ['../kit/media/'+films[number]+'.webp'])
+                self.assertIn(f'href="{reader}#film"><img ', entry)
+                self.assertNotIn('class="front-note"', entry)
+            else:
+                self.assertIn(f'href="{path}#asking"', entry)
+                self.assertNotIn('#film', entry)
+                self.assertNotIn('<img ', entry)
+        return rows
+
+
+class PublishedReader(ArchiveAssertions):
     @classmethod
     def setUpClass(cls):
         cls.site = journal.read(ROOT)
@@ -22,8 +75,10 @@ class PublishedReader(unittest.TestCase):
     def test_front_keeps_release_and_capture_clocks_distinct(self):
         front = self.printed['archive/index.html'].decode()
         self.assertIn('All editions, newest first', front)
-        two, one = front.split('id="edition-002"')[1].split('id="edition-001"')
-        self.assertTrue(two.count('Latest / Edition 002') == 1 and 'Latest' not in one)
+        films = {'001': 'third-light', '002': 'two-doors'}
+        films.update({n: i['feature'] for n, i in self.site.editions.items() if 'feature' in i})
+        rows = self.assert_archive(self.site, front, films)
+        one, two = rows['001'], rows['002']
         for entry, name, reader, span, timing, cutoff, total in [
                 (one, 'third-light', '../index.html', '0.5.1 → 0.5.5', '20 h 27 min 38 s',
                  '2026-12-29T15:57:28Z', '570 open reports'),
@@ -163,7 +218,7 @@ class PublishedReader(unittest.TestCase):
                          [('Earlier', 'unseen'), ('1.0.0', 'unseen'), ('1.0.0', 'new')])
 
 
-class GuestReader(unittest.TestCase):
+class GuestReader(ArchiveAssertions):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -192,17 +247,34 @@ class GuestReader(unittest.TestCase):
         new = copy.deepcopy(prior)
         stamp = '2026-12-30T00:20:00Z'
         new.update(start=stamp, end=stamp)
-        new['releases'].append(dict(new['releases'][-1], tag='99.0.1', id=1000, published=stamp, commit='dc'*20))
+        earlier = '2026-12-30T00:12:07Z'
+        new['releases'].append(dict(new['releases'][-1], tag='99.0.1', id=1000, published=earlier, commit='dc'*20))
+        new['releases'].append(dict(new['releases'][-1], tag='99.0.2', id=1001,
+                                     published='2026-12-30T00:18:30Z', commit='ed'*20))
         folder = journal.new(self.root, self.site, new, lambda: stamp)
         practice.complete(self.root, folder/'edition.json', title='Third', introduction='Another case',
-                          questions='What changed?', releases={'99.0.1': 'Trial'}, written=stamp)
+                          questions='What changed?', releases={'99.0.1': 'Trial', '99.0.2': 'Second'}, written=stamp)
         site = journal.read(self.root)
         output = checks.build(self.root, site, sample=True)
         checks.links(self.root, checks.public(site, output))
         front = output['archive/index.html'].decode()
         self.assertEqual(re.findall(r'id="edition-(\d+)"', front), ['003', '002', '001'])
         self.assertEqual(front.count('Latest / Edition'), 1)
-        lead = front.split('id="edition-003"')[1].split('id="edition-002"')[0]
+        films = {'001': 'third-light'}
+        lead = self.assert_archive(site, front, films)['003']
+        for good, bad in [
+            ('Latest / Edition 003', 'Edition 003'), ('Latest / Edition 003', 'Latest / Edition 002'),
+            ('Edition 002 / <time', 'Latest / Edition 002 / <time'), ('id="edition-003"', 'id="edition-002"'),
+            ('99.0.0 → 99.0.2', '99.0.1 → 99.0.2'), ('2 releases covered', '1 release covered'),
+            ('0 h 18 min 30 s', '0 h 20 min 00 s'), ('00:20:00Z">30 Dec 2026,', '00:18:30Z">30 Dec 2026,'),
+            ('1 open at both counts', '0 open at both counts'), ('#v99.0.1', '#v99.0.2'),
+            ('003/#asking', '003/#film'), ('third-light.webp', 'two-doors.webp')]:
+            self.assertIn(good, front)
+            with self.subTest(change=good), self.assertRaises(AssertionError):
+                self.assert_archive(site, front.replace(good, bad, 1), films)
+        articles = re.findall(r'<article class="front".*?</article>', front, re.S)
+        with self.assertRaises(AssertionError):
+            self.assert_archive(site, ''.join(reversed(articles)), films)
         for expected in ('Latest / Edition 003', '99.0.1', 'What changed?', 'href="../editions/003/#asking"'):
             self.assertIn(expected, lead)
         self.assertNotIn('two-doors', front)

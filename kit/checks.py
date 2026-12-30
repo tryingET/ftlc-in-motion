@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
 from .common import SITE, need, safe, sha, unique, web, write
+from . import features
 from .frozen import ORIGINAL
 from .pages import render
 
@@ -18,7 +19,13 @@ MEDIA = {
     'kit/media/two-doors.vtt': 'bd6dbc326d33b540029affd04507cc60c3d86cdc234e791103ff9265b9fbe73f',
     'kit/media/two-doors.webp': 'fd8817cdf5f268d329f197e3eb7f338db56b730c752b0dd02d8f6f886b2406a4',
 }
-ASSETS = {'kit/journal.css', 'kit/reader.js'} | MEDIA.keys()
+BASIC = {'kit/journal.css', 'kit/reader.js'} | MEDIA.keys()
+FILM_SIZE = {'kit/media/two-doors.mp4': 4_071_119}
+ASSETS = BASIC.copy()
+for feature in features.FEATURES.values():
+    MEDIA.update(feature.assets)
+    ASSETS.update(feature.paths())
+    FILM_SIZE[f'kit/media/{feature.film}.mp4'] = feature.size
 
 OTHER = {'.gitattributes', '.gitignore', 'motion.py', 'Justfile', 'README.md', 'CONTRIBUTING.md',
          'METHOD.md', 'NOTICE.md', 'LICENSES/Frontier-Labs-Rider.txt', '.github/CODEOWNERS',
@@ -112,7 +119,7 @@ def links(root, names):
 
 
 def public(site, generated):
-    return site.originals.keys() | site.sources.keys() | generated.keys() | ASSETS
+    return site.originals.keys() | site.sources.keys() | generated.keys() | BASIC | features.active_paths(site)
 
 
 def compare(root, outputs):
@@ -166,9 +173,9 @@ def scope(root, site, outputs, base):
         real_sources(item)
     for entry in entries(git(root, 'ls-files', '--stage', '-z')):
         need(entry.startswith('100644 '), f'expected a plain non-executable Git file: {entry}')
-    known = public(site, outputs) | OTHER
+    known = public(site, outputs) | OTHER | ASSETS
     tracked = set(entries(git(root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard')))
-    need(public(site, outputs) <= tracked, 'generated or source files missing from Git scope')
+    need((public(site, outputs) | ASSETS) <= tracked, 'generated or source files missing from Git scope')
     check_mode = os.name != 'nt' and git(root, 'config', '--type=bool', '--default=true',
                                          '--get', 'core.fileMode').strip() == b'true'
     for name in sorted(tracked):
@@ -177,9 +184,9 @@ def scope(root, site, outputs, base):
         need(path.is_file(), f'missing: {name}')
         need(not check_mode or not path.stat().st_mode & 0o111, f'executable file: {name}')
         if name not in site.originals:
-            limit = 8_000_000 if name.endswith(('/snapshot.json', '/changes.json')) else 2_000_000
-            if name == 'kit/media/two-doors.mp4':
-                limit = 4_071_119
+            capture = name.endswith(('/snapshot.json', '/changes.json')) or '/readings/' in name
+            limit = 8_000_000 if capture else 2_000_000
+            limit = FILM_SIZE.get(name, limit)
             need(path.stat().st_size <= limit, f'file budget exceeded: {name}')
 
     if not base:

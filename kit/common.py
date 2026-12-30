@@ -50,6 +50,14 @@ def match(pattern, value, label):
     return value
 
 
+def changelog(tag):
+    """The last single-file release was 0.5.7. Never guess or retry on a different ref."""
+    match(VERSION, tag, 'release tag')
+    if tuple(map(int, tag.split('.'))) < (0, 5, 8):
+        return 'docs/changes.md'
+    return f'docs/changes/v{tag}.md'
+
+
 def positive(value):
     need(type(value) is int and value > 0, f'expected positive integer, got {value!r}')
     return value
