@@ -204,12 +204,12 @@ def section(item):
     lead = ''
     if closed:
         tag, most = max(wide.per.items(), key=lambda pair: pair[1])
-        lead = f' Follow a thread down to see when. The biggest bundle so far belongs to {tag}: {most:,} {"report" if most == 1 else "reports"}.'
+        lead = f' Follow a thread from filing to closing. The biggest bundle so far belongs to {tag}: {most:,} {"report" if most == 1 else "reports"}.'
     return f'''<section class="on-dark section" id="reports" data-end="{snapshot['end']}"><div class="wrap">
 <p class="kicker">Every report &nbsp; / &nbsp; {date(wide.zero)} to {date(snapshot['end'])}</p><h2>Where did all the reports go?</h2>
 <p class="intro">{len(rows):,} filed. {closed:,} closed.{lead}</p>
 <div id="yours" class="interactive" hidden><label for="who">Find your reports</label><input type="search" id="who" list="names" placeholder="GitHub name or #number" autocomplete="off"><datalist id="names"></datalist>
 <p id="told" role="status"></p></div>
 {wide.svg(old)}{tall.svg(old)}
-<p class="note">A thread ends when its report was closed. The count uses the release named in the maintainer’s “Fixed in” reply ({replied:,} reports), otherwise the newest release at closing time ({closed - replied:,}).</p>
+<p class="note">Each block is an open report. Bright ones have a comment. Each thread is a closed report and ends when it was closed. The count uses the release named in the maintainer’s “Fixed in” reply ({replied:,} reports), otherwise the newest release at closing time ({closed - replied:,}).</p>
 {facts(item, rows, old, quiet)}{table(order, rows, wide.per)}</div></section>'''
