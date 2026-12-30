@@ -1,0 +1,27 @@
+{
+  "editions": [
+    {
+      "cards": [],
+      "delta": null,
+      "number": "001",
+      "path": "editions/001/",
+      "previous": null,
+      "source": "edition.json",
+      "through": "0.5.5",
+      "title": "The third light"
+    }
+  ],
+  "generated": {
+    "archive/index.html": "98c1ec40c57b154b98ddc95a3e2816fa4cf1671a95b9a52c2689d29dc0d09b51",
+    "editions/001/index.html": "f8e2fd937c63a81187b2c74da58dd9e292ce10a6711f1ec4d4dcb27012c80354",
+    "experiments/index.html": "48c4b7cc1088cf049af4c92d3adbb775580143f23d949a8713a57014e6d10e13",
+    "join/index.html": "87453d84317c7003d093296cf2356e3bf524ec48dcdedafc6364390f05e54e1b",
+    "people/index.html": "721d0f66d4bdb8f147679417f54cce71001c3f127f565d71d491f5f3bcccdfa1"
+  },
+  "latest": "001",
+  "notice": "https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md",
+  "originalCommit": "0b67cbb3de3f560947add1aafa8fd3e8aa4e312b",
+  "records": {},
+  "rehearsal": false,
+  "schema": "motion.catalogue.v1"
+}

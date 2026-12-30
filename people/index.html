@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Read the test, meet the reporter, follow the evidence.">
+<title>Behind the reports | FTLC in Motion</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../kit/journal.css"><script defer src="../kit/reader.js"></script>
+</head><body><a class="skip" href="#read">Skip to the journal</a>
+<header><a class="brand" href="../index.html"><i aria-hidden="true"></i>FTLC <em>in Motion</em></a>
+<nav aria-label="Journal"><a href="../archive/">Editions</a><a href="../experiments/">Experiments</a><a href="../people/" aria-current="page">People</a><a href="../join/">Write for us</a></nav></header>
+<main id="read"><div class="lead"><div class="tag">Independent field journal / people</div>
+<h1>Behind the reports</h1><p>Read the test, meet the reporter, follow the evidence.</p></div>
+<p>The first edition profiled 23 reporters, including ties. These are selected public contributions, not a leaderboard or a complete list of authors.
+<a href="../observatory.html#board">How the original selection worked</a>.</p>
+<div class="filter" hidden><label>Find a person or topic <input type="search"></label><output aria-live="polite"></output></div><div class="grid profiles">
+<article><h2>aardappel</h2><div><p>One command showed why code could not tell compiler versions apart. aardappel suggested three macros. The reply names all three.</p>
+<p><a href="../observatory.html#p-aardappel">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/697">#697</a></p></div></article>
+<article><h2>alexey-milovidov</h2><div><p>The wrong overload won. GroeneAI found and reduced the failure while trying to build ClickHouse.</p>
+<p><a href="../observatory.html#p-alexey-milovidov">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/259">#259</a></p></div></article>
+<article><h2>austininseoul</h2><div><p>Moving unrelated code broke compilation. austininseoul included a diff tested on 0.4.28, not against the upstream suite. Found and reduced with an unnamed AI agent.</p>
+<p><a href="../observatory.html#p-austininseoul">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/692">#692</a></p></div></article>
+<article><h2>azhow</h2><div><p>An indirect call did nothing. azhow tried a partial fix and showed how applying it too widely would reject a valid program.</p>
+<p><a href="../observatory.html#p-azhow">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/395">#395</a></p></div></article>
+<article><h2>blagodus</h2><div><p>The strip flag saved zero bytes. Inside the 29,666-byte Wasm file, the name section was still there.</p>
+<p><a href="../observatory.html#p-blagodus">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/364">#364</a></p></div></article>
+<article><h2>bonninr</h2><div><p>Hiding an implementation type broke an include. rosenk added a failing case and a proposed patch for 0.5.4, then checked it against 264 other programs.</p>
+<p><a href="../observatory.html#p-bonninr">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/238">#238</a></p></div></article>
+<article><h2>bsandham</h2><div><p>A feature check said yes, so the fallback never ran. bsandham tested a patch to make it say no. The maintainer says 0.5.5 declares the builtin instead.</p>
+<p><a href="../observatory.html#p-bsandham">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/592">#592</a></p></div></article>
+<article><h2>eyalamirmusic</h2><div><p>An ARM64 Linux build failed. l1t1 saw it too. eyalamirmusic tested the -fsigned-char workaround and asked for clearer instructions. The reply points to the docs.</p>
+<p><a href="../observatory.html#p-eyalamirmusic">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/339">#339</a></p></div></article>
+<article><h2>freecodersh</h2><div><p>Two distributions compared equal but produced different draws. freecodersh proposed comparing their cached state too.</p>
+<p><a href="../observatory.html#p-freecodersh">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/786">#786</a></p></div></article>
+<article><h2>hybridherbst</h2><div><p>A stub returned no name for a valid type. OpenUSD needed it at startup; Lectem noted that Drogon uses it too.</p>
+<p><a href="../observatory.html#p-hybridherbst">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/284">#284</a></p></div></article>
+<article><h2>maschwenk</h2><div><p>A child process should have shared memory with its parent. maschwenk traced the flag check and suggested a second helper, explicitly untested.</p>
+<p><a href="../observatory.html#p-maschwenk">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/877">#877</a></p></div></article>
+<article><h2>MBkkt</h2><div><p>A vector test exited 253 instead of zero. MBkkt linked a tested patch on serenedb’s fork. The report credits Claude Code with discovery, reduction and writing.</p>
+<p><a href="../observatory.html#p-MBkkt">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/301">#301</a></p></div></article>
+<article><h2>morsznetik</h2><div><p>Seven lines recreated a Boost.JSON crash without a single header. azhow followed up with a wrong result and a proposed patch for both cases.</p>
+<p><a href="../observatory.html#p-morsznetik">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/21">#21</a></p></div></article>
+<article><h2>muzafferkal</h2><div><p>A small test showed why generic code could not inspect a callable. The reply covers decltype, not a full application build.</p>
+<p><a href="../observatory.html#p-muzafferkal">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/459">#459</a></p></div></article>
+<article><h2>novarii</h2><div><p>One loop trip became four. novarii reproduced it on two architectures and tested a proposed change to the loop check. The maintainer credited the patch.</p>
+<p><a href="../observatory.html#p-novarii">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/616">#616</a></p></div></article>
+<article><h2>Pagghiu</h2><div><p>Two constructors triggered runaway recursion. Pagghiu moved a constraint to the template parameters and the maintainer confirmed the workaround.</p>
+<p><a href="../observatory.html#p-Pagghiu">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/159">#159</a></p></div></article>
+<article><h2>pakompom</h2><div><p>With an empty base class, a cast became a call: four instead of three. pakompom linked a proposed patch and credited GPT-6.3 Astra with discovery and writing.</p>
+<p><a href="../observatory.html#p-pakompom">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/681">#681</a></p></div></article>
+<article><h2>pxiaohui2022-crypto</h2><div><p>Three sizes came back as zero instead of 1, 8 and 4. pxiaohui2022-crypto linked a proposed fix and regression test.</p>
+<p><a href="../observatory.html#p-pxiaohui2022-crypto">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/359">#359</a></p></div></article>
+<article><h2>rosenk</h2><div><p>An archive held five. The program read zero. rosenk proposed a patch. Before the report’s last edit, mwdiers tested the patch then available on 0.4.28 on macOS and Linux.</p>
+<p><a href="../observatory.html#p-rosenk">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/220">#220</a></p></div></article>
+<article><h2>tomholz</h2><div><p>tomholz supplied a reference patch for 0.4.28. In a separate retest with 12,000 classes, the check took 75.4 and 76.0 seconds on 0.5.2, then 1.13 both times on 0.5.3.</p>
+<p><a href="../observatory.html#p-tomholz">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/867">#867</a></p></div></article>
+<article><h2>tryingET</h2><div><p>Which files can a child process inherit? tryingET showed why Bend needs a Linux interface missing from FTLC. We tested both action orders with pipes.</p>
+<p><a href="../observatory.html#p-tryingET">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/605">#605</a></p></div></article>
+<article><h2>ValeraFinebits</h2><div><p>A Bitcoin Core port failure shrank to an enum and a declaration. ValeraFinebits found nearby working variants and a workaround using an explicit cast.</p>
+<p><a href="../observatory.html#p-ValeraFinebits">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/873">#873</a></p></div></article>
+<article><h2>vittorioromeo</h2><div><p>Three integers counted as two until the array got a name. Reduced, tested and written with OpenAI Codex.</p>
+<p><a href="../observatory.html#p-vittorioromeo">001 / Reporter profile</a> / <a href="https://github.com/rysana-os/ftlc/issues/246">#246</a></p></div></article></div>
+</main><footer><div>FTLC in Motion / Independent of the compiler project.</div>
+<nav aria-label="Resources"><a href="../journal.json">Catalogue JSON</a><a href="https://github.com/tryingET/ftlc-in-motion">Source &amp; tools</a><a href="https://github.com/tryingET/ftlc-in-motion/blob/main/NOTICE.md">Rights by path</a><a href="../join/">Submit a correction</a></nav>
+</footer></body></html>

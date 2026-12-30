@@ -1,6 +1,7 @@
 {
   "schema": "motion.edition.v1",
   "edition": "001",
+  "journal": "journal.json",
   "independent": true,
   "checksums": "checksums.txt",
   "crossDrivers": {
