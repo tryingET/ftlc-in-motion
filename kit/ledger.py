@@ -11,13 +11,6 @@ from .history import attribution
 from .press import date
 
 
-def duration(start, end):
-    elapsed = datetime.fromisoformat(end) - datetime.fromisoformat(start)
-    minutes, seconds = divmod(int(elapsed.total_seconds()), 60)
-    hours, minutes = divmod(minutes, 60)
-    return f'{hours:02}:{minutes:02}:{seconds:02}'
-
-
 def compare(previous, current):
     old = {r['number']: r for r in previous['issues']}
     releases = current['releases']
@@ -42,6 +35,12 @@ def bar(value, total):
             f'<rect width="{value}" height="8" rx="1"/></svg>')
 
 
+def lasted(start, end):
+    minutes = int((datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()) // 60
+    days, hours = divmod(minutes // 60, 24)
+    return f'{days} d {hours} h' if days else f'{hours} h {minutes % 60:02} min'
+
+
 def tower(index, tag, count, peak, first):
     # Lights in 001, parcels in 002. A mark is one report, not a percent.
     columns = max(8, int((peak / 4) ** .5) + 1)
@@ -56,59 +55,62 @@ def tower(index, tag, count, peak, first):
 {bar(count, peak)}<span>{tag}</span></a>'''
 
 
-def bucket(index, tag, entries):
+def figures(length, entries, peak):
+    """One line of numbers. The bar is as long as the reports filed, split into closed and open."""
+    opened = [r for r in entries if r['after'] == 'open']
+    closed, replied = len(entries) - len(opened), sum(r['named'] for r in opened)
+    split = '' if peak is None else (f'<svg class="split" aria-hidden="true" viewBox="0 0 {max(1, peak)} 8" preserveAspectRatio="none">'
+                                     f'<rect class="done" width="{closed}" height="8"/><rect class="left" x="{closed}" width="{len(opened)}" height="8"/></svg>')
+    return f'''<span class="span">{length}</span><span class="load">{split}</span><span class="reply">{f'{replied} with a fix reply' if replied else ''}</span>
+<span class="sum"><b>{len(entries):,}</b> <small>filed</small></span><span class="sum done"><b>{closed:,}</b> <small>closed</small></span>
+<span class="sum left"><b>{len(opened):,}</b> <small>open</small></span>'''
+
+
+def berth(index, tag, length, entries, peak, previous):
+    """A release and, inside, the people whose reports from that time are still open."""
+    opened = [r for r in entries if r['after'] == 'open']
+    line = f'<b class="name">{tag}</b>' + figures(length, entries, peak)
+    if not opened:
+        return f'<div class="berth" id="cohort-{index}"><div class="line">{line}<span></span></div></div>'
     groups = defaultdict(list)
-    for issue in entries:
+    for issue in opened:
         groups[issue['login']].append(issue['number'])
     links = ''.join(f'<li><b>{h(name)}</b> ' + ' '.join(map(report, sorted(group))) + '</li>'
                     for name, group in sorted(groups.items(), key=lambda pair: pair[0].casefold()))
-    return f'''<details class="window" id="cohort-{index}"><summary>{tag} / {len(entries)} open from {len(groups)} accounts</summary>
-<ul class="ids">{links}</ul></details>'''
+    carried = '' if not previous else f' {sum(r["before"] == "open" for r in opened):,} were already open in Edition {previous}.'
+    accounts = '1 account' if len(groups) == 1 else f'{len(groups)} accounts'
+    return f'''<details class="berth" id="cohort-{index}"><summary class="line">{line}<span class="switch" aria-hidden="true"></span></summary>
+<p>{len(opened):,} open from {accounts}.{carried}</p><ul class="ids">{links}</ul></details>'''
 
 
-def cells(entries, index, first):
-    opened = [r for r in entries if r['after'] == 'open']
-    carried = '—' if first else sum(r['before'] == 'open' for r in opened)
-    linked = link('#cohort-'+str(index), str(len(opened))) if index is not None and opened else str(len(opened))
-    return f'''<td>{len(entries):,}</td><td>{linked}</td><td>{len(entries)-len(opened):,}</td>
-<td>{carried}</td><td>{sum(r['named'] for r in opened)}</td>'''
-
-
-def windows(item, rows, tags):
+def windows(item, rows, tags, previous=None):
     releases = item['snapshot']['releases']
     starts = [r['published'] for r in releases]
     end = item['snapshot']['end']
-    lengths = [duration(a, b) for a, b in zip(starts, starts[1:]+[end])]
-    elapsed = duration(starts[0], end)
+    lengths = [lasted(a, b) for a, b in zip(starts, starts[1:]+[end])]
+    elapsed = lasted(starts[0], end)
     if tags[0] == 'Earlier':
         lengths.insert(0, 'Unknown')
         elapsed = 'Unknown'
     groups = defaultdict(list)
-    counts = Counter()
     for row in rows:
         groups[row['tag']].append(row)
-        if row['after'] == 'open':
-            counts[row['tag']] += 1
+    counts = {tag: sum(r['after'] == 'open' for r in groups[tag]) for tag in tags}
     peak = max(counts.values(), default=0)
-    first = item['number'] == '001'
-    caveat = ('Edition 001 has no earlier reading. Its selected comments may omit replies.' if first else
-              '“Open both times” and “Open with fix reply” overlap. Both are subsets of Open.')
-    towers, lists, body = [], [], []
-
+    most = max(map(len, groups.values()), default=0)
+    first = previous is None
+    towers, berths = [], []
     for i, (tag, length) in enumerate(zip(tags, lengths, strict=True)):
-        entries = groups[tag]
         towers.append(tower(i, tag, counts[tag], peak, first))
-        lists.append(bucket(i, tag, [r for r in entries if r['after'] == 'open']))
-        body.append(f'<tr><th scope="row">{tag}</th><td>{length}</td>{cells(entries, i, first)}</tr>')
+        berths.append(berth(i, tag, length, groups[tag], most, previous))
+    caveat = ' Edition 001 saved only some of the comments, so it may miss replies.' if first else ''
     return f'''<div class="quay freight">{''.join(towers)}</div>
 <div class="underplot"><span>Earliest filings</span><span>Open at {h(end)} / latest filings →</span></div>
-<div class="catalogue">{''.join(lists)}</div>
-<div class="river" id="windows"><div class="tablebox" tabindex="0" role="region" aria-label="Filing window totals"><table>
-<caption>Release matrix / status on {date(end)}. Window length in hours, minutes and seconds.</caption>
-<thead><tr><th scope="col">Filed under</th><th scope="col">Duration</th><th scope="col">Filed</th><th scope="col">Open</th><th scope="col">Closed</th>
-<th scope="col">Open both times</th><th scope="col">Open with fix reply</th></tr></thead><tbody>{''.join(body)}</tbody>
-<tfoot><tr><th scope="row">Total</th><td>{elapsed}</td>{cells(rows, None, first)}</tr></tfoot></table></div>
-<p class="note">The last window ends at capture. {caveat} A fix reply here names <em>any</em> captured release and starts with the maintainer’s “Fixed in” wording. It doesn’t count as a closed report.</p></div>'''
+<div class="berths" id="windows"><h3>What happened to the reports from each release?</h3>
+<p>Each bar shows the reports filed while that release was the newest: <b class="done">closed</b> and <b class="left">still open</b> on {date(end)}. Open a row to see whose they are.</p>
+<div class="line head" aria-hidden="true"><span>Release</span><span>Newest for</span><span></span><span></span><span>Filed</span><span>Closed</span><span>Open</span><span></span></div>
+{''.join(berths)}<div class="line total"><b class="name">Total</b>{figures(elapsed, rows, None)}<span></span></div>
+<p class="note">{tags[-1]} was still the newest release at the capture. A fix reply is a maintainer’s comment that starts with “Fixed in” and names a release. A report can have one and still be open.{caveat}</p></div>'''
 
 
 def movement(rows, missing, previous, current):
@@ -265,4 +267,4 @@ def census(site, previous, item):
 <p>{matrix_nav(readings)} / <a href="#board">Find a reporter ↓</a> <a href="#filters" class="filter-link" hidden>Search by issue ↓</a></p></div>
 <div>{movement(rows, missing, previous, item)}</div></div>
 <p class="reading">One square per open report. Choose a release to see who filed what. The release was current when the report arrived, not necessarily when a problem began. Narrow screens show bars instead.</p>
-{windows(item, rows, tags)}</div></section>{ledger(item, rows, tags, readings)}'''
+{windows(item, rows, tags, previous['number'])}</div></section>{ledger(item, rows, tags, readings)}'''
