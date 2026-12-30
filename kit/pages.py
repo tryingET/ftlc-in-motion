@@ -4,7 +4,7 @@ from collections import defaultdict
 from html import escape as h
 
 from .common import REPO, encode, sha
-from . import doors, magazine
+from . import doors, front, magazine
 from .display import amendments, card_notice, link, report
 from .press import page
 from .frozen import ORIGINAL
@@ -21,25 +21,6 @@ def url(number):
 
 def jump(card):
     return link('../'+url(card['edition'])+'#card-'+card['id'], card['edition']+' / '+card['title'])
-
-
-def archive(site):
-    parts = []
-    for number, item in reversed(site.editions.items()):
-        tags = ([r['tag'] for r in item['releases']] if number == '001'
-                else [r['tag'] for r in item['delta']['releases']])
-        span = tags[0] if len(tags) == 1 else f'{tags[0]} → {tags[-1]}'
-        count = sum(card['kind'] == 'correction' for card in item['cards'])
-        path = '../' + url(number)
-        parts.append(f'''<article class="entry"><div class="serial">{number}</div>
-<div><div class="tag">FTLC {span}</div><h2>{link(path, item['title'])}</h2>
-<p>By {h(item['author'])} / {item['written'][:10]} / {h(item['assistance'])}</p>
-<p class="refs">{link(path+'#corrections', 'Corrections: '+str(count))} / {link(path+'#contributions', 'Contributions: '+str(len(item['cards'])-count))}</p></div></article>''')
-    return '\n'.join(parts) + '''
-<div class="feature"><div><div class="tag">Next dispatch</div><h2>Pick up a thread</h2>
-<p>Will seven arguments fit on the next compiler? Can you still reproduce the warning? Bring a small test or a careful correction.</p>
-<a class="go" href="../join/">Write for the journal →</a></div>
-<div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div></div>'''
 
 
 def histories(site):
@@ -154,12 +135,12 @@ def later_reports(site, number):
 def render(root, site, sample=False):
     labs, people, extra = histories(site)
     pages = {
-        'archive': ('The editions', 'A compiler changes. What can we see, test and repeat?', archive(site)),
+        'archive': ('All editions', 'An independent journal of FTLC releases, films and experiments.', front.archive(site)),
         'experiments': ('The long test', 'Follow the same question from one release to the next.', experiments(labs, extra)),
         'people': ('Behind the reports', 'Read the test, meet the reporter, follow the evidence.', profiles(people)),
         'join': ('Write for us', 'Add a single observation or edit the next edition.', join()),
     }
-    files = {path+'/index.html': page(path, *values, sample) for path, values in pages.items()}
+    files = {path+'/index.html': page(path, *values, sample, full=path == 'archive') for path, values in pages.items()}
     entries = []
     for number, item in site.editions.items():
         path = url(number)

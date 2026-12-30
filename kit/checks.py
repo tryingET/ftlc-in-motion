@@ -12,6 +12,7 @@ from .pages import render
 
 # Finished films are not part of an ordinary contribution. Pin each approved file.
 MEDIA = {
+    'kit/media/third-light.webp': 'f8706e1bf4e4fd9cc3a1a909ef1056488535c056fe7b9fae2fd4d151ad805f46',
     'kit/media/quay.webp': 'a87621b6b9676fd396a5086b3fac30212c6681bd72155f830f605a9522ce8953',
     'kit/media/two-doors.mp4': '1a166360ba335a8ad6273bada610127925fb2e9953c995359c448c0c45bfe56f',
     'kit/media/two-doors.vtt': 'bd6dbc326d33b540029affd04507cc60c3d86cdc234e791103ff9265b9fbe73f',

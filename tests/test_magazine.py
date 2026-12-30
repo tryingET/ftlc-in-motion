@@ -19,6 +19,31 @@ class PublishedReader(unittest.TestCase):
         cls.first = cls.printed['editions/001/index.html'].decode()
         cls.second = cls.printed['editions/002/index.html'].decode()
 
+    def test_front_keeps_release_and_capture_clocks_distinct(self):
+        front = self.printed['archive/index.html'].decode()
+        self.assertIn('All editions, newest first', front)
+        two, one = front.split('id="edition-002"')[1].split('id="edition-001"')
+        self.assertTrue(two.count('Latest / Edition 002') == 1 and 'Latest' not in one)
+        for entry, name, reader, span, timing, cutoff, total in [
+                (one, 'third-light', '../index.html', '0.5.1 → 0.5.5', '20 h 27 min 38 s',
+                 '2026-12-29T15:57:28Z', '570 open reports'),
+                (two, 'two-doors', '../editions/002/', '0.5.5 → 0.5.6', '17 h 45 min 49 s',
+                 '2026-12-30T10:16:23Z', '568 open at both counts')]:
+            img = f'kit/media/{name}.webp'
+            self.assertEqual(sha((ROOT/img).read_bytes()), checks.MEDIA[img])
+            for evidence in (f'src="../{img}"', f'href="{reader}#film"', 'FTLC '+span, timing, cutoff, total):
+                self.assertIn(evidence, entry)
+            self.assertNotIn('<video', entry)
+        self.assertIn('1 release covered', two)
+        self.assertIn('4 releases covered', one)
+        self.assertIn('href="../editions/002/#v0.5.6"', two)
+        self.assertIn('href="../editions/002/#journeys"', two)
+        for tag in [52, 53, 54, 55]:
+            self.assertIn(f'href="../index.html#v0{tag}"', one)
+        for number in ['001', '002']:
+            for anchor in ['matrix', 'corrections', 'contributions']:
+                self.assertIn(f'href="../editions/{number}/#{anchor}"', front)
+
     def test_house_and_departments(self):
         for html in self.first, self.second:
             for sheet in 'cover', 'type', 'people':
@@ -143,7 +168,16 @@ class GuestReader(unittest.TestCase):
         site = journal.read(self.root)
         output = checks.build(self.root, site, sample=True)
         checks.links(self.root, checks.public(site, output))
+        front = output['archive/index.html'].decode()
+        self.assertEqual(re.findall(r'id="edition-(\d+)"', front), ['003', '002', '001'])
+        self.assertEqual(front.count('Latest / Edition'), 1)
+        lead = front.split('id="edition-003"')[1].split('id="edition-002"')[0]
+        for expected in ('Latest / Edition 003', '99.0.1', 'What changed?', 'href="../editions/003/#asking"'):
+            self.assertIn(expected, lead)
+        self.assertNotIn('two-doors', front)
+        self.assertNotIn('kit/media', lead)
         doc = output['editions/003/index.html']
+
         self.assertEqual(doc.count(b'id="contributions"'), 1)
         self.assertIn(b'No recorded experiment', doc)
         self.assertIn(b'../002/#report-20001', doc)
