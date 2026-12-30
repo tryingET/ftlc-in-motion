@@ -117,6 +117,27 @@ class PublishedReader(unittest.TestCase):
         self.assertEqual(self.first.count('<circle '), 570)
         self.assertEqual(self.second.count('h.78v.78h-.78z'), 1070)
 
+    def test_release_rows_share_one_scale_and_add_up(self):
+        for html, number in (self.first, '001'), (self.second, '002'):
+            issues = self.site.editions[number]['snapshot']['issues']
+            part = html.split('id="windows"')[1].split('id="board"')[0]
+            bars = re.findall(r'class="split"[^>]*viewBox="0 0 (\d+) 8"[^>]*><rect class="done" width="(\d+)"[^>]*>'
+                              r'<rect class="left" x="(\d+)" width="(\d+)"', part)
+            sums = [tuple(int(x.replace(',', '')) for x in row) for row in re.findall(
+                r'<b>([\d,]+)</b> <small>filed</small>.*?<b>([\d,]+)</b> <small>closed</small>.*?<b>([\d,]+)</b> <small>open</small>', part, re.S)]
+            rows, total = sums[:-1], sums[-1]
+            self.assertEqual(len(bars), len(rows))
+            self.assertEqual({int(scale) for scale, *_ in bars}, {max(r[0] for r in rows)})
+            for (_, closed, start, opened), row in zip(bars, rows):
+                self.assertEqual((int(closed) + int(opened), int(closed), int(opened)), row)
+                self.assertEqual(start, closed)
+            self.assertEqual(tuple(map(sum, zip(*rows))), total)
+            self.assertEqual(total, (len(issues), sum(r['state'] == 'CLOSED' for r in issues), sum(r['state'] == 'OPEN' for r in issues)))
+            for i in range(len(rows)):
+                self.assertEqual(html.count(f'id="cohort-{i}"'), 1)
+        self.assertIn('41 were already open in Edition 001.', self.second)
+        self.assertNotIn('were already open in Edition', self.first)
+
     def test_links_follow_numbers_not_people(self):
         for origin, target in [(self.first, '002'), (self.second, '001')]:
             matches = re.findall(rf'id="report-(\d+)">[^\n]*?href="../{target}/#report-(\d+)"',
