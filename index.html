@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fbf6ea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
+<title>The third light | FTLC in Motion 001</title>
+<meta name="description" content="Independent field journal, Edition 001. Watch one C++ bug, try the programs and meet the people behind FTLC 0.5.2–0.5.5.">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="cover.css">
+<script defer src="channel.js"></script><script defer src="replay.js"></script>
+</head><body id="top"><a class="skip" href="#content">Skip to content</a>
+<header class="wrap"><div class="mast"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><nav aria-label="Journal"><a href="index.html" class="current" aria-current="page">Film</a><a href="index.html#releases">Releases</a><a href="lab.html">Playground</a><a href="observatory.html">People</a><a href="contribute.html">Contribute</a><a href="sources.html">Sources</a></nav></div>
+<div class="running"><span class="date">Edition 001 &nbsp; / &nbsp; 29 Dec 2026</span><span>0.5.1 → 0.5.5</span><span>An independent field journal</span></div></header>
+<main id="content"><section id="film" class="wrap cover" aria-labelledby="story">
+  <div class="headline">
+    <p class="kicker">Film 01 &nbsp; / &nbsp; C++ &amp; a missing count</p>
+    <h1 id="story">The third <span>light.</span></h1>
+    <p class="intro">Three numbers go in. The program builds without a warning. How many lights will come on?</p>
+    <div class="row"><button type="button" id="watch" class="button" hidden><span aria-hidden="true">▶</span> Watch film <small>56 s</small></button>
+      <a class="textlink" href="#replay">Try the test ↓</a></div>
+  </div>
+  <figure id="player">
+    <div class="theatre">
+    <video id="episode" width="1920" height="1080" controls playsinline preload="none" poster="cover.webp" aria-label="The third light, a narrated film with open captions">
+      <source src="third-light.mp4" type="video/mp4">
+      <track kind="captions" label="English (also on screen)" srclang="en" src="third-light.vtt">
+      <a href="third-light.mp4">Download the film</a>
+    </video>
+    <button type="button" id="poster" hidden><span><b aria-hidden="true">▶</b> Play The third light</span></button>
+    </div>
+    <figcaption class="running"><span>English &nbsp; / &nbsp; AI voice &amp; film</span><a href="sources.html#transcript">Transcript</a><a href="third-light.mp4" download>MP4 ↓</a></figcaption>
+  </figure>
+</section>
+<nav class="wrap digest" aria-label="In this edition">
+  <a href="#releases"><b>04</b><span>Releases<br>in this edition</span></a>
+  <a href="lab.html"><b>03</b><span>New programs<br>to edit in Live</span></a>
+  <a href="observatory.html"><b>285</b><span>Closed reports<br>with a fix reply</span></a>
+  <a href="observatory.html#board"><b>23</b><span>Reporters<br>in focus</span></a>
+</nav>
+<section class="wrap section duo read-in">
+  <div><p class="kicker">01 / A change you can see</p><h2>Give the array a name.</h2>
+    <p class="intro">In a graphics project called Zancle, four points were counted as one. <a href="https://github.com/rysana-os/ftlc/issues/246">vittorioromeo</a> reported it with a much smaller test, reduced, tested and written with OpenAI Codex. No drawing needed.</p></div>
+  <div>
+    <p>Take three integers and pass the array straight into a generic lambda, a small function that figures out its argument’s type. Each integer takes four bytes here. Twelve divided by four should give three.</p>
+    <p>We tried it. FTLC 0.5.1 produced a program that returned <strong>two</strong>. Give the array a name first, like <code>route</code>, and the answer becomes three. We also get three either way with 0.5.5, the version named in <a href="https://github.com/rysana-os/ftlc/issues/246#issuecomment-8188330958">the fix reply</a>.</p>
+    <p class="quiet">We checked the integer example, not Zancle. Each buoy stands for one unit of the count. The test doesn’t identify a particular missing element.</p>
+  </div>
+</section>
+<section id="replay" class="on-dark section" aria-labelledby="radio-title">
+ <div class="wrap">
+  <p class="kicker">Recorded runs &nbsp; / &nbsp; x86-64 Linux &nbsp; / &nbsp; C++23</p>
+  <h2 id="radio-title">Bring the light back.</h2>
+  <p>Switch to 0.5.5 or give the array a name. Each setting recalls a real run. Nothing compiles on this page.</p>
+  <div class="bench interactive" id="bench" hidden>
+    <div class="settings">
+      <label>Compiler<select id="driver"><option value="0.5.1">FTLC 0.5.1</option><option value="0.5.5">FTLC 0.5.5</option><option value="gcc">GCC 16.2.1</option></select></label>
+      <label>Program<select id="shape"><option value="temporary">Temporary array</option><option value="named">Named array</option><option value="template">Function template</option></select></label>
+      <label>Optimization<select id="flag"><option>-O0</option><option>-O3</option></select></label>
+      <button type="button" id="reset">Start over</button>
+    </div>
+    <div class="stage">
+      <canvas width="1920" height="1080" id="bay" aria-hidden="true"></canvas>
+      <output for="driver shape flag" id="count" aria-live="polite"></output>
+      <button type="button" id="animate" aria-pressed="false">Ripple</button>
+    </div>
+  </div>
+  <div class="sample"><pre role="region" tabindex="0" aria-label="Native C++ test source"><code id="source">using Beacons = int[];
+
+int main() {
+  auto extent = [](const auto &amp;row) { return sizeof(row) / sizeof(row[0]); };
+  return extent(Beacons{1, 2, 3});
+}
+</code></pre></div>
+  <details><summary>Compare all 18 observations</summary>
+   <div class="tablebox" tabindex="0" role="region" aria-label="Recorded counts"><table><caption>Process exit status. Expected: 3.</caption><thead><tr><th>Compiler and flags</th><th>Temporary</th><th>Named</th><th>Template</th></tr></thead><tbody><tr><th scope="row">FTLC 0.5.1 -O0</th><td>2</td><td>3</td><td>3</td></tr>
+<tr><th scope="row">FTLC 0.5.1 -O3</th><td>2</td><td>3</td><td>3</td></tr>
+<tr><th scope="row">FTLC 0.5.5 -O0</th><td>3</td><td>3</td><td>3</td></tr>
+<tr><th scope="row">FTLC 0.5.5 -O3</th><td>3</td><td>3</td><td>3</td></tr>
+<tr><th scope="row">GCC 16.2.1 -O0</th><td>3</td><td>3</td><td>3</td></tr>
+<tr><th scope="row">GCC 16.2.1 -O3</th><td>3</td><td>3</td><td>3</td></tr></tbody></table></div>
+   <p>The last column replaces the generic lambda with a function template and keeps the temporary array. All three builds on each compiler and setting were silent. <a href="runs.json">Exact source, releases and SHA-256 digests</a>.</p>
+  </details>
+ </div>
+</section>
+<section id="live" class="wrap section duo">
+  <div><p class="kicker">Different compiler / Different answer</p><h2>Now change the program.</h2>
+   <p>FTLC Live compiles code in your browser. We tested the same counting trick in a new drawing program on a local copy of the public player. The temporary lit <strong>one</strong> buoy, the named array lit three. That’s not a native run. Future versions may get both right.</p>
+   <div class="row"><a class="button" href="https://tryinget.github.io/ftlc-live/#code=hVZtb9s2EP7uX3HzsEFuHEWy_Fo3GILEXYOm7ZAGBYYgCGiLitnKokdJjr3M_33PkZJjtxkWIBbFe-54vJfndHJCN--uJxO6uvz93c1n-ofe3lydk8rogy6UzrDxc6fbb5yc0EoVhTZKG72Q-jUZGZczGbepkHkhYxJZTI8GGJnRoyrm9Gkps7NLOtexXPts4J1-pIXINpSqh3mRU6xlTsVc5TTTi6VKpaFcyt8Y-hkWZnM6M0ZsaCpTaBZzSbO5MIVPN1hmYsGHWoDKnVRnhdGp3zifazWTlIvFMpVe01pptilo01PzRi6W2gjDG82PbKS5bY0b7zM9pULFgN_gl9F-ZFVCSBsqKyqvvRY9NYjKXGUPdHmR0ymCVdzejbEpykLDixLgU7q98-BQXrjdXwX0ELOiNBnl6m-pEw9bJ7v1bXDXGtOWzaiEPOc7nZ5S0MIW1arWuodzn8I2ddoUsfNE7iR2x8ZlJ2TZgaYVQ2Xb4DCfczxdfH2arKTh3BSUF8Lmfi5yEpTrVMVQN9LmONGlIQQ09xv2VLleGg4B_r_h2sE66IdxhNMTLRZ2YzqQ_Vi2SSymSDHvJMlQRH3EdaVhWuUpDHtJqkVBayjaxaZeGBdxrorSrOTG5hlO5ACgFimWckmPooBtBBru6ByVYfTsmw-1RBvy2L2vfPIYjzc0HNPR0VdnlqpTBMSGjsgPOgm9AuzYlgOWfjBKxntIvQZ0Dahok95gvamk9UkKe-EYjzenNOjzWao-q7ZRctnAttfBz1KhDgb91vgAMgVEMCRkr8IRe4Wi8yI8y5b1tFfvjezedway2s8ppDOde2WrTZl1uNr0B7WBcqebqkx6es1XA3rNGm2OHYJHvyF13eFoNurTayzDsDvqSdchTtmGJlvvXvmwrArPtsH_2yrntpleSPlU65R0Vu8sUYLSBY-74ied1ZGMVT7zoAkdP-gnbS6_yg-D1jwQcSXCTb-X1AjbEuOG82ofHyL7R1atiozzAEywHvV6UTSor3uQ7eM63fZ5dEqd2k0bTrYNq8oWEzu0vxEGSdUa6NnKP6d1oALn1gcqm--0-CY_BMUirPhAFCVt24VyNu3syIBZ9VFOaa5BJbERj9z80QWlYoPWSpTJQb1XUqwkgSNAo8XGb6AlE8FcOxdL6X2Rs2iP5562YDRr-1NGS1HmKJYrBX0jE9zQsTaYTqKR-ZfHhi4Lmok0ZXpNgb1nT-z4eM99rjA3UgEHO7VjK5WrKagyLjmPMIn2BwsURlQDAERVlRysTUuVxhWHO2JmBn9lwI1qIb2Wj4tgsu1o2DfyL_-bAu-hA64uv0zurycfLybXjpRZvPTZw_ua9h_u85mRMtvbHe9VfXUhL9YlO104T2xyAjdugudSPqyxTlAVGS_2OKXqFED8TsBlq_aKaNmm426b8OhyyoNZFHWnzy1rMc-A5Y8YLquKoI_9IdeU3xnxbxS6bqqETnbs9wdWODoU9qxiP-TfsJId3M7djYYvXU1kDzwKHWFasuwGrX1GZtZhgrPAFvfWqe1d976PNNbML9SrCc0fRAnIzB_0k4PWe0WG7djH2lLlMHEbbgUiDIadUXc_TJZHXBZfBrloY8J0OQ4D_mXsMNpxVOcZ938wNxLf8gTkNlJZKgsegPwylyLmwPv1p4Ed0lWwbu8QhKdjv9e1CcMUgXG8bMcvoDc1uuPyOnQ6FZqzl0Fefxr9V1o7h1l9YSSPDkby_pj8inyPfBy7wkvpyLmXHIyr9a26g6Dk-sAay_AO85u3uRr2pJtn6cZJK93Vi7rVIfZvswf80Yx9xz0y1JT7zuEJ2e-NItF_5vVtVSkvxShyMaqKkKcj--Dcb1tEPRW9Aj50_C5O55YI_VHL1cOjNnHObcpZ8kfcbc39r_vmbhQ6h2q8zS0eQ1tgZoEjmk9bxD3iz0FoZa1qXvSnM9wmfEm7y6yw99mKQDRvJh_--HR9dv1nE-Fofjz7MLk49GHb-Bc">Open Three Lights in FTLC Live ↗</a><a href="beacons.cpp" download>Get C++</a></div></div>
+  <ol class="steps"><li><span>Choose <b>Named</b> under Array. Count the solid centres.</span></li><li><span>Find <code>named{1, 2, 3}</code> and delete <code>, 3</code>. Watch the drawing recompile.</span></li><li><span>Two lights now? Put the number back. Move the tide. <a href="lab.html#live">Try two more programs →</a></span></li></ol>
+</section>
+<section id="releases" class="wrap section rule">
+ <div class="duo"><div><p class="kicker">02 / Release notebook</p><h2>Four releases in a day.</h2></div>
+ <div><p class="intro">From 0.5.1 to 0.5.5 in less than 21 hours. <a href="https://github.com/rysana-os/ftlc/compare/a183aae56aafffb2159cfdf58a87d0d84b0f9e51...04df8fc49ed89a7cdd3d308a9ba25953f9fbec10">122 files changed</a>. Which differences can you see in a running program?</p>
+ <p class="quiet">Publication times in UTC. Counts are closed issues with a matching maintainer reply, not unique fixes. <a href="sources.html#method">How we counted</a>.</p></div></div>
+ <div class="log">
+   <article id="v052"><header><a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.2">0.5.2</a><time datetime="2026-12-28T19:54:27Z">28 Dec, 19:54</time><small>16 reports</small></header>
+    <div><h3>The definition the linker skipped</h3><p>The right value was five. The program linked, ran and quietly read zero. In <a href="https://github.com/rysana-os/ftlc/issues/220">rosenk’s example</a>, a definition hidden inside an archive made all the difference. Remove it completely and the linker should complain. That second case makes this our favourite issue to teach from.</p>
+    <a class="textlink" href="observatory.html#pick">Meet the second tester and try the link →</a></div></article>
+   <article id="v053"><header><a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.3">0.5.3</a><time datetime="2026-12-28T22:11:03Z">28 Dec, 22:11</time><small>60 reports</small></header>
+    <div><h3>From 76 seconds to just over one</h3><p>In <a href="https://github.com/rysana-os/ftlc/issues/867#issuecomment-8166839427">tomholz’s retest</a>, a syntax-only check of friend equality operators in 12,000 generated classes took 75.4 and 76.0 seconds on 0.5.2. Both 0.5.3 runs took 1.13 seconds. A striking result for that specific input, not a forecast for your build. <a href="lab.html#friends">Try four sizes on our own test.</a></p>
+    <p>FTLC’s Linux support grew to include <code>close_range</code>, <code>mkdirat</code>, <code>fchmodat</code> and an <a href="https://github.com/rysana-os/ftlc/issues/455#issuecomment-8166130403"><code>openat2</code> header</a> (not a wrapper function). Five of tryingET’s interface reports got replies, including a way to close unwanted files in a child before it runs a new program.</p>
+    <a class="textlink" href="lab.html#spawn">The test we left out →</a></div></article>
+   <article id="v054"><header><a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.4">0.5.4</a><time datetime="2026-12-29T03:24:26Z">29 Dec, 03:24</time><small>2 reports</small></header>
+    <div><h3>A warning is not a jump</h3><p>A tail call can pass the work on without piling up another stack frame. The <a href="https://github.com/rysana-os/ftlc/issues/408#issuecomment-8172962015">0.5.4 explanation</a> describes which calls qualify for <code>musttail</code>. Our six-argument test worked on 0.5.5. Send one more integer and the compiler warns. The case is still open in our snapshot, so it isn’t in the two.</p>
+    <p>So what are the two? <a href="https://github.com/rysana-os/ftlc/issues/392">tomholz proposed a patch</a> for linking object files. The <a href="https://github.com/rysana-os/ftlc/issues/392#issuecomment-8172958030">maintainer says</a> an explicit optimization setting now wins.</p>
+    <p>For large single-threaded writes to standard output, <a href="https://github.com/rysana-os/ftlc/issues/524">perfloop-agent linked a diff</a>. Both the proposal and <a href="https://github.com/rysana-os/ftlc/issues/524#issuecomment-8172956032">the maintainer’s account of 0.5.4</a> describe continuing short writes and setting the stream error flag and <code>errno</code> on failure. The proposal retries <code>EINTR</code>. The maintainer says the release doesn’t. The report credits Perfloop, sponsored by Tomás Senart (tsenart).</p><a class="textlink" href="lab.html#tail">Run through a million crossings →</a></div></article>
+   <article id="v055"><header><a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.5">0.5.5</a><time datetime="2026-12-29T14:02:16Z">29 Dec, 14:02</time><small>207 reports</small></header>
+    <div><h3>The release ships the compiler as Wasm</h3><p>The <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.5">release assets</a> include experimental 32- and 64-bit WASI builds of the compiler itself. That doesn’t make either a drop-in browser compiler. The release also expands Linux support, including input devices and extended attributes.</p>
+    <p><strong>Check your source:</strong> include <code>&lt;print&gt;</code> for <code>std::print</code> and <code>std::println</code>. A floating-point or pointer <code>switch</code> now fails instead of warning. And when shipping a Wasm program, try stripping its names.</p>
+    <p><a href="https://github.com/rysana-os/ftlc/issues/697">aardappel suggested three macros</a> to check the compiler version in your source. On 0.5.5, <code>__FTLC_MAJOR__</code> is defined but zero. Test for its presence, not its truth. <a href="macros.json">Our C and C++ checks</a></p>
+    <a class="textlink" href="lab.html#strip">What did we save? →</a></div></article>
+ </div>
+ <div class="endlinks"><a href="https://github.com/rysana-os/ftlc/blob/04df8fc49ed89a7cdd3d308a9ba25953f9fbec10/docs/changes.md">Official notes ↗</a><a class="button" href="observatory.html">Explore the 285 reports →</a></div>
+</section>
+<template id="runs-data">{
+  &quot;schema&quot;: &quot;motion.native.v1&quot;,
+  &quot;issue&quot;: 246,
+  &quot;target&quot;: &quot;x86_64-linux&quot;,
+  &quot;standard&quot;: &quot;c++23&quot;,
+  &quot;expected&quot;: 3,
+  &quot;sources&quot;: {
+    &quot;temporary&quot;: {
+      &quot;source&quot;: &quot;using Beacons = int[];\n\nint main() {\n  auto extent = [](const auto &amp;row) { return sizeof(row) / sizeof(row[0]); };\n  return extent(Beacons{1, 2, 3});\n}\n&quot;,
+      &quot;sha256&quot;: &quot;1263d297cc43947a4612dd5258d6a3fa06e4aa49bd797aad93fce14ac624c30e&quot;
+    },
+    &quot;named&quot;: {
+      &quot;source&quot;: &quot;using Beacons = int[];\n\nint main() {\n  auto extent = [](const auto &amp;row) { return sizeof(row) / sizeof(row[0]); };\n  const Beacons route{1, 2, 3};\n  return extent(route);\n}\n&quot;,
+      &quot;sha256&quot;: &quot;60f81ecca6d7ad35a42109da7a7f163c30f4eadbaad8559bfc43e613ac40864e&quot;
+    },
+    &quot;template&quot;: {
+      &quot;source&quot;: &quot;using Beacons = int[];\n\ntemplate &lt;class Row&gt; auto extent(const Row &amp;row) { return sizeof(row) / sizeof(row[0]); }\n\nint main() { return extent(Beacons{1, 2, 3}); }\n&quot;,
+      &quot;sha256&quot;: &quot;cfedfeceeb10266fc51b281b5cc0351fd2063a94ea8bf66f013fc7c80e0b3ec1&quot;
+    }
+  },
+  &quot;compilers&quot;: [
+    {
+      &quot;id&quot;: &quot;0.5.1&quot;,
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.1&quot;,
+      &quot;commit&quot;: &quot;a183aae56aafffb2159cfdf58a87d0d84b0f9e51&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.1 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec&quot;
+    },
+    {
+      &quot;id&quot;: &quot;0.5.5&quot;,
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.5&quot;,
+      &quot;commit&quot;: &quot;04df8fc49ed89a7cdd3d308a9ba25953f9fbec10&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.5 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;gcc&quot;,
+      &quot;name&quot;: &quot;GCC&quot;,
+      &quot;version&quot;: &quot;16.2.1&quot;,
+      &quot;commit&quot;: null,
+      &quot;banner&quot;: &quot;g++ (GCC) 16.2.1 20260810&quot;,
+      &quot;sha256&quot;: &quot;f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9&quot;
+    }
+  ],
+  &quot;runs&quot;: [
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;temporary&quot;: 2,
+      &quot;named&quot;: 3,
+      &quot;template&quot;: 3
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;temporary&quot;: 2,
+      &quot;named&quot;: 3,
+      &quot;template&quot;: 3
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;temporary&quot;: 3,
+      &quot;named&quot;: 3,
+      &quot;template&quot;: 3
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;temporary&quot;: 3,
+      &quot;named&quot;: 3,
+      &quot;template&quot;: 3
+    },
+    {
+      &quot;compiler&quot;: &quot;gcc&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;temporary&quot;: 3,
+      &quot;named&quot;: 3,
+      &quot;template&quot;: 3
+    },
+    {
+      &quot;compiler&quot;: &quot;gcc&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;temporary&quot;: 3,
+      &quot;named&quot;: 3,
+      &quot;template&quot;: 3
+    }
+  ]
+}
+</template>
+</main>
+<footer class="sitefoot wrap"><div class="endlinks"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><a href="#top">Back to top ↑</a></div>
+<p>An independent journal by tryingET with AI assistance. Not an official publication of Rysana or FTLC. This edition is a snapshot, not a live feed.</p>
+<div class="row"><a href="sources.html#credits">Credits &amp; corrections</a><a href="sources.html#download">Evidence files</a><a href="https://github.com/rysana-os/ftlc">FTLC upstream ↗</a></div></footer>
+</body></html>

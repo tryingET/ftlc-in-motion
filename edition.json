@@ -1,0 +1,888 @@
+{
+  "schema": "motion.edition.v1",
+  "edition": "001",
+  "independent": true,
+  "checksums": "checksums.txt",
+  "crossDrivers": {
+    "wasm32-wasi": [
+      {
+        "version": "0.5.1",
+        "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+        "archiveSHA256": "1db125bd531a63bd1cfcc554bce3353db195c2066579c52ca7a390082117e407",
+        "hostSHA256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec",
+        "crossBanner": "ftlc 0.5.1 (wasm32-wasi, experimental)",
+        "crossSHA256": "c433775448051175db18fca63a91fba21c32dcbf44e50cabde9c05c78ebbbefa"
+      },
+      {
+        "version": "0.5.5",
+        "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+        "archiveSHA256": "addbc62ce4bd206a0f689625affc7935bacd4165673aa59520b4ace3d864e7e9",
+        "hostSHA256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7",
+        "crossBanner": "ftlc 0.5.5 (wasm32-wasi, experimental)",
+        "crossSHA256": "38e9234cf65fbe3e677076557b72b2e98263f50fe2f3de1a590426277e5e381d"
+      }
+    ]
+  },
+  "collected": {
+    "start": "2026-12-29T15:57:09Z",
+    "end": "2026-12-29T15:57:28Z",
+    "source": "https://github.com/rysana-os/ftlc"
+  },
+  "scope": "Selected upstream changes and reports, distinct from local comparisons. A maintainer reply is not a unique fix, patch credit or a verification. For these selected reports, we credit linked or supplied patches as proposals, not as merged code. Endpoints do not establish the first fixed release. No application adoption is asserted.",
+  "endpoints": [
+    {
+      "id": "0.5.1",
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec"
+    },
+    {
+      "id": "0.5.5",
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    }
+  ],
+  "releases": [
+    {
+      "tag": "0.5.2",
+      "published": "2026-12-28T19:54:27Z",
+      "closedReportsWithFixReply": 16,
+      "story": "index.html#v052",
+      "officialRelease": "https://github.com/rysana-os/ftlc/releases/tag/0.5.2",
+      "officialNotes": "https://github.com/rysana-os/ftlc/blob/04df8fc49ed89a7cdd3d308a9ba25953f9fbec10/docs/changes.md#L23-L25",
+      "summary": "A block-scope extern can now pull the real definition from an archive. The maintainer excludes inline functions.",
+      "compatibility": [],
+      "selectedReports": [
+        {
+          "issue": 220,
+          "author": "rosenk",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/220",
+          "references": [
+            {
+              "author": "mwdiers",
+              "role": "tested the then-available patch on 0.4.28 on arm64 macOS and x86-64 Linux",
+              "prefix": "This is still",
+              "created": "2026-12-28T00:53:43Z",
+              "updated": "2026-12-28T00:53:43Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/220#issuecomment-8134850455"
+            },
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.2.",
+              "created": "2026-12-28T20:24:30Z",
+              "updated": "2026-12-28T20:24:30Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/220#issuecomment-8163234376"
+            }
+          ],
+          "credits": [
+            {
+              "name": "rosenk",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/220"
+            },
+            {
+              "name": "rosenk",
+              "role": "proposed patch against 0.5.1 as labelled in the later edit",
+              "url": "https://github.com/rysana-os/ftlc/issues/220"
+            },
+            {
+              "name": "mwdiers",
+              "role": "tested the then-available patch on 0.4.28 on arm64 macOS and x86-64 Linux",
+              "url": "https://github.com/rysana-os/ftlc/issues/220#issuecomment-8134850455"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "0.5.3",
+      "published": "2026-12-28T22:11:03Z",
+      "closedReportsWithFixReply": 60,
+      "story": "index.html#v053",
+      "officialRelease": "https://github.com/rysana-os/ftlc/releases/tag/0.5.3",
+      "officialNotes": "https://github.com/rysana-os/ftlc/blob/04df8fc49ed89a7cdd3d308a9ba25953f9fbec10/docs/changes.md#L18-L21",
+      "summary": "Linux gains openat2 declarations and constants, not a wrapper. A child process can close a range of files before launch. The compiler checks friend operators faster on the reported input.",
+      "compatibility": [],
+      "selectedReports": [
+        {
+          "issue": 455,
+          "author": "tryingET",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/455",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.3.",
+              "created": "2026-12-28T22:18:53Z",
+              "updated": "2026-12-28T22:18:53Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/455#issuecomment-8166130403"
+            }
+          ],
+          "credits": [
+            {
+              "name": "tryingET",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/455"
+            }
+          ]
+        },
+        {
+          "issue": 605,
+          "author": "tryingET",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/605",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.3.",
+              "created": "2026-12-28T22:27:41Z",
+              "updated": "2026-12-28T22:27:41Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/605#issuecomment-8166343009"
+            }
+          ],
+          "credits": [
+            {
+              "name": "tryingET",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/605"
+            }
+          ]
+        },
+        {
+          "issue": 867,
+          "author": "tomholz",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/867",
+          "references": [
+            {
+              "author": "tomholz",
+              "role": "reporter retest",
+              "prefix": "The access check",
+              "created": "2026-12-28T22:48:46Z",
+              "updated": "2026-12-28T22:48:46Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/867#issuecomment-8166839427"
+            },
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.3.",
+              "created": "2026-12-28T23:17:20Z",
+              "updated": "2026-12-28T23:17:20Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/867#issuecomment-8167521043"
+            }
+          ],
+          "credits": [
+            {
+              "name": "tomholz",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/867"
+            },
+            {
+              "name": "tomholz",
+              "role": "reference patch for 0.4.28",
+              "url": "https://github.com/rysana-os/ftlc/issues/867"
+            },
+            {
+              "name": "tomholz",
+              "role": "reporter retest",
+              "url": "https://github.com/rysana-os/ftlc/issues/867#issuecomment-8166839427"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "0.5.4",
+      "published": "2026-12-29T03:24:26Z",
+      "closedReportsWithFixReply": 2,
+      "story": "index.html#v054",
+      "officialRelease": "https://github.com/rysana-os/ftlc/releases/tag/0.5.4",
+      "officialNotes": "https://github.com/rysana-os/ftlc/blob/04df8fc49ed89a7cdd3d308a9ba25953f9fbec10/docs/changes.md#L12-L16",
+      "summary": "An explicit -O wins when linking object files. Without it, the highest input setting still wins. The maintainer says large single-threaded stdout writes continue after short writes, a failed write sets the stream error flag and errno, and EINTR is not retried. Ineligible musttail calls warn; #408 remains open.",
+      "compatibility": [],
+      "selectedReports": [
+        {
+          "issue": 392,
+          "author": "tomholz",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/392",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.4.",
+              "created": "2026-12-29T03:26:14Z",
+              "updated": "2026-12-29T03:26:14Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/392#issuecomment-8172958030"
+            }
+          ],
+          "credits": [
+            {
+              "name": "tomholz",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/392"
+            },
+            {
+              "name": "tomholz",
+              "role": "proposed patch",
+              "url": "https://github.com/rysana-os/ftlc/issues/392"
+            }
+          ]
+        },
+        {
+          "issue": 524,
+          "author": "perfloop-agent",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/524",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.4.",
+              "created": "2026-12-29T03:26:08Z",
+              "updated": "2026-12-29T03:26:08Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/524#issuecomment-8172956032"
+            }
+          ],
+          "credits": [
+            {
+              "name": "perfloop-agent",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/524"
+            },
+            {
+              "name": "perfloop-agent",
+              "role": "linked proposed diff",
+              "url": "https://github.com/rysana-os/ftlc/issues/524"
+            },
+            {
+              "name": "Perfloop",
+              "role": "credited maker",
+              "kind": "maker as credited; technology unspecified",
+              "url": "https://github.com/rysana-os/ftlc/issues/524"
+            },
+            {
+              "name": "tsenart",
+              "displayName": "Tomás Senart",
+              "role": "human sponsor",
+              "url": "https://github.com/rysana-os/ftlc/issues/524"
+            }
+          ]
+        },
+        {
+          "issue": 408,
+          "author": "tryingET",
+          "state": "OPEN",
+          "url": "https://github.com/rysana-os/ftlc/issues/408",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Update: the next",
+              "created": "2026-12-28T23:16:20Z",
+              "updated": "2026-12-28T23:16:20Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/408#issuecomment-8167497805"
+            },
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Update for 0.5.4:",
+              "created": "2026-12-29T03:26:26Z",
+              "updated": "2026-12-29T03:26:26Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/408#issuecomment-8172962015"
+            }
+          ],
+          "credits": [
+            {
+              "name": "tryingET",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/408"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "0.5.5",
+      "published": "2026-12-29T14:02:16Z",
+      "closedReportsWithFixReply": 207,
+      "story": "index.html#v055",
+      "officialRelease": "https://github.com/rysana-os/ftlc/releases/tag/0.5.5",
+      "officialNotes": "https://github.com/rysana-os/ftlc/blob/04df8fc49ed89a7cdd3d308a9ba25953f9fbec10/docs/changes.md#L3-L10",
+      "summary": "Experimental wasm32 and wasm64 WASI builds of the compiler, more Linux interfaces, compiler version macros, and a fix for temporary array bounds in generic lambdas.",
+      "compatibility": [
+        "Include <print> for std::print and std::println.",
+        "A floating-point or pointer switch is now an error, previously a warning."
+      ],
+      "selectedReports": [
+        {
+          "issue": 246,
+          "author": "vittorioromeo",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/246",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.5.",
+              "created": "2026-12-29T14:13:25Z",
+              "updated": "2026-12-29T14:13:25Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/246#issuecomment-8188330958"
+            }
+          ],
+          "credits": [
+            {
+              "name": "vittorioromeo",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/246"
+            },
+            {
+              "name": "OpenAI Codex",
+              "role": "assisted with reduction, testing and writing",
+              "url": "https://github.com/rysana-os/ftlc/issues/246",
+              "kind": "AI as credited in the report"
+            }
+          ]
+        },
+        {
+          "issue": 364,
+          "author": "blagodus",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/364",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.5.",
+              "created": "2026-12-29T15:12:12Z",
+              "updated": "2026-12-29T15:12:12Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/364#issuecomment-8190015830"
+            }
+          ],
+          "credits": [
+            {
+              "name": "blagodus",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/364"
+            }
+          ]
+        },
+        {
+          "issue": 697,
+          "author": "aardappel",
+          "state": "CLOSED",
+          "url": "https://github.com/rysana-os/ftlc/issues/697",
+          "references": [
+            {
+              "author": "jrysana",
+              "role": "maintainer reply",
+              "prefix": "Fixed in 0.5.5.",
+              "created": "2026-12-29T15:49:05Z",
+              "updated": "2026-12-29T15:49:05Z",
+              "url": "https://github.com/rysana-os/ftlc/issues/697#issuecomment-8191103813"
+            }
+          ],
+          "credits": [
+            {
+              "name": "aardappel",
+              "role": "reporter",
+              "url": "https://github.com/rysana-os/ftlc/issues/697"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reports": {
+    "issues": 1077,
+    "open": 570,
+    "closed": 507,
+    "matched": 285,
+    "method": "sources.html#method",
+    "inputs": [
+      "issues.tsv",
+      "evidence.tsv",
+      "releases.tsv"
+    ],
+    "profiles": "observatory.json"
+  },
+  "comparisons": [
+    {
+      "issue": 220,
+      "author": "rosenk",
+      "state": "CLOSED",
+      "url": "https://github.com/rysana-os/ftlc/issues/220",
+      "references": [
+        {
+          "author": "mwdiers",
+          "role": "tested the then-available patch on 0.4.28 on arm64 macOS and x86-64 Linux",
+          "prefix": "This is still",
+          "created": "2026-12-28T00:53:43Z",
+          "updated": "2026-12-28T00:53:43Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/220#issuecomment-8134850455"
+        },
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Fixed in 0.5.2.",
+          "created": "2026-12-28T20:24:30Z",
+          "updated": "2026-12-28T20:24:30Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/220#issuecomment-8163234376"
+        }
+      ],
+      "credits": [
+        {
+          "name": "rosenk",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/220"
+        },
+        {
+          "name": "rosenk",
+          "role": "proposed patch against 0.5.1 as labelled in the later edit",
+          "url": "https://github.com/rysana-os/ftlc/issues/220"
+        },
+        {
+          "name": "mwdiers",
+          "role": "tested the then-available patch on 0.4.28 on arm64 macOS and x86-64 Linux",
+          "url": "https://github.com/rysana-os/ftlc/issues/220#issuecomment-8134850455"
+        }
+      ],
+      "story": "observatory.html#archive",
+      "observation": "C11, block extern: a definition in an archive went from reading zero to reading 17. Missing definition: old link succeeded; new link failed as expected.",
+      "target": "x86_64-linux",
+      "schema": "motion.archive.v1",
+      "record": "archive.json"
+    },
+    {
+      "issue": 605,
+      "author": "tryingET",
+      "state": "CLOSED",
+      "url": "https://github.com/rysana-os/ftlc/issues/605",
+      "references": [
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Fixed in 0.5.3.",
+          "created": "2026-12-28T22:27:41Z",
+          "updated": "2026-12-28T22:27:41Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/605#issuecomment-8166343009"
+        }
+      ],
+      "credits": [
+        {
+          "name": "tryingET",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/605"
+        }
+      ],
+      "story": "lab.html#spawn",
+      "observation": "Close-from file action: undeclared, then both tested orders passed traffic and closed markers. No Bend run.",
+      "target": "x86_64-linux",
+      "schema": "motion.spawn.v1",
+      "record": "spawn.json"
+    },
+    {
+      "issue": 867,
+      "author": "tomholz",
+      "state": "CLOSED",
+      "url": "https://github.com/rysana-os/ftlc/issues/867",
+      "references": [
+        {
+          "author": "tomholz",
+          "role": "reporter retest",
+          "prefix": "The access check",
+          "created": "2026-12-28T22:48:46Z",
+          "updated": "2026-12-28T22:48:46Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/867#issuecomment-8166839427"
+        },
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Fixed in 0.5.3.",
+          "created": "2026-12-28T23:17:20Z",
+          "updated": "2026-12-28T23:17:20Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/867#issuecomment-8167521043"
+        }
+      ],
+      "credits": [
+        {
+          "name": "tomholz",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/867"
+        },
+        {
+          "name": "tomholz",
+          "role": "reference patch for 0.4.28",
+          "url": "https://github.com/rysana-os/ftlc/issues/867"
+        },
+        {
+          "name": "tomholz",
+          "role": "reporter retest",
+          "url": "https://github.com/rysana-os/ftlc/issues/867#issuecomment-8166839427"
+        }
+      ],
+      "story": "lab.html#friends",
+      "observation": "3,000 classes, private members: syntax-only median 4,032 to 90 ms. Public control: 72 to 74 ms. Not an application forecast.",
+      "target": "x86_64-linux",
+      "schema": "motion.friends.v1",
+      "record": "friends.json"
+    },
+    {
+      "issue": 408,
+      "author": "tryingET",
+      "state": "OPEN",
+      "url": "https://github.com/rysana-os/ftlc/issues/408",
+      "references": [
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Update: the next",
+          "created": "2026-12-28T23:16:20Z",
+          "updated": "2026-12-28T23:16:20Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/408#issuecomment-8167497805"
+        },
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Update for 0.5.4:",
+          "created": "2026-12-29T03:26:26Z",
+          "updated": "2026-12-29T03:26:26Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/408#issuecomment-8172962015"
+        }
+      ],
+      "credits": [
+        {
+          "name": "tryingET",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/408"
+        }
+      ],
+      "story": "lab.html#tail",
+      "observation": "At -O0 with musttail, six integers went from call to jump. Seven remained a call, with two warnings on the newer compiler.",
+      "target": "x86_64-linux",
+      "schema": "motion.tail.v1",
+      "record": "tail.json"
+    },
+    {
+      "issue": 246,
+      "author": "vittorioromeo",
+      "state": "CLOSED",
+      "url": "https://github.com/rysana-os/ftlc/issues/246",
+      "references": [
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Fixed in 0.5.5.",
+          "created": "2026-12-29T14:13:25Z",
+          "updated": "2026-12-29T14:13:25Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/246#issuecomment-8188330958"
+        }
+      ],
+      "credits": [
+        {
+          "name": "vittorioromeo",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/246"
+        },
+        {
+          "name": "OpenAI Codex",
+          "role": "assisted with reduction, testing and writing",
+          "url": "https://github.com/rysana-os/ftlc/issues/246",
+          "kind": "AI as credited in the report"
+        }
+      ],
+      "story": "index.html#replay",
+      "observation": "Temporary array via generic lambda: count 2 to 3, named array and function template both 3 throughout. Not the graphics application.",
+      "target": "x86_64-linux",
+      "schema": "motion.native.v1",
+      "record": "runs.json"
+    },
+    {
+      "issue": 364,
+      "author": "blagodus",
+      "state": "CLOSED",
+      "url": "https://github.com/rysana-os/ftlc/issues/364",
+      "references": [
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Fixed in 0.5.5.",
+          "created": "2026-12-29T15:12:12Z",
+          "updated": "2026-12-29T15:12:12Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/364#issuecomment-8190015830"
+        }
+      ],
+      "credits": [
+        {
+          "name": "blagodus",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/364"
+        }
+      ],
+      "story": "lab.html#strip",
+      "observation": "In one Wasm reactor, -s saved nothing, then 1,544 bytes raw and 670 gzip; sampled heights unchanged.",
+      "target": "wasm32-wasi",
+      "schema": "motion.strip.v1",
+      "record": "strip.json"
+    },
+    {
+      "issue": 697,
+      "author": "aardappel",
+      "state": "CLOSED",
+      "url": "https://github.com/rysana-os/ftlc/issues/697",
+      "references": [
+        {
+          "author": "jrysana",
+          "role": "maintainer reply",
+          "prefix": "Fixed in 0.5.5.",
+          "created": "2026-12-29T15:49:05Z",
+          "updated": "2026-12-29T15:49:05Z",
+          "url": "https://github.com/rysana-os/ftlc/issues/697#issuecomment-8191103813"
+        }
+      ],
+      "credits": [
+        {
+          "name": "aardappel",
+          "role": "reporter",
+          "url": "https://github.com/rysana-os/ftlc/issues/697"
+        }
+      ],
+      "story": "index.html#v055",
+      "observation": "Native version macros absent, then 0/5/5. Check definedness, not a nonzero major.",
+      "target": "x86_64-linux",
+      "schema": "motion.macros.v1",
+      "record": "macros.json"
+    }
+  ],
+  "browser": {
+    "schema": "motion.live.v1",
+    "record": "live.json",
+    "scope": "One mirrored FTLC Live bundle, not assigned to a native release. A link freezes only the source.",
+    "release": null,
+    "observedUTC": "2026-12-29",
+    "bundleSHA256": {
+      "index.html": "90472814aefb1164ca3887cbed504ee676110bb903d90fc04158144134f33e76",
+      "headers.json": "782febd50e425f5eed6820e336b891bc6e9e56ae679ca78e8bbc82ff1cfe4169",
+      "compiler.wasm.gz": "4ec93162dac10b9d621c14af5121f149c030525db8d0f3d72bc7ceed84e48e13",
+      "elephant.wasm": "bc498b381ef55976e6310a9f045e4c5710d7af98326912af43c668dae866f1a0"
+    },
+    "viewports": [
+      {
+        "width": 1280,
+        "height": 800,
+        "mobile": false
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      }
+    ],
+    "runtime": "Chrome/159.0.8154.112, linux, local replay",
+    "player": "https://tryinget.github.io/ftlc-live/",
+    "method": "sources.html#repeat",
+    "story": "lab.html#live",
+    "programs": [
+      {
+        "issue": 246,
+        "author": "vittorioromeo",
+        "state": "CLOSED",
+        "url": "https://github.com/rysana-os/ftlc/issues/246",
+        "references": [
+          {
+            "author": "jrysana",
+            "role": "maintainer reply",
+            "prefix": "Fixed in 0.5.5.",
+            "created": "2026-12-29T14:13:25Z",
+            "updated": "2026-12-29T14:13:25Z",
+            "url": "https://github.com/rysana-os/ftlc/issues/246#issuecomment-8188330958"
+          }
+        ],
+        "credits": [
+          {
+            "name": "vittorioromeo",
+            "role": "reporter",
+            "url": "https://github.com/rysana-os/ftlc/issues/246"
+          },
+          {
+            "name": "OpenAI Codex",
+            "role": "assisted with reduction, testing and writing",
+            "url": "https://github.com/rysana-os/ftlc/issues/246",
+            "kind": "AI as credited in the report"
+          }
+        ],
+        "source": "beacons.cpp",
+        "sourceSHA256": "464b4d113d623ca78118af7663dcc81bd341c067838fa39437cd2bf67322e0de",
+        "link": "https://tryinget.github.io/ftlc-live/#code=hVZtb9s2EP7uX3HzsEFuHEWy_Fo3GILEXYOm7ZAGBYYgCGiLitnKokdJjr3M_33PkZJjtxkWIBbFe-54vJfndHJCN--uJxO6uvz93c1n-ofe3lydk8rogy6UzrDxc6fbb5yc0EoVhTZKG72Q-jUZGZczGbepkHkhYxJZTI8GGJnRoyrm9Gkps7NLOtexXPts4J1-pIXINpSqh3mRU6xlTsVc5TTTi6VKpaFcyt8Y-hkWZnM6M0ZsaCpTaBZzSbO5MIVPN1hmYsGHWoDKnVRnhdGp3zifazWTlIvFMpVe01pptilo01PzRi6W2gjDG82PbKS5bY0b7zM9pULFgN_gl9F-ZFVCSBsqKyqvvRY9NYjKXGUPdHmR0ymCVdzejbEpykLDixLgU7q98-BQXrjdXwX0ELOiNBnl6m-pEw9bJ7v1bXDXGtOWzaiEPOc7nZ5S0MIW1arWuodzn8I2ddoUsfNE7iR2x8ZlJ2TZgaYVQ2Xb4DCfczxdfH2arKTh3BSUF8Lmfi5yEpTrVMVQN9LmONGlIQQ09xv2VLleGg4B_r_h2sE66IdxhNMTLRZ2YzqQ_Vi2SSymSDHvJMlQRH3EdaVhWuUpDHtJqkVBayjaxaZeGBdxrorSrOTG5hlO5ACgFimWckmPooBtBBru6ByVYfTsmw-1RBvy2L2vfPIYjzc0HNPR0VdnlqpTBMSGjsgPOgm9AuzYlgOWfjBKxntIvQZ0Dahok95gvamk9UkKe-EYjzenNOjzWao-q7ZRctnAttfBz1KhDgb91vgAMgVEMCRkr8IRe4Wi8yI8y5b1tFfvjezedway2s8ppDOde2WrTZl1uNr0B7WBcqebqkx6es1XA3rNGm2OHYJHvyF13eFoNurTayzDsDvqSdchTtmGJlvvXvmwrArPtsH_2yrntpleSPlU65R0Vu8sUYLSBY-74ied1ZGMVT7zoAkdP-gnbS6_yg-D1jwQcSXCTb-X1AjbEuOG82ofHyL7R1atiozzAEywHvV6UTSor3uQ7eM63fZ5dEqd2k0bTrYNq8oWEzu0vxEGSdUa6NnKP6d1oALn1gcqm--0-CY_BMUirPhAFCVt24VyNu3syIBZ9VFOaa5BJbERj9z80QWlYoPWSpTJQb1XUqwkgSNAo8XGb6AlE8FcOxdL6X2Rs2iP5562YDRr-1NGS1HmKJYrBX0jE9zQsTaYTqKR-ZfHhi4Lmok0ZXpNgb1nT-z4eM99rjA3UgEHO7VjK5WrKagyLjmPMIn2BwsURlQDAERVlRysTUuVxhWHO2JmBn9lwI1qIb2Wj4tgsu1o2DfyL_-bAu-hA64uv0zurycfLybXjpRZvPTZw_ua9h_u85mRMtvbHe9VfXUhL9YlO104T2xyAjdugudSPqyxTlAVGS_2OKXqFED8TsBlq_aKaNmm426b8OhyyoNZFHWnzy1rMc-A5Y8YLquKoI_9IdeU3xnxbxS6bqqETnbs9wdWODoU9qxiP-TfsJId3M7djYYvXU1kDzwKHWFasuwGrX1GZtZhgrPAFvfWqe1d976PNNbML9SrCc0fRAnIzB_0k4PWe0WG7djH2lLlMHEbbgUiDIadUXc_TJZHXBZfBrloY8J0OQ4D_mXsMNpxVOcZ938wNxLf8gTkNlJZKgsegPwylyLmwPv1p4Ed0lWwbu8QhKdjv9e1CcMUgXG8bMcvoDc1uuPyOnQ6FZqzl0Fefxr9V1o7h1l9YSSPDkby_pj8inyPfBy7wkvpyLmXHIyr9a26g6Dk-sAay_AO85u3uRr2pJtn6cZJK93Vi7rVIfZvswf80Yx9xz0y1JT7zuEJ2e-NItF_5vVtVSkvxShyMaqKkKcj--Dcb1tEPRW9Aj50_C5O55YI_VHL1cOjNnHObcpZ8kfcbc39r_vmbhQ6h2q8zS0eQ1tgZoEjmk9bxD3iz0FoZa1qXvSnM9wmfEm7y6yw99mKQDRvJh_--HR9dv1nE-Fofjz7MLk49GHb-Bc",
+        "resultsAtBothViewports": [
+          {
+            "control": "Temporary",
+            "expected": 3,
+            "observed": 1
+          },
+          {
+            "control": "Named",
+            "expected": 3,
+            "observed": 3
+          },
+          {
+            "control": "Named, change to {1, 2}",
+            "expected": 2,
+            "observed": 2
+          }
+        ]
+      },
+      {
+        "issue": 681,
+        "author": "pakompom",
+        "state": "CLOSED",
+        "url": "https://github.com/rysana-os/ftlc/issues/681",
+        "references": [
+          {
+            "author": "jrysana",
+            "role": "maintainer reply",
+            "prefix": "Fixed in 0.5.2.",
+            "created": "2026-12-28T20:26:34Z",
+            "updated": "2026-12-28T20:26:34Z",
+            "url": "https://github.com/rysana-os/ftlc/issues/681#issuecomment-8163287358"
+          }
+        ],
+        "credits": [
+          {
+            "name": "pakompom",
+            "role": "reporter",
+            "url": "https://github.com/rysana-os/ftlc/issues/681"
+          },
+          {
+            "name": "pakompom",
+            "role": "proposed patch",
+            "url": "https://github.com/rysana-os/ftlc/issues/681"
+          },
+          {
+            "name": "GPT-6.3 Astra",
+            "role": "discovery and writing",
+            "url": "https://github.com/rysana-os/ftlc/issues/681",
+            "kind": "AI as credited in the report"
+          }
+        ],
+        "source": "ferry.cpp",
+        "sourceSHA256": "344b4d9b45f28f32641c1f72ce887008fa9a0d806553609670ae28d97627f4a9",
+        "link": "https://tryinget.github.io/ftlc-live/#code=rVdZb9tGEH7XrxioaCvFFM1bkhU3UGwlLZoLtpG2TwZFLi1CFKnysCW4-u-dmV0esh2kDw0cc7k7xzfHN0ufnsLNrwtY_HlzNYcv8-vrxaf3iyv4B97dfLiAH7yJ2Ts9ha2_zjbbbANBLsK4LOD9l5uRp9swL8rcJ4koyyGK0zBO78BPQ3jI45LW1ZaN6CRz_RCXwQre-oXQoFyJFIKVn94JuImDtSgLFnqblSsI_AKdFKusSkJYC7GFVId36IJ95cJPUCRJNFxusnsBS1Lykxgto5WLVRYHAsQOsQ365K6vgaHBY38ehiLEl_4V64X9w3BWi5cSxKCv0KCYRTomyVv0y6ZfDuv0MO4qKOEyC9bw2AOI0xIusiotB7RKh_CI2MoqTyGFEzBncOgdZrXWYrMt9_DYbrwTeb6HMzan1cfK6jLz87CxipsAVUGpZXdwTkIz3lYOJYx0SJtdrxdZWuZZotz8j_apJnMoH7JRGG9EWsRZigXa5qiow-9UvbiELIUCuweLHlY5mf8Q34ufC2ytqhAh2g5z_wGLd13lkY_lKFb-Vgy-isDu5BJThi7vsziEBNVvl1WchAMJ26_KDH4qEPCrHAEiksFQRytomZDGEQwKPRd_62tsUzg_hw-_fV3cXi0-XS6uhhwfHW91wnEbqNjvbiXozu6sd-j1giwtSrHb5pzC1L_fo7CxM00rcjwNg9qKnHeiKDICbPeiStX70nAsatyQ38PImVhRnUOsVLyFkrQLiHIkHJENu7vEpQiRKhgjbZXZlt91mQzWG0RJ5peQiKjUQK7z-G7VvEgz9Rta0Bh8kCVZXu9GCeaLgMmcEquVWQpQWpjh-jXp0-LkHHTDsKO6daSwj8LS1CsY7GGkNIdwCgOC3mzIxkriVAwINx74Guw1CRyJI98URKtuuZ6MGul9L5JE5Ariro5iX0fmY_DLDHv-rhJFKTHKXO3QlW5M7EiDHfpRS1Tc05tpe5Gm9Ee6YVsRuw7jIhjsahmsm4aK7hQf1AEdEbZo0rkUHTss6pAP6oFgOZk-FbemrfiUxY1J13IXtzdtcHtOozZtLFjmESjq_U4Gjm3ZbmOLlx0Dcjn1lC3CZDqRKhqRuEmG4clk2PTg7m_KBSIpxAt-nTYGp3U7aZau3S1B65ebRZloM2yO2yga6MbEfQan6R4eIETrQZhVywSpNWxmInFV3Qc8vdW2z7MSz_hqoRliwBs5vHHWyEGKQ_SsHrWdTTJR03AJRBoMFdmBk3ZQ4tNq28Hgy8o0FPL2QHcoO5gkKohuu5Q2nCssgOPjfZUkBQRxHiQ0X_GCpVO9pjEFEBO1Z_h4DfYMTk7iY9ru8Hike27EBXAIX6wx83WH94ypXYM29TGfq6o042PLwdlS3DqK0ca9-HkVJ3W9SFsjFu_rfrOOpPlAsfVYpyt9kNn4wy-p6oG_jFP-Iik22Rop4AdrvWHTyNEAf0amzlwbYW6ZoeZkPJnYHdrp3Ni6R11GBRwRS9Wa2s9yn1NV50bUuUyNXLu2uZp4DxypcIVdtyNmPlVp3PzXskY8jXE1wANm2VHndaqi2szyIoyQhJBYduvfsVQbOFx7OdPkjmmrHb7ypsJXFuu4PBKL2SKpOfbRu0qp4XRyZYzHUZcChzZL1pgZMLY62IxpJ2mmbX8vUZLLR9lqbwr66oFfziGVQbQXDbIDO6GBPu32g0OgpPobvt_P0Cn8iAl-Qy3lju1xgHuMSgk-CQytG9xmbmvWaXLS-EDbKGR6XtRpnZE-ljN4YrrdJu0itKffy8r4m1PBNTslRKudhtk1Hix1c7lHlfummH3EGkXcj9k9ja-CPvCzLQ60qqThm_FAeyBW0zR4NtZGlschnAMtXgxCYZcNO3a7JMBp9gTqSE1b07CfjoSj6eXx3HDN9jKz2x1jN5mE1lK0k6xz4fMwwbLZ7MbynubieETZjWwj9JDlYYGFnzAbeCT2X_hjrl_PR9N-QY0_TTCTGxwP_cVuK4ISW_fxgFhP8f9cXnmPB7KiKdYMm4lrPLeIKKkPj67I_uLjl5u_4O38egHzy8vFZR-J0N28Wnz8_BW3m9v6Jaz4oIapb2GkJ5n-nApUKgqBf0nmQN_d8uaWLgjFGSRZtuZ2oR6iD9CVX_b58tS4KvSPPR56_wI",
+        "resultsAtBothViewports": [
+          {
+            "control": "Added, 3 tickets",
+            "expected": 3,
+            "observed": 4
+          },
+          {
+            "control": "Removed, 3 tickets",
+            "expected": 3,
+            "observed": 3
+          },
+          {
+            "control": "Removed, 4 tickets",
+            "expected": 4,
+            "observed": 4
+          },
+          {
+            "control": "Removed, 4 tickets, delete both local aliases to call the real function",
+            "expected": 5,
+            "observed": 5
+          }
+        ]
+      },
+      {
+        "issue": 259,
+        "author": "alexey-milovidov",
+        "state": "CLOSED",
+        "url": "https://github.com/rysana-os/ftlc/issues/259",
+        "references": [
+          {
+            "author": "jrysana",
+            "role": "maintainer reply",
+            "prefix": "Fixed in 0.5.5.",
+            "created": "2026-12-29T15:07:38Z",
+            "updated": "2026-12-29T15:07:38Z",
+            "url": "https://github.com/rysana-os/ftlc/issues/259#issuecomment-8189882786"
+          }
+        ],
+        "credits": [
+          {
+            "name": "alexey-milovidov",
+            "role": "reporter",
+            "url": "https://github.com/rysana-os/ftlc/issues/259"
+          },
+          {
+            "name": "GroeneAI",
+            "role": "discovery and reduction",
+            "url": "https://github.com/rysana-os/ftlc/issues/259",
+            "kind": "AI as credited in the report"
+          }
+        ],
+        "source": "cargo.cpp",
+        "sourceSHA256": "91ff4954b25eea9ae2c06093d7f7e6761f0757c98fe2c0d62387a1d66dfd0b66",
+        "link": "https://tryinget.github.io/ftlc-live/#code=hVfbbuNGDH33VxAuGsiJPNH9Ejct2nTbLroo2u2ir4EijeJBFMmV5MRB6n8vydHNuXgfkmhmOCQPeUhOzs_hKqlvK7iqk1LCf_CN48eQFHInn5b3qqgeVFY9zM7P4ZdqW2aQ4E8ts20qM7h5gl_rSpbyx4-CJH6q2jWkSVE00KyrbZFBofIWHEjrpJWNgC_1E6TrpLxV5S3cJ6XKZdNCW4ErZlfrSqUSiqq6226M-RWqmZtgmfA8_7NIVImL-V_bBDUqmc33i9Xs97K6YQvG_BP-RgER8A0bD9OqbFq529Sgyna0dQnOata0SavS66RpZN0aw9n3l2DDycko_N0luGj1y1pCU5DL66SBdl1LWldtM0c7hPs3lWWyREONyiRsqrq9mJFVDdto2uziomlr1HD9oOQjnCzgGYPYbusS7BXsZ2VyL5tNkurL8Dy9zUDgqI7eYVJFN4sqyWT22u6NKgq8NgNQORg60nB5CdYCt6DX1tll4dVs2GZYF4eH-9keEP-h-7PZ39s6p1WzTjbS-Eem7sTZ5z25-VApYseDvL7ZqiIztFvJFrlw0mCWTutt2ap7aSwEakHCrTqvG1HLf8WdQhqi558-_vPh-vOHP37-8FljoOONyOrk8TpFvlLCb6-bFFNWTnbJ8xcMUeUdylo7K3ak55nEcV6ntivtzITbqtAbeZ6mAdJCPVTIZr2T-xnSSoPaIFdbI8cctLAzQX889R-P_cfaZLNpVVTbWqPPqxoM9oXUrvAPEtAOLDiF9QrOzpSGiEyUBmp-gjMUOScJkZuww-Xjq12t3wSfs6U9xHje4GbnY6uNZ6pJDUuXD_1BVFkY28wAPhNehAXmInLh2R18Pn3DbXA87TCrhg7yDs-XtvBydFHYTo64lAlr3BVewJu816jSsEP82LF66CKKiJcicNC8hY6sycUsjq3A7qR0WEiL5WlR_F7ruHRbfrfV3zTB4cv7WW9kifDQRTSAncQWDgEt796FGVrvwGSUGkokGOiC3fD73ZbStKB0XZKvdg5LPHYCOjcUfAvBASyTGKSRxD4vSMaFHxCLY0dWFMMFU3QKqaMeW_BDDrBljw6cgsuiGrlwXNbLyRW2O83wVIK1EBM8n1Jh61KZirm9GJ0JKyB11vE4IlvU2Zmmtyaba2l_444l2q62SX4c0-ZYE3UcP7zJZXGKty2KH0Z7XIk4GNfBy1PS6GOgqSFcULijMIkQmTupqJRmZ9fDJkSiceSIMKQIBF9h0nv1gs7lve-2nR-SAvMa9LwIaUk1qmngjzR4w1ykI3RgThPF68rTZaqqib2lCDX10Krfp9j1Of8meIsDUb8XDd8TJdcmeslyLy8Cn6NlQsiiE529mP--WEi0o-JesoCIrc5u8FLZEamvsbTTMlzFPBFIP9J05UbFrjljB52Ic0M6rBvUQM3Nd6jxRNRmbXuUecsf239ZNksR-YfdFQtf14w_8q-3F8R4QjZd_ohfe8T-kisuN4WJjg6_ngk987gncBCnxcFTnmavkVXbm0L2E6cfQy0r7EqIxzzCLBGmfnF0j5l5VqV3YIVzHY4JY10N2eOOS8_BwT_hBvpNyB_MQtft8uJNJhuL-RGPlnDE-OrQ08U1DQD3izcNuKOYCKPjUqOl4VRYbvQ6ZdR5n3hUEMmj3qtjnWV8HL7ZYLA369EbTOqdHlp0t-zlhyFMtm1Ho3HIB4cfC5YV-mHctYBDYbtv3sQ0x-l6Ib-jXD8ZrnTjm6DFQ7sfZl7fQ4KDqnox9g_vLY_d24MsGjmAoydy_6TiYYWBdt8ztewG0SC8G2bTsDXJre50-2kSaSCE9MAgSjhj-h6rOmtwWNF-jCAwnfcJ_nfzjK9sfDd3L3P8P6c0h7QuukGNjjoTJdgJAirLCNVPHvo4x-bTJ_wcR9r89ct-Pii1I67k_wE",
+        "resultsAtBothViewports": [
+          {
+            "control": "Plain",
+            "expected": 2,
+            "observed": 1
+          },
+          {
+            "control": "Qualified",
+            "expected": 2,
+            "observed": 2
+          },
+          {
+            "control": "Qualified, change manifest to 3",
+            "expected": 3,
+            "observed": 3
+          }
+        ]
+      }
+    ]
+  },
+  "film": {
+    "issue": 246,
+    "author": "vittorioromeo",
+    "state": "CLOSED",
+    "url": "https://github.com/rysana-os/ftlc/issues/246",
+    "references": [
+      {
+        "author": "jrysana",
+        "role": "maintainer reply",
+        "prefix": "Fixed in 0.5.5.",
+        "created": "2026-12-29T14:13:25Z",
+        "updated": "2026-12-29T14:13:25Z",
+        "url": "https://github.com/rysana-os/ftlc/issues/246#issuecomment-8188330958"
+      }
+    ],
+    "credits": [
+      {
+        "name": "vittorioromeo",
+        "role": "reporter",
+        "url": "https://github.com/rysana-os/ftlc/issues/246"
+      },
+      {
+        "name": "OpenAI Codex",
+        "role": "assisted with reduction, testing and writing",
+        "url": "https://github.com/rysana-os/ftlc/issues/246",
+        "kind": "AI as credited in the report"
+      }
+    ],
+    "video": "third-light.mp4",
+    "captions": "third-light.vtt",
+    "transcript": "sources.html#transcript",
+    "scope": "Native Linux x86-64 counts. The graphics case is illustrated, not replayed.",
+    "aiDisclosure": "AI-assisted illustration and animation; synthetic English narration by Kitten TTS 2 Mini, Martha."
+  }
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fbf6ea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Sources &amp; methods | FTLC in Motion 001</title>
+<meta name="description" content="Independent field journal, Edition 001. Watch one C++ bug, try the programs and meet the people behind FTLC 0.5.2–0.5.5.">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="sources.css">
+
+</head><body id="top"><a class="skip" href="#content">Skip to content</a>
+<header class="wrap"><div class="mast"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><nav aria-label="Journal"><a href="index.html">Film</a><a href="index.html#releases">Releases</a><a href="lab.html">Playground</a><a href="observatory.html">People</a><a href="contribute.html">Contribute</a><a href="sources.html" class="current" aria-current="page">Sources</a></nav></div>
+<div class="running"><span class="date">Edition 001 &nbsp; / &nbsp; 29 Dec 2026</span><span>0.5.1 → 0.5.5</span><span>An independent field journal</span></div></header>
+<main id="content"><div class="wrap notebook">
+  <header class="lead">
+    <p class="kicker">Sources &amp; methods &nbsp; / &nbsp; Edition 001</p>
+    <h1>Check our work.</h1>
+    <p class="intro">The maintainer said the array bug was fixed in 0.5.5. We saw the count change from two to three. Those are two different kinds of evidence.</p>
+    <nav class="row" aria-label="On this page">
+      <a href="#download">Files</a><a href="#repeat">Repeat a test</a><a href="#method">Count the reports</a><a href="#transcript">Transcript</a><a href="#credits">Credits &amp; corrections</a>
+    </nav>
+  </header>
+  <section class="section rule" id="download">
+    <header><p class="kicker">01 / Field records</p><h2>Get the files.</h2>
+      <p>These are the observations behind the charts and replays. The answers are saved here, not fetched from a changing feed.</p></header>
+    <div>
+      <dl class="files">
+        <dt>For agents</dt><dd><a href="edition.json" download>Changelog &amp; evidence index</a></dd>
+        <dt>Native tests</dt><dd><a href="runs.json" download>Array counts</a><a href="spawn.json" download>Spawn actions</a><a href="tail.json" download>Tail calls</a></dd>
+        <dt>Toolchain</dt><dd><a href="friends.json" download>Friend timings</a><a href="archive.json" download>Archive links</a><a href="macros.json" download>Version macros</a></dd>
+        <dt>WebAssembly</dt><dd><a href="strip.json" download>Sizes, names &amp; outputs</a></dd>
+        <dt>Live C++</dt><dd><a href="live.json" download>Browser observations</a><a href="beacons.cpp" download>Buoys</a><a href="ferry.cpp" download>Ferry</a><a href="cargo.cpp" download>Crane</a></dd>
+        <dt>GitHub extracts</dt><dd><a href="issues.tsv" download>1,077 issues</a><a href="evidence.tsv" download>449 replies</a><a href="releases.tsv" download>13 releases</a></dd>
+        <dt>Chart data</dt><dd><a href="observatory.json" download>Counts &amp; 23 profiles</a></dd>
+        <dt>Film</dt><dd><a href="third-light.mp4" download>MP4, 8.6 MB</a><a href="third-light.vtt" download>English captions</a></dd>
+        <dt>File checks</dt><dd><a href="checksums.txt" download>SHA-256 list</a></dd>
+      </dl>
+      <p class="quiet">The tests are JSON with source, settings and results. The GitHub extracts are tab-separated text. To compare copies, run <code>sha256sum</code> on a downloaded file and look up its line in the list. A match checks the bytes, not the conclusions.</p>
+    </div>
+  </section>
+  <section class="section rule" id="repeat">
+    <header><p class="kicker">02 / In the lab</p><h2>Change one thing.</h2>
+      <p>Start with the <a href="https://github.com/rysana-os/ftlc/blob/04df8fc49ed89a7cdd3d308a9ba25953f9fbec10/docs/changes.md">official notes</a>, then check the <a href="https://github.com/rysana-os/ftlc/compare/a183aae56aafffb2159cfdf58a87d0d84b0f9e51...04df8fc49ed89a7cdd3d308a9ba25953f9fbec10">122 changed files</a>. Our experiments compare the endpoints. They don’t tell us which commit first worked.</p></header>
+    <div>
+      <h3>Why two, not three?</h3>
+      <p>We adapted <a href="https://github.com/rysana-os/ftlc/issues/246">vittorioromeo’s integer example</a>, reduced, tested and written with OpenAI Codex. A <a href="https://github.com/rysana-os/ftlc/issues/246#issuecomment-8188330958">maintainer reply</a> names 0.5.5. Neither the original four-point graphics scene nor a full application was our test.</p>
+      <p>On x86-64 Linux, take <code>sources.temporary.source</code> from <a href="runs.json">runs.json</a> as <code>main.cpp</code>. Use the matching Linux x64 compiler from <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.1">0.5.1</a> or <a href="https://github.com/rysana-os/ftlc/releases/tag/0.5.5">0.5.5</a>. Check its version and SHA-256 against <code>compilers</code>. Use a fresh directory, home and cache for each run. Set <code>compiler</code> to the full path of that checked binary. In a shell, build the test and read its exit status:</p>
+      <pre role="region" tabindex="0" aria-label="Shell commands for one isolated native array test"><code>if "$compiler" -std=c++23 -O0 main.cpp -o probe; then
+  count=0
+  ./probe || count=$?
+  echo "$count"
+fi</code></pre>
+      <p>Here the status <strong>is the count</strong>. Expect 2 on 0.5.1 and 3 on 0.5.5. Repeat with <code>-O3</code>, then swap in the named array or the function template. Those controls returned 3 on both versions. Our reference, GCC 16.2.1 using <code>g++</code>, returned 3 in all six runs. We identified the drivers, not every host tool they invoke.</p>
+      <details><summary>What the other experiments control for</summary>
+        <p><a href="observatory.html#archive">Linking</a> / In our C11 test inspired by <a href="https://github.com/rysana-os/ftlc/issues/220">#220</a> the archive holds 17. All objects came from the driver doing that link. Compare moving the declaration, passing the object directly and leaving out the definition entirely. A rejected link is not an exit value of zero.</p>
+        <p><a href="macros.json">Version checks</a> / Inspired by <a href="https://github.com/rysana-os/ftlc/issues/697">aardappel’s #697</a>. On native 0.5.5, C and C++ source could read a three-part version. On 0.5.1 it could not. Check whether each macro is <em>defined</em>: the major number is zero. Undefining the patch number broke the test for a complete version without changing the banner.</p>
+
+        <p><a href="lab.html#friends">Friend comparisons</a> / We generated 500 to 3,000 classes with one equality operator per class. Each pair of inputs has the same byte count. We alternated 0.5.1 and 0.5.5 as first compiler. Each bar starts at zero and shows the median of six process times, including startup, in milliseconds. C++20 with <code>-fsyntax-only</code>, compiler cache off. One session on a shared Linux desktop, not controlled hardware. Our routine replay checks the workload and saved results, not fresh times. In an extra check, both compilers rejected an outside read of a private member and accepted the public one.</p>
+        <p><a href="lab.html#spawn">Spawn actions</a> / <a href="https://github.com/rysana-os/ftlc/issues/605">tryingET’s #605</a> used one order of operations. We tested both orders with synthetic pipes. With the close action omitted, marker descriptors reached the child. With it present, 0.5.5 and GCC kept the intended channels and closed the markers. On 0.5.1 the declaration was missing. This does not establish application support.</p>
+        <p><a href="lab.html#tail">Tail calls</a> / For <a href="https://github.com/rysana-os/ftlc/issues/408">tryingET’s #408</a>, compare six and seven integers, with and without <code>musttail</code>, at two optimization settings. We checked compiler assembly output, not disassembly. Ten turns succeeded. Some million-turn runs on a 1 MiB stack hit <code>SIGSEGV</code>. That fits stack exhaustion, but we didn’t record the fault address. The result is specific to these x86-64 calls.</p>
+        <p><a href="lab.html#strip">Stripping names</a> / For <a href="https://github.com/rysana-os/ftlc/issues/364">blagodus’s #364</a>, we built matching wasm32-wasi compilers from source. We compared one small reactor with and without <code>-s</code>, inspected its sections, compressed it with <code>gzip -9 -n -c</code> and sampled three frames under Node 26.15.1. No browser speed or application size was measured.</p>
+      </details>
+      <details><summary>Why FTLC Live can give another answer</summary>
+        <p>An <a href="index.html#live">FTLC Live link</a> carries the program, not a frozen compiler. In Chromium, using a local copy of the public player from 29 December 2026, we saw one light with the temporary array and three with the named array. Removing one named element gave two. This browser run does not identify a native release.</p>
+        <p>The other two sketches adapt <a href="https://github.com/rysana-os/ftlc/issues/681">pakompom’s #681</a> and <a href="https://github.com/rysana-os/ftlc/issues/259">alexey-milovidov’s #259</a>. Their source files credit GPT-6.3 Astra for discovery and writing on #681 and GroeneAI for discovery and reduction on #259. pakompom also linked a proposed patch for #681. Follow the links in the <a href="lab.html#live">playground</a> to compile on the current external site.</p>
+        <p class="meta">Live player for all three sketches / SHA-256</p>
+        <dl class="hashes">
+          <dt>index.html</dt><dd><code>90472814aefb1164ca3887cbed504ee676110bb903d90fc04158144134f33e76</code></dd><dt>headers.json</dt><dd><code>782febd50e425f5eed6820e336b891bc6e9e56ae679ca78e8bbc82ff1cfe4169</code></dd><dt>compiler.wasm.gz</dt><dd><code>4ec93162dac10b9d621c14af5121f149c030525db8d0f3d72bc7ceed84e48e13</code></dd><dt>elephant.wasm</dt><dd><code>bc498b381ef55976e6310a9f045e4c5710d7af98326912af43c668dae866f1a0</code></dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+  <section class="section rule" id="method">
+    <header><p class="kicker">03 / The observatory</p><h2>How 1,077 became 285.</h2>
+      <p>One useful exception: <a href="https://github.com/rysana-os/ftlc/issues/706">pakompom’s #706</a> linked a proposed patch and credited GPT-6.3 Astra with discovery and writing. <a href="https://github.com/rysana-os/ftlc/issues/706#issuecomment-8160100703">pakompom’s retest</a> credited Astra with reproduction and writing. The <a href="https://github.com/rysana-os/ftlc/issues/706#issuecomment-8163323672">maintainer reopened it</a> between two fix replies. We counted it once.</p>
+      <a class="textlink" href="observatory.html">Explore the chart →</a></header>
+    <div>
+      <h3>First, freeze the question.</h3>
+      <p>We read <a href="https://github.com/rysana-os/ftlc/issues">GitHub issues</a>, not pull requests, in creation order, 60 at a time, via GraphQL on 29 December 2026, 15:57:09–15:57:28 UTC. That’s a 19-second collection, not one instant. We requested the first 20 comments per issue. The largest count we saw was eight.</p>
+      <p>Of 1,077 reports, <strong>507 were closed</strong>. Keep a closed issue if jrysana wrote a reply starting with <code>Fixed in </code> and the next word, stripped of trailing punctuation, names one of four releases. Count each issue once. No report matched two releases inside this window.</p>
+      <dl class="tally" aria-label="Closed reports with a matching reply by version">
+        <div><dt>0.5.2</dt><dd>16</dd></div><div><dt>0.5.3</dt><dd>60</dd></div><div><dt>0.5.4</dt><dd>2</dd></div><div><dt>0.5.5</dt><dd>207</dd></div>
+      </dl>
+      <p>That leaves 222 other closures. Some say a problem no longer happens without naming the first working version. Twelve open issues also had an earlier fix reply. None of these enter the 285. A reply is not a unique defect, a patch count or an independent retest.</p>
+      <h3>When was it filed?</h3>
+      <p>For each of the <strong>570 still open</strong>, find the last <a href="https://github.com/rysana-os/ftlc/releases">release</a> published by its filing time. That date doesn’t identify when the bug began, what version the reporter used or how long it stayed open without interruption. Recent reports had less time to close.</p>
+      <h3>Who made the chart?</h3>
+      <p>We sorted 40 reporting accounts by matched closures. Six tied at rank 18, so a top 20 includes 23 accounts. They account for 268 matches and 341 open reports. We chose one example per account for what it teaches. The chart misses work in comments, patches and retests. It cannot rank a person’s impact or show which writing style gets a fix.</p>
+      <details><summary>Trace a row to the public thread</summary>
+        <p>In <a href="issues.tsv">issues.tsv</a>, <code>reply_tokens</code> stores version words with punctuation, joined by commas. A dash means no matching prefix. Use <a href="evidence.tsv">evidence.tsv</a> for separate replies: 443 fix prefixes across all versions plus six selected updates or retests. These are first words, not complete comments or edit histories.</p>
+        <p>Join on <code>issue</code>, then append <code>#issuecomment-</code> and <code>comment_id</code> to the issue URL, as in <a href="https://github.com/rysana-os/ftlc/issues/706#issuecomment-8191107323">#706’s later reply</a>. The follow-up check revisited issues with version words and #408, not every empty row. In <a href="releases.tsv">releases.tsv</a>, each row is a tag and publication time in UTC, without a header.</p>
+      </details>
+    </div>
+  </section>
+  <section class="section rule" id="transcript">
+    <header><p class="kicker">04 / Film transcript</p><h2>The third light.</h2>
+      <p><a href="index.html#film">Watch the film</a> with captions drawn into the picture, or read the narration here. The <a href="third-light.vtt">English caption file</a> carries the same words. Switching on the duplicate track may cover the open captions.</p>
+      <p class="quiet">55.50 s / 1920 × 1080 / 24 fps<br>H.264 video / AAC audio</p>
+      <details><summary>Film SHA-256</summary><code>93670a0bae6513bdc77fb3f02416874291853375689d52522145cf866dcc1f67</code></details></header>
+    <div>
+      <h3>What appears on screen</h3>
+      <p>Three buoys mark a route across the water. One goes dark when native FTLC 0.5.1 counts the temporary array. The lamps show a count, not the identity of a lost element. A diagram divides twelve bytes into three groups of four. Naming the array <code>route</code> restores the count. With 0.5.5 the original expression also gives three. Four marked corners become one, illustrating vittorioromeo’s report, reduced, tested and written with OpenAI Codex. The label says the graphics case was not replayed. The route ends with three lit buoys on native 0.5.5, not a result from FTLC Live.</p>
+      <div class="spoken"><h3>Spoken words</h3><p>Out here, three lights mark the way home.</p>
+<p>Give a computer three numbers, one for each light. How many does it see?</p>
+<p>We ran the program. It counted only two of the three lights.</p>
+<p>Nothing crashed. The compiler gave us a working program with the wrong answer.</p>
+<p>Here is the trick. Take the size of the whole array and divide it by the size of one number.</p>
+<p>Twelve bytes divided by four. That should give us three.</p>
+<p>We gave the array a name. Same numbers, same compiler. This time it counted three.</p>
+<p>The difference was easy to miss. The first array was created right inside the call.</p>
+<p>So we brought back the original code and changed just the compiler.</p>
+<p>Now it counts three. And the optimized program gives the same answer.</p>
+<p>This tiny test came from a real graphics bug. The program counted four points as one.</p>
+<p>Sometimes the best test for a compiler is a question you can answer just by looking.</p></div>
+    </div>
+  </section>
+  <section class="section rule" id="credits">
+    <header><p class="kicker">05 / Colophon</p><h2>Credits &amp; corrections.</h2></header>
+    <div>
+      <p>Independent work by <a href="https://github.com/tryingET">tryingET</a>, with AI assistance for research, writing, code, the coastal illustration and film production. The synthetic voice is Martha from <a href="https://huggingface.co/KittenML/kitten-tts-2-mini">Kitten TTS 2 Mini</a>. The chart and film use recorded results, not footage of an application recovering.</p>
+      <p>Thanks to <a href="https://github.com/rysana-os/ftlc">Rysana and the FTLC project</a> and everyone who reported, reduced, tested and explained these cases. GitHub handles identify public contributions, not endorsements.</p>
+      <p>Gallery crops from tryingET’s project previews: <a href="https://github.com/tryingET/robot-maker/blob/14c26eb0a604bbf5b0821d479e748d4d3d3c8b5e/preview.png">Robot Maker</a> (edges extended), <a href="https://github.com/tryingET/elephant-race/blob/c6314399578f51bfc199d8ecc50e6c0c96dddbb9/preview.png">Elephant Race</a>, <a href="https://github.com/tryingET/ftlc-live/blob/9d13b1ba51463e43ce15967208efd89a3b63151f/preview.png">FTLC Live</a> and <a href="https://github.com/tryingET/ada/blob/da269d9fadf9c000bd97f60c0a01e214083a5a5f/preview.png">Talk to Ada</a> (lettering only). Ada is a noncommercial research demo. Improved using Qwen. <a href="https://tryinget.github.io/ada/licences.txt">Ada notices</a>.</p>
+      <p>Noto Serif Display and Adwaita Sans: <a href="fonts/OFL.txt">font credits and SIL Open Font License 1.1</a>. Other works retain their respective terms.</p>
+      <aside><h3>Found an error?</h3><p><a href="https://github.com/tryingET/ftlc-in-motion/issues/new">Open an issue for this journal</a>. Include “Edition 001”, the section, the line or issue number, what should change and a link or small test. For a credit correction, include the role we missed. Leave private details out.</p></aside>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="sitefoot wrap"><div class="endlinks"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><a href="#top">Back to top ↑</a></div>
+<p>An independent journal by tryingET with AI assistance. Not an official publication of Rysana or FTLC. This edition is a snapshot, not a live feed.</p>
+<div class="row"><a href="sources.html#credits">Credits &amp; corrections</a><a href="sources.html#download">Evidence files</a><a href="https://github.com/rysana-os/ftlc">FTLC upstream ↗</a></div></footer>
+</body></html>

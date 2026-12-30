@@ -1,0 +1,291 @@
+{
+  "schema": "motion.friends.v1",
+  "issue": 867,
+  "target": "x86_64-linux",
+  "drivers": {
+    "0.5.1": {
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec"
+    },
+    "0.5.5": {
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    }
+  },
+  "args": [
+    "-std=c++20",
+    "-fsyntax-only",
+    "piers.cpp"
+  ],
+  "generator": {
+    "declaration": "class Pier@ { ACCESS: int berth = 17;\n  friend bool operator==(Pier@ left, Pier@ right) { return left.berth == right.berth; }\n};\n",
+    "start": "int main() {\n  int mismatches = 0;\n",
+    "call": "  mismatches += !(Pier@{} == Pier@{});\n",
+    "end": "  return mismatches;\n}\n",
+    "outsideRead": "int main() { return Pier0000{}.berth; }\n",
+    "instructions": "Concatenate N declarations, start, N calls and end. Replace @ separately in each series with 0000 through N-1 (decimal, padded to four digits). Replace ACCESS with private or public padded on the right to seven characters. For the untimed control use just one declaration and outsideRead. ASCII with LF, no includes."
+  },
+  "order": [
+    [
+      "0.5.1",
+      "0.5.5"
+    ],
+    [
+      "0.5.5",
+      "0.5.1"
+    ],
+    [
+      "0.5.1",
+      "0.5.5"
+    ],
+    [
+      "0.5.5",
+      "0.5.1"
+    ],
+    [
+      "0.5.1",
+      "0.5.5"
+    ],
+    [
+      "0.5.5",
+      "0.5.1"
+    ]
+  ],
+  "method": "In row order, run both drivers serially for each of six pairs. Raw arrays use pair index. Median of six elapsed milliseconds per driver (mean of the middle two). Wall time around subprocess.run includes startup and exit, not generation, writing input, version or SHA-256 checks. New home, temp and cache directories for each invocation; FTLC_NOCACHE=1. Binary read and --version just before timing. Shared machine, no control over scheduling, frequency or OS page cache. No link or execution.",
+  "control": "Before timing, both compilers rejected outsideRead for private and accepted public.",
+  "result": "All timed commands exited 0 without diagnostics. A synthetic workload, not app timings.",
+  "cpu": "AMD Ryzen Threadripper PRO 7975WX 32-Cores",
+  "startedUtc": "2026-12-29T17:54:33+00:00",
+  "runs": [
+    {
+      "classes": 500,
+      "access": "private",
+      "bytes": 92058,
+      "sha256": "9caa4998e4ede5286ccd4be8331ac30bdbd2b07527885794706cd062fd870c7e",
+      "rawMs": {
+        "0.5.1": [
+          35.15929,
+          33.696136,
+          37.831041,
+          34.717348,
+          31.369598,
+          36.764831
+        ],
+        "0.5.5": [
+          11.617661,
+          16.162811,
+          13.187327,
+          11.235721,
+          14.662059,
+          12.561005
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 34.938319,
+        "0.5.5": 12.874166
+      }
+    },
+    {
+      "classes": 500,
+      "access": "public",
+      "bytes": 92058,
+      "sha256": "70d84bccbec87e8a62666a44ac6c86ec55afabd47995f7bdd16067ff9935a505",
+      "rawMs": {
+        "0.5.1": [
+          14.540936,
+          12.270424,
+          13.95202,
+          11.815963,
+          10.425409,
+          12.537179
+        ],
+        "0.5.5": [
+          15.933182,
+          14.098733,
+          11.950868,
+          11.949195,
+          10.074325,
+          9.968734
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 12.403802,
+        "0.5.5": 11.950031
+      }
+    },
+    {
+      "classes": 1000,
+      "access": "private",
+      "bytes": 184058,
+      "sha256": "b3f7ffc66619261c6024cfa059ab8da909ea5adef30e307b2db43800a936e5be",
+      "rawMs": {
+        "0.5.1": [
+          165.813432,
+          173.564977,
+          182.755258,
+          185.417674,
+          173.085868,
+          169.815838
+        ],
+        "0.5.5": [
+          20.858078,
+          20.094158,
+          21.701691,
+          28.735914,
+          22.392592,
+          19.821613
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 173.325423,
+        "0.5.5": 21.279885
+      }
+    },
+    {
+      "classes": 1000,
+      "access": "public",
+      "bytes": 184058,
+      "sha256": "61f9a7a05f6f31857991b011e92823f561e4dc7e306d01f474a676d5584d3b7a",
+      "rawMs": {
+        "0.5.1": [
+          18.464089,
+          22.522118,
+          21.179147,
+          22.843878,
+          19.881465,
+          23.452183
+        ],
+        "0.5.5": [
+          24.649493,
+          26.617504,
+          20.538343,
+          20.068589,
+          20.429047,
+          23.192487
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 21.850632,
+        "0.5.5": 21.865415
+      }
+    },
+    {
+      "classes": 2000,
+      "access": "private",
+      "bytes": 368058,
+      "sha256": "46f038c450b6a60691b1ee9c377df35e27beba97b1f5d14a9f2da6ab30a26ac2",
+      "rawMs": {
+        "0.5.1": [
+          1245.236671,
+          1243.939309,
+          1236.495222,
+          1212.475496,
+          1255.2488,
+          1186.152418
+        ],
+        "0.5.5": [
+          59.20818,
+          55.937737,
+          43.363202,
+          49.59153,
+          41.775889,
+          43.765113
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 1240.217265,
+        "0.5.5": 46.678321
+      }
+    },
+    {
+      "classes": 2000,
+      "access": "public",
+      "bytes": 368058,
+      "sha256": "778bdb30cd11a475342c3c37cf69103fcf7a4bab5bbbdcb6b4d5fd509e4e12b8",
+      "rawMs": {
+        "0.5.1": [
+          38.567492,
+          38.445746,
+          42.25719,
+          45.968031,
+          46.119893,
+          48.392217
+        ],
+        "0.5.5": [
+          37.558246,
+          37.804291,
+          48.586362,
+          41.578168,
+          44.94077,
+          50.119252
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 44.112611,
+        "0.5.5": 43.259469
+      }
+    },
+    {
+      "classes": 3000,
+      "access": "private",
+      "bytes": 552058,
+      "sha256": "5d3cfe5f6ebff6b637a432ac36f1899fc381b85271cd37eb5d2cc6e7d62fbe53",
+      "rawMs": {
+        "0.5.1": [
+          4048.76615,
+          4122.370881,
+          4767.085563,
+          4015.023714,
+          4002.469937,
+          3960.700416
+        ],
+        "0.5.5": [
+          96.960231,
+          95.72318,
+          92.266995,
+          82.155062,
+          77.103063,
+          88.108683
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 4031.894932,
+        "0.5.5": 90.187839
+      }
+    },
+    {
+      "classes": 3000,
+      "access": "public",
+      "bytes": 552058,
+      "sha256": "9b8f0ac7e89a583f11bd47cb14a64ebd54f05cdabc8a2fd07e9eaf012c4acd41",
+      "rawMs": {
+        "0.5.1": [
+          69.814303,
+          68.881464,
+          75.0746,
+          80.86421,
+          68.08274,
+          76.035069
+        ],
+        "0.5.5": [
+          69.112666,
+          69.10214,
+          90.780565,
+          93.392175,
+          69.830748,
+          78.42999
+        ]
+      },
+      "medianMs": {
+        "0.5.1": 72.444451,
+        "0.5.5": 74.130369
+      }
+    }
+  ]
+}

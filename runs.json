@@ -1,0 +1,91 @@
+{
+  "schema": "motion.native.v1",
+  "issue": 246,
+  "target": "x86_64-linux",
+  "standard": "c++23",
+  "expected": 3,
+  "sources": {
+    "temporary": {
+      "source": "using Beacons = int[];\n\nint main() {\n  auto extent = [](const auto &row) { return sizeof(row) / sizeof(row[0]); };\n  return extent(Beacons{1, 2, 3});\n}\n",
+      "sha256": "1263d297cc43947a4612dd5258d6a3fa06e4aa49bd797aad93fce14ac624c30e"
+    },
+    "named": {
+      "source": "using Beacons = int[];\n\nint main() {\n  auto extent = [](const auto &row) { return sizeof(row) / sizeof(row[0]); };\n  const Beacons route{1, 2, 3};\n  return extent(route);\n}\n",
+      "sha256": "60f81ecca6d7ad35a42109da7a7f163c30f4eadbaad8559bfc43e613ac40864e"
+    },
+    "template": {
+      "source": "using Beacons = int[];\n\ntemplate <class Row> auto extent(const Row &row) { return sizeof(row) / sizeof(row[0]); }\n\nint main() { return extent(Beacons{1, 2, 3}); }\n",
+      "sha256": "cfedfeceeb10266fc51b281b5cc0351fd2063a94ea8bf66f013fc7c80e0b3ec1"
+    }
+  },
+  "compilers": [
+    {
+      "id": "0.5.1",
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec"
+    },
+    {
+      "id": "0.5.5",
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    {
+      "id": "gcc",
+      "name": "GCC",
+      "version": "16.2.1",
+      "commit": null,
+      "banner": "g++ (GCC) 16.2.1 20260810",
+      "sha256": "f04191f6a7b2cd7d9a62e1745872b8a6088791e5af6955488c69c9b2c4668bc9"
+    }
+  ],
+  "runs": [
+    {
+      "compiler": "0.5.1",
+      "flags": "-O0",
+      "temporary": 2,
+      "named": 3,
+      "template": 3
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O3",
+      "temporary": 2,
+      "named": 3,
+      "template": 3
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O0",
+      "temporary": 3,
+      "named": 3,
+      "template": 3
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O3",
+      "temporary": 3,
+      "named": 3,
+      "template": 3
+    },
+    {
+      "compiler": "gcc",
+      "flags": "-O0",
+      "temporary": 3,
+      "named": 3,
+      "template": 3
+    },
+    {
+      "compiler": "gcc",
+      "flags": "-O3",
+      "temporary": 3,
+      "named": 3,
+      "template": 3
+    }
+  ]
+}

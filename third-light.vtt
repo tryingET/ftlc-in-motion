@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.260
+Out here, three lights mark the way home.
+
+2
+00:00:03.217 --> 00:00:06.837
+Give a computer three numbers, one for each light. How many does it see?
+
+3
+00:00:07.800 --> 00:00:10.860
+We ran the program. It counted only two of the three lights.
+
+4
+00:00:11.842 --> 00:00:15.742
+Nothing crashed. The compiler gave us a working program with the wrong answer.
+
+5
+00:00:16.717 --> 00:00:21.057
+Here is the trick. Take the size of the whole array and divide it by the size of one number.
+
+6
+00:00:22.050 --> 00:00:24.890
+Twelve bytes divided by four. That should give us three.
+
+7
+00:00:25.883 --> 00:00:30.073
+We gave the array a name. Same numbers, same compiler. This time it counted three.
+
+8
+00:00:31.050 --> 00:00:35.200
+The difference was easy to miss. The first array was created right inside the call.
+
+9
+00:00:36.175 --> 00:00:39.545
+So we brought back the original code and changed just the compiler.
+
+10
+00:00:40.508 --> 00:00:43.928
+Now it counts three. And the optimized program gives the same answer.
+
+11
+00:00:44.925 --> 00:00:49.505
+This tiny test came from a real graphics bug. The program counted four points as one.
+
+12
+00:00:50.467 --> 00:00:54.837
+Sometimes the best test for a compiler is a question you can answer just by looking.

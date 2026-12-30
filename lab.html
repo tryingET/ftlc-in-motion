@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fbf6ea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
+<title>The test we left out | FTLC in Motion 001</title>
+<meta name="description" content="Independent field journal, Edition 001. Watch one C++ bug, try the programs and meet the people behind FTLC 0.5.2–0.5.5.">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head><body id="top"><a class="skip" href="#content">Skip to content</a>
+<header class="wrap"><div class="mast"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><nav aria-label="Journal"><a href="index.html">Film</a><a href="index.html#releases">Releases</a><a href="lab.html" class="current" aria-current="page">Playground</a><a href="observatory.html">People</a><a href="contribute.html">Contribute</a><a href="sources.html">Sources</a></nav></div>
+<div class="running"><span class="date">Edition 001 &nbsp; / &nbsp; 29 Dec 2026</span><span>0.5.1 → 0.5.5</span><span>An independent field journal</span></div></header>
+<main id="content"><section class="wrap lead duo">
+ <div><p class="kicker">Playground &nbsp; / &nbsp; Code you can see</p><h1>Change a line.<br><span class="accent">Watch the tide.</span></h1></div>
+ <div><p class="intro">Three illustrated programs to take apart in FTLC Live. Then four experiments you can replay from our lab notes, including an investigation into our own missing test.</p>
+ <nav class="row" aria-label="Playground"><a class="textlink" href="#live">Play in Live</a><a href="#spawn">Child processes</a><a href="#tail">Tail calls</a><a href="#strip">Wasm</a><a href="#friends">Timings</a><a href="#foundry">Foundry</a></nav></div>
+</section>
+<section class="wrap" id="live" aria-labelledby="atlas">
+ <h2 class="sr-only" id="atlas">Three illustrated C++ programs for FTLC Live</h2>
+ <div class="prints">
+  <article>
+   <a class="poster" href="https://tryinget.github.io/ftlc-live/#code=hVZtb9s2EP7uX3HzsEFuHEWy_Fo3GILEXYOm7ZAGBYYgCGiLitnKokdJjr3M_33PkZJjtxkWIBbFe-54vJfndHJCN--uJxO6uvz93c1n-ofe3lydk8rogy6UzrDxc6fbb5yc0EoVhTZKG72Q-jUZGZczGbepkHkhYxJZTI8GGJnRoyrm9Gkps7NLOtexXPts4J1-pIXINpSqh3mRU6xlTsVc5TTTi6VKpaFcyt8Y-hkWZnM6M0ZsaCpTaBZzSbO5MIVPN1hmYsGHWoDKnVRnhdGp3zifazWTlIvFMpVe01pptilo01PzRi6W2gjDG82PbKS5bY0b7zM9pULFgN_gl9F-ZFVCSBsqKyqvvRY9NYjKXGUPdHmR0ymCVdzejbEpykLDixLgU7q98-BQXrjdXwX0ELOiNBnl6m-pEw9bJ7v1bXDXGtOWzaiEPOc7nZ5S0MIW1arWuodzn8I2ddoUsfNE7iR2x8ZlJ2TZgaYVQ2Xb4DCfczxdfH2arKTh3BSUF8Lmfi5yEpTrVMVQN9LmONGlIQQ09xv2VLleGg4B_r_h2sE66IdxhNMTLRZ2YzqQ_Vi2SSymSDHvJMlQRH3EdaVhWuUpDHtJqkVBayjaxaZeGBdxrorSrOTG5hlO5ACgFimWckmPooBtBBru6ByVYfTsmw-1RBvy2L2vfPIYjzc0HNPR0VdnlqpTBMSGjsgPOgm9AuzYlgOWfjBKxntIvQZ0Dahok95gvamk9UkKe-EYjzenNOjzWao-q7ZRctnAttfBz1KhDgb91vgAMgVEMCRkr8IRe4Wi8yI8y5b1tFfvjezedway2s8ppDOde2WrTZl1uNr0B7WBcqebqkx6es1XA3rNGm2OHYJHvyF13eFoNurTayzDsDvqSdchTtmGJlvvXvmwrArPtsH_2yrntpleSPlU65R0Vu8sUYLSBY-74ied1ZGMVT7zoAkdP-gnbS6_yg-D1jwQcSXCTb-X1AjbEuOG82ofHyL7R1atiozzAEywHvV6UTSor3uQ7eM63fZ5dEqd2k0bTrYNq8oWEzu0vxEGSdUa6NnKP6d1oALn1gcqm--0-CY_BMUirPhAFCVt24VyNu3syIBZ9VFOaa5BJbERj9z80QWlYoPWSpTJQb1XUqwkgSNAo8XGb6AlE8FcOxdL6X2Rs2iP5562YDRr-1NGS1HmKJYrBX0jE9zQsTaYTqKR-ZfHhi4Lmok0ZXpNgb1nT-z4eM99rjA3UgEHO7VjK5WrKagyLjmPMIn2BwsURlQDAERVlRysTUuVxhWHO2JmBn9lwI1qIb2Wj4tgsu1o2DfyL_-bAu-hA64uv0zurycfLybXjpRZvPTZw_ua9h_u85mRMtvbHe9VfXUhL9YlO104T2xyAjdugudSPqyxTlAVGS_2OKXqFED8TsBlq_aKaNmm426b8OhyyoNZFHWnzy1rMc-A5Y8YLquKoI_9IdeU3xnxbxS6bqqETnbs9wdWODoU9qxiP-TfsJId3M7djYYvXU1kDzwKHWFasuwGrX1GZtZhgrPAFvfWqe1d976PNNbML9SrCc0fRAnIzB_0k4PWe0WG7djH2lLlMHEbbgUiDIadUXc_TJZHXBZfBrloY8J0OQ4D_mXsMNpxVOcZ938wNxLf8gTkNlJZKgsegPwylyLmwPv1p4Ed0lWwbu8QhKdjv9e1CcMUgXG8bMcvoDc1uuPyOnQ6FZqzl0Fefxr9V1o7h1l9YSSPDkby_pj8inyPfBy7wkvpyLmXHIyr9a26g6Dk-sAay_AO85u3uRr2pJtn6cZJK93Vi7rVIfZvswf80Yx9xz0y1JT7zuEJ2e-NItF_5vVtVSkvxShyMaqKkKcj--Dcb1tEPRW9Aj50_C5O55YI_VHL1cOjNnHObcpZ8kfcbc39r_vmbhQ6h2q8zS0eQ1tgZoEjmk9bxD3iz0FoZa1qXvSnM9wmfEm7y6yw99mKQDRvJh_--HR9dv1nE-Fofjz7MLk49GHb-Bc"><img src="toys/beacons.webp" width="680" height="680" alt="Three orange lights on a nautical chart in Named mode."><h3>Three Lights ↗</h3></a>
+   <p>Our browser run counted one light instead of three. Switch <b>Array</b> to <b>Named</b>. All three? Remove one number from the named array to make it two.</p>
+   <footer><a href="https://github.com/rysana-os/ftlc/issues/246">#246 / vittorioromeo</a><a href="beacons.cpp" download>Source ↓</a></footer>
+  </article>
+  <article>
+   <a class="poster" href="https://tryinget.github.io/ftlc-live/#code=rVdZb9tGEH7XrxioaCvFFM1bkhU3UGwlLZoLtpG2TwZFLi1CFKnysCW4-u-dmV0esh2kDw0cc7k7xzfHN0ufnsLNrwtY_HlzNYcv8-vrxaf3iyv4B97dfLiAH7yJ2Ts9ha2_zjbbbANBLsK4LOD9l5uRp9swL8rcJ4koyyGK0zBO78BPQ3jI45LW1ZaN6CRz_RCXwQre-oXQoFyJFIKVn94JuImDtSgLFnqblSsI_AKdFKusSkJYC7GFVId36IJ95cJPUCRJNFxusnsBS1Lykxgto5WLVRYHAsQOsQ365K6vgaHBY38ehiLEl_4V64X9w3BWi5cSxKCv0KCYRTomyVv0y6ZfDuv0MO4qKOEyC9bw2AOI0xIusiotB7RKh_CI2MoqTyGFEzBncOgdZrXWYrMt9_DYbrwTeb6HMzan1cfK6jLz87CxipsAVUGpZXdwTkIz3lYOJYx0SJtdrxdZWuZZotz8j_apJnMoH7JRGG9EWsRZigXa5qiow-9UvbiELIUCuweLHlY5mf8Q34ufC2ytqhAh2g5z_wGLd13lkY_lKFb-Vgy-isDu5BJThi7vsziEBNVvl1WchAMJ26_KDH4qEPCrHAEiksFQRytomZDGEQwKPRd_62tsUzg_hw-_fV3cXi0-XS6uhhwfHW91wnEbqNjvbiXozu6sd-j1giwtSrHb5pzC1L_fo7CxM00rcjwNg9qKnHeiKDICbPeiStX70nAsatyQ38PImVhRnUOsVLyFkrQLiHIkHJENu7vEpQiRKhgjbZXZlt91mQzWG0RJ5peQiKjUQK7z-G7VvEgz9Rta0Bh8kCVZXu9GCeaLgMmcEquVWQpQWpjh-jXp0-LkHHTDsKO6daSwj8LS1CsY7GGkNIdwCgOC3mzIxkriVAwINx74Guw1CRyJI98URKtuuZ6MGul9L5JE5Ariro5iX0fmY_DLDHv-rhJFKTHKXO3QlW5M7EiDHfpRS1Tc05tpe5Gm9Ee6YVsRuw7jIhjsahmsm4aK7hQf1AEdEbZo0rkUHTss6pAP6oFgOZk-FbemrfiUxY1J13IXtzdtcHtOozZtLFjmESjq_U4Gjm3ZbmOLlx0Dcjn1lC3CZDqRKhqRuEmG4clk2PTg7m_KBSIpxAt-nTYGp3U7aZau3S1B65ebRZloM2yO2yga6MbEfQan6R4eIETrQZhVywSpNWxmInFV3Qc8vdW2z7MSz_hqoRliwBs5vHHWyEGKQ_SsHrWdTTJR03AJRBoMFdmBk3ZQ4tNq28Hgy8o0FPL2QHcoO5gkKohuu5Q2nCssgOPjfZUkBQRxHiQ0X_GCpVO9pjEFEBO1Z_h4DfYMTk7iY9ru8Hike27EBXAIX6wx83WH94ypXYM29TGfq6o042PLwdlS3DqK0ca9-HkVJ3W9SFsjFu_rfrOOpPlAsfVYpyt9kNn4wy-p6oG_jFP-Iik22Rop4AdrvWHTyNEAf0amzlwbYW6ZoeZkPJnYHdrp3Ni6R11GBRwRS9Wa2s9yn1NV50bUuUyNXLu2uZp4DxypcIVdtyNmPlVp3PzXskY8jXE1wANm2VHndaqi2szyIoyQhJBYduvfsVQbOFx7OdPkjmmrHb7ypsJXFuu4PBKL2SKpOfbRu0qp4XRyZYzHUZcChzZL1pgZMLY62IxpJ2mmbX8vUZLLR9lqbwr66oFfziGVQbQXDbIDO6GBPu32g0OgpPobvt_P0Cn8iAl-Qy3lju1xgHuMSgk-CQytG9xmbmvWaXLS-EDbKGR6XtRpnZE-ljN4YrrdJu0itKffy8r4m1PBNTslRKudhtk1Hix1c7lHlfummH3EGkXcj9k9ja-CPvCzLQ60qqThm_FAeyBW0zR4NtZGlschnAMtXgxCYZcNO3a7JMBp9gTqSE1b07CfjoSj6eXx3HDN9jKz2x1jN5mE1lK0k6xz4fMwwbLZ7MbynubieETZjWwj9JDlYYGFnzAbeCT2X_hjrl_PR9N-QY0_TTCTGxwP_cVuK4ISW_fxgFhP8f9cXnmPB7KiKdYMm4lrPLeIKKkPj67I_uLjl5u_4O38egHzy8vFZR-J0N28Wnz8_BW3m9v6Jaz4oIapb2GkJ5n-nApUKgqBf0nmQN_d8uaWLgjFGSRZtuZ2oR6iD9CVX_b58tS4KvSPPR56_wI"><img src="toys/ferry.webp" width="680" height="680" alt="Three tickets, four passengers on the ferry. The extra traveller wears a top hat."><h3>The Extra Passenger ↗</h3></a>
+   <p>We issued three tickets and four passengers boarded. Can you spot the stowaway? Set <b>Base</b> to <b>Removed</b>. An empty base class turned a cast into a call. Now try four tickets.</p>
+   <footer><a href="https://github.com/rysana-os/ftlc/issues/681">#681 / pakompom</a><a href="ferry.cpp" download>Source ↓</a></footer>
+  </article>
+  <article>
+   <a class="poster" href="https://tryinget.github.io/ftlc-live/#code=hVfbbuNGDH33VxAuGsiJPNH9Ejct2nTbLroo2u2ir4EijeJBFMmV5MRB6n8vydHNuXgfkmhmOCQPeUhOzs_hKqlvK7iqk1LCf_CN48eQFHInn5b3qqgeVFY9zM7P4ZdqW2aQ4E8ts20qM7h5gl_rSpbyx4-CJH6q2jWkSVE00KyrbZFBofIWHEjrpJWNgC_1E6TrpLxV5S3cJ6XKZdNCW4ErZlfrSqUSiqq6226M-RWqmZtgmfA8_7NIVImL-V_bBDUqmc33i9Xs97K6YQvG_BP-RgER8A0bD9OqbFq529Sgyna0dQnOata0SavS66RpZN0aw9n3l2DDycko_N0luGj1y1pCU5DL66SBdl1LWldtM0c7hPs3lWWyREONyiRsqrq9mJFVDdto2uziomlr1HD9oOQjnCzgGYPYbusS7BXsZ2VyL5tNkurL8Dy9zUDgqI7eYVJFN4sqyWT22u6NKgq8NgNQORg60nB5CdYCt6DX1tll4dVs2GZYF4eH-9keEP-h-7PZ39s6p1WzTjbS-Eem7sTZ5z25-VApYseDvL7ZqiIztFvJFrlw0mCWTutt2ap7aSwEakHCrTqvG1HLf8WdQhqi558-_vPh-vOHP37-8FljoOONyOrk8TpFvlLCb6-bFFNWTnbJ8xcMUeUdylo7K3ak55nEcV6ntivtzITbqtAbeZ6mAdJCPVTIZr2T-xnSSoPaIFdbI8cctLAzQX889R-P_cfaZLNpVVTbWqPPqxoM9oXUrvAPEtAOLDiF9QrOzpSGiEyUBmp-gjMUOScJkZuww-Xjq12t3wSfs6U9xHje4GbnY6uNZ6pJDUuXD_1BVFkY28wAPhNehAXmInLh2R18Pn3DbXA87TCrhg7yDs-XtvBydFHYTo64lAlr3BVewJu816jSsEP82LF66CKKiJcicNC8hY6sycUsjq3A7qR0WEiL5WlR_F7ruHRbfrfV3zTB4cv7WW9kifDQRTSAncQWDgEt796FGVrvwGSUGkokGOiC3fD73ZbStKB0XZKvdg5LPHYCOjcUfAvBASyTGKSRxD4vSMaFHxCLY0dWFMMFU3QKqaMeW_BDDrBljw6cgsuiGrlwXNbLyRW2O83wVIK1EBM8n1Jh61KZirm9GJ0JKyB11vE4IlvU2Zmmtyaba2l_444l2q62SX4c0-ZYE3UcP7zJZXGKty2KH0Z7XIk4GNfBy1PS6GOgqSFcULijMIkQmTupqJRmZ9fDJkSiceSIMKQIBF9h0nv1gs7lve-2nR-SAvMa9LwIaUk1qmngjzR4w1ykI3RgThPF68rTZaqqib2lCDX10Krfp9j1Of8meIsDUb8XDd8TJdcmeslyLy8Cn6NlQsiiE529mP--WEi0o-JesoCIrc5u8FLZEamvsbTTMlzFPBFIP9J05UbFrjljB52Ic0M6rBvUQM3Nd6jxRNRmbXuUecsf239ZNksR-YfdFQtf14w_8q-3F8R4QjZd_ohfe8T-kisuN4WJjg6_ngk987gncBCnxcFTnmavkVXbm0L2E6cfQy0r7EqIxzzCLBGmfnF0j5l5VqV3YIVzHY4JY10N2eOOS8_BwT_hBvpNyB_MQtft8uJNJhuL-RGPlnDE-OrQ08U1DQD3izcNuKOYCKPjUqOl4VRYbvQ6ZdR5n3hUEMmj3qtjnWV8HL7ZYLA369EbTOqdHlp0t-zlhyFMtm1Ho3HIB4cfC5YV-mHctYBDYbtv3sQ0x-l6Ib-jXD8ZrnTjm6DFQ7sfZl7fQ4KDqnox9g_vLY_d24MsGjmAoydy_6TiYYWBdt8ztewG0SC8G2bTsDXJre50-2kSaSCE9MAgSjhj-h6rOmtwWNF-jCAwnfcJ_nfzjK9sfDd3L3P8P6c0h7QuukGNjjoTJdgJAirLCNVPHvo4x-bTJ_wcR9r89ct-Pii1I67k_wE"><img src="toys/cargo.webp" width="680" height="680" alt="A port crane lifts two gold crates in the qualified call example."><h3>The Cargo Crane ↗</h3></a>
+   <p>Two crates on the manifest. Our crane lifted one. Set <b>Call</b> to <b>Qualified</b> to add <code>port::</code>. Try <code>manifest = 3</code> and move the lift.</p>
+   <footer><a href="https://github.com/rysana-os/ftlc/issues/259">#259 / alexey-milovidov</a><a href="cargo.cpp" download>Source ↓</a></footer>
+  </article>
+ </div>
+ <div class="duo underprints"><p><b>Select a print to compile it.</b> FTLC Live is a separate website. Wait for “Compiled”. Use the controls below the scene. The starting hint may mention an elephant; it belongs to the player.</p>
+ <p>The prints show our runs of a local copy of the public browser editor. Links carry the source, not a compiler version. If both settings now agree, the host may have changed. #246 credits OpenAI Codex for help reducing, testing and writing. On #681 pakompom proposed a patch and credited GPT-6.3 Astra for discovery and writing; #259 credits GroeneAI for discovery and reduction. <a href="sources.html">Sources</a></p></div>
+</section>
+<div class="labline"><div class="wrap running"><span>From the lab / Recorded observations</span><span>No compiler runs on this page</span></div></div>
+<section class="section wrap experiment" id="spawn">
+ <div class="duo"><div><p class="kicker">01 / tryingET &nbsp; / &nbsp; #605</p><h2>The test we left out.</h2>
+ <p class="intro">A green build hid a gap. We’d left out a case that needed to launch another program.</p></div>
+ <div><p>When Bend runs a command, the new process needs its own input and output. It shouldn’t inherit every other open file. FTLC lacked the function to close a whole range of file handles at launch. <a href="https://github.com/rysana-os/ftlc/issues/605#issuecomment-8166343009">The maintainer said it was fixed in 0.5.3.</a></p>
+ <p>So we made a smaller test. Send one message through a pipe. Add two harmless markers on handles the child shouldn’t get. Can the message get through alone?</p></div></div>
+ <div class="machine on-dark interactive" id="files" hidden>
+  <div class="knobs">
+   <label>Compiler<select id="sv"><option value="0.5.1">FTLC 0.5.1</option><option value="0.5.5" selected>FTLC 0.5.5</option><option value="gcc">GCC 16.2.1</option></select></label>
+   <label>File actions<select id="order"><option value="dup-first">Copy 7 to 0, close from 3</option><option value="close-first">Close from 8, copy 7 to 11</option></select></label>
+   <label class="check"><input type="checkbox" id="close" checked>Include close action</label>
+  </div>
+  <div id="route" role="status" aria-live="polite" aria-atomic="true">
+   <div class="station"><span class="stamp">Parent</span><span class="stamp">Child</span></div>
+   <div class="wire"><b id="pipe">Message</b><i></i><strong id="traffic"></strong></div>
+   <div class="wire"><b id="mark1">Marker</b><i></i><strong id="first"></strong></div>
+   <div class="wire"><b>Marker 13</b><i></i><strong id="last"></strong></div>
+   <p id="status"></p>
+  </div>
+ </div>
+ <div class="duo after"><p><b>Turn off the close action.</b> Both markers got through on all three compilers. This control tells us the test really could detect them. On 0.5.1 the build with the action failed: <code>posix_spawn_file_actions_addclosefrom_np</code> was undeclared.</p>
+ <p>On 0.5.5 and GCC, both orders kept the message and closed the markers. The parent kept its handles. <strong>We haven’t run Bend’s excluded case.</strong> That test belongs to Bend’s owner. Our host ran Linux 7.3.11-arch1-2, glibc 2.44. <a href="spawn.json">12 recorded runs and source</a></p></div>
+</section>
+<section class="section wrap rule experiment" id="tail">
+ <div class="duo"><div><p class="kicker">02 / tryingET &nbsp; / &nbsp; #408</p><h2>Six passengers.<br>Room for seven?</h2>
+ <p class="intro">Two functions, dawn and dusk, call each other a million times. Will they make it on a one-megabyte stack?</p></div>
+ <div><p>An ordinary call keeps a place to return to. A tail jump hands the work straight on. Ask for the jump with <code>musttail</code>. Then change just the number of integer arguments.</p>
+ <p>On this x86-64 Linux setup the first six fit in registers. The seventh uses the stack. The compiler also checks that no data from the caller’s frame can reach the next function. It’s always the same wind value: a constant in one build, an argument in the other.</p></div></div>
+ <div class="machine on-dark interactive" id="crossing" hidden>
+  <div class="knobs">
+   <label>Compiler<select id="tv"><option value="0.5.1">FTLC 0.5.1</option><option value="0.5.5" selected>FTLC 0.5.5</option></select></label>
+   <label>Integer arguments<select id="arity"><option>6</option><option>7</option></select></label>
+   <label>Optimization<select id="opt"><option>-O0</option><option>-O3</option></select></label>
+   <label class="check"><input id="marked" type="checkbox" checked>Request musttail</label>
+  </div>
+  <div id="flight" role="status" aria-live="polite" aria-atomic="true">
+   <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div><p class="stamp">Paired assembly &nbsp; / &nbsp; -S</p><pre id="instructions"></pre>
+    <p id="long"></p><p id="warn"></p></div>
+  </div>
+ </div>
+ <div class="duo after"><p><b>Remove the request at -O3.</b> Both versions still jump with six arguments. Optimization can hide the difference. At <code>-O0</code> only 0.5.5 with the request jumped and completed a million trips.</p>
+ <p>Seven always called. All ten-trip checks passed. The long calls got <code>SIGSEGV</code>, consistent with stack exhaustion. Blocks illustrate the difference; we didn’t count frames. With the attribute, 0.5.5 warned twice. <a href="https://github.com/rysana-os/ftlc/issues/408#issuecomment-8172962015">Still open in our snapshot.</a> <a href="tail.json">All 16 variants</a></p></div>
+</section>
+<section class="section wrap rule experiment" id="strip">
+ <div class="duo"><div><p class="kicker">03 / blagodus &nbsp; / &nbsp; #364</p><h2>The name disappears. The buoy still moves.</h2></div>
+ <div><p><a href="https://github.com/rysana-os/ftlc/issues/364">blagodus</a> stripped a WebAssembly file and saved zero bytes. We compiled our own tiny buoy function for wasm32-wasi. On 0.5.1, the file was identical with and without <code>-s</code>.</p>
+ <p>On 0.5.5 the flag removed exactly the <code>name</code> section. That saved 1,544 bytes raw or 670 bytes after gzip. The three recorded heights still match.</p></div></div>
+ <div class="machine on-dark interactive" id="module" hidden>
+  <div class="knobs">
+   <label>Compiler (wasm32-wasi)<select id="wv"><option value="0.5.1">FTLC 0.5.1</option><option value="0.5.5" selected>FTLC 0.5.5</option></select></label>
+   <label>Recorded frame<select id="frame"><option value="0">Frame 0</option><option value="1" selected>Frame 24</option><option value="2">Frame 36</option></select></label>
+   <label class="check"><input type="checkbox" id="stripFlag" checked>Strip names (-s)</label>
+   <label class="check"><input type="checkbox" id="gzip" checked>Compress with gzip</label>
+  </div>
+  <div class="buoy">
+   <svg viewBox="0 0 170 210" aria-hidden="true"><circle cx="111" cy="68" r="39" fill="#ffbf68"/>
+    <g id="float"><path d="M0 0h105l-13 22h-77Z" fill="#f0643c"/><path d="M35 0l11-60h13L70 0M36-11h31" fill="none" stroke="#fffdf6" stroke-width="5"/><path d="M46-56h13v55H46z" fill="#ee6036"/><path d="M46-26h13v12H46z" fill="#fffdf6"/><circle cx="52" cy="-63" r="11" fill="#ffbf68" stroke="#fffdf6" stroke-width="3"/></g>
+    <path d="M0 184q15 -12 30 0t30 0t30 0t30 0t30 0M13 199q15 -12 30 0t30 0t30 0t30 0t30 0" stroke="#a2e3d4" fill="none" stroke-width="3"/>
+   </svg>
+   <div role="status" aria-live="polite" aria-atomic="true"><p id="height" class="stamp"></p><p id="size"></p><div id="meter"><svg viewBox="0 0 1000 18" preserveAspectRatio="none" aria-hidden="true"><rect id="bytes" height="18" fill="#a2e3d4"/></svg></div><p id="saving"></p></div>
+  </div>
+ </div>
+ <p class="quiet">Bar compares bytes with the same compiler’s unstripped output. Heights at frames 0, 24 and 36: 12, 60 and 36. We tested in Node, not an app or a browser download. <a href="strip.json">Sections, flags, hashes and outputs</a></p>
+</section>
+<section class="section wrap rule experiment" id="friends">
+ <div class="duo"><div><p class="kicker">04 / tomholz &nbsp; / &nbsp; #867</p><h2>Four seconds.<br>For a friend?</h2>
+ <p class="intro">Let two piers compare their berths. Now ask the compiler to check 3,000 such comparisons.</p></div>
+ <div><p>A C++ class can let a friend read its private data. <a href="https://github.com/rysana-os/ftlc/issues/867">tomholz</a> found that checking thousands of these friendships could get very slow and included a reference patch for 0.4.28.</p>
+ <p>We made a family of numbered classes, each with a friend function that compares two members. Only the word <code>private</code> changes to <code>public</code> in our control. The comparison stays. Anyone can now read the value.</p></div></div>
+ <div class="machine on-dark interactive" id="clock" hidden>
+  <div class="knobs">
+   <label>Number of classes<select id="classes"><option value="500">500</option><option value="1000">1,000</option><option value="2000">2,000</option><option value="3000" selected>3,000</option></select></label>
+   <label>Member access<select id="access"><option value="private">Private</option><option value="public">Public</option></select></label>
+   <label class="check"><input type="checkbox" id="expand">Zoom to this pair</label>
+  </div>
+  <div id="times" role="status" aria-atomic="true">
+   <p class="stamp">Median elapsed time</p>
+   <div class="elapsed"><span>FTLC 0.5.1</span><strong id="oldTime"></strong></div>
+   <svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><rect id="oldBar" fill="#ffbf68" height="20"/></svg>
+   <div class="elapsed"><span>FTLC 0.5.5</span><strong id="newTime"></strong></div>
+   <svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><rect id="newBar" fill="#a2e3d4" height="20"/></svg>
+   <p class="axis"><span>0 ms</span><span id="scale"></span></p>
+  </div>
+ </div>
+ <div class="duo after"><p><b>Turn the members public.</b> At 3,000 classes, the gap all but vanished. The older compiler took 4,032 ms for private members and 72 ms for public ones. The newer one took 90 and 74 ms. That’s a result for this test, not a forecast for any application.</p>
+ <p>We checked syntax only, six times per setting in one session on a shared desktop. We alternated which version went first. Our test is smaller than <a href="index.html#v053">the reporter’s 12,000 classes</a> and compares different versions. <a href="friends.json">All 96 times and input recipe</a></p></div>
+ <details class="timings"><summary>Compare every size</summary><table><caption>Median time in milliseconds. C++20 with -fsyntax-only, including process startup.</caption>
+  <thead><tr><th scope="col">Classes</th><th scope="col">Access</th><th scope="col">0.5.1</th><th scope="col">0.5.5</th></tr></thead>
+  <tbody><tr><th scope="row">500</th><td>private</td><td>34.9</td><td>12.9</td></tr><tr><th scope="row">500</th><td>public</td><td>12.4</td><td>12.0</td></tr><tr><th scope="row">1,000</th><td>private</td><td>173.3</td><td>21.3</td></tr><tr><th scope="row">1,000</th><td>public</td><td>21.9</td><td>21.9</td></tr><tr><th scope="row">2,000</th><td>private</td><td>1,240.2</td><td>46.7</td></tr><tr><th scope="row">2,000</th><td>public</td><td>44.1</td><td>43.3</td></tr><tr><th scope="row">3,000</th><td>private</td><td>4,031.9</td><td>90.2</td></tr><tr><th scope="row">3,000</th><td>public</td><td>72.4</td><td>74.1</td></tr></tbody></table></details>
+</section>
+<section id="foundry" class="wrap section rule">
+
+ <div class="duo"><div><p class="kicker">Field trips &nbsp; / &nbsp; Foundry</p><h2>More things you can touch.</h2></div>
+ <div><p class="intro">What should survive the next compiler change? Four experiments in existing apps. These aren’t claims that 0.5.5 made the apps possible.</p><p class="quiet">The images are cropped project previews, not test captures. <a href="sources.html#credits">Origins and credits</a>.</p></div></div>
+ <div class="toys">
+  <article><a href="https://tryinget.github.io/robot-maker/"><img width="800" height="600" loading="lazy" src="toys/robot-maker.webp" alt="A toy truck has stood up on a beach."><h3>Robot Maker ↗</h3></a><p>Turn a vehicle into a robot. Save the GIF. Compare the last pose with the one in your browser.</p></article>
+  <article><a href="https://tryinget.github.io/elephant-race/"><img width="800" height="600" loading="lazy" src="toys/elephant-race.webp" alt="Blue and green elephants race on red wheels."><h3>Elephant Race ↗</h3></a><p>Press F mid-race to try three futures. Pick one. Does the replay deliver the same finish?</p></article>
+  <article><a href="https://tryinget.github.io/ftlc-live/"><img width="800" height="600" loading="lazy" src="toys/ftlc-live.webp" alt="A toy elephant with large pink ears."><h3>FTLC Live ↗</h3></a><p>Pull an elephant’s ear. Which number changed in the code? Edit it back and wait for a new build.</p></article>
+  <article><a href="https://tryinget.github.io/ada/live/"><img width="800" height="600" loading="lazy" src="toys/ada.webp" alt="Talk to Ada. She is not a video. She is a program, running in your browser."><h3>Talk to Ada ↗</h3></a><p>Drag her smile. Desktop WebGPU, about 550 MB for a first conversation. Noncommercial research demo. Improved using Qwen. <a href="https://tryinget.github.io/ada/licences.txt">Notices</a></p></article>
+ </div>
+</section>
+<template id="tail-data">{
+  &quot;schema&quot;: &quot;motion.tail.v1&quot;,
+  &quot;issue&quot;: 408,
+  &quot;target&quot;: &quot;x86_64-linux&quot;,
+  &quot;standard&quot;: &quot;c11&quot;,
+  &quot;source&quot;: &quot;// x86-64 Linux, C11. One crossing per turn. Both harbours have the same signature.\ntypedef unsigned long Word;\n#if ARITY == 7\n#define WIND , Word wind\n#define PASS , wind\n#define INITIAL , 1UL\n#elif ARITY == 6\n#define WIND\n#define PASS\n#define INITIAL\nstatic const Word wind = 1;\n#else\n#error Choose ARITY=6 or ARITY=7\n#endif\n#if MARKED\n#define TAIL __attribute__((musttail))\n#else\n#define TAIL\n#endif\n\n__attribute__((noinline)) Word dusk(Word n, Word miles, Word a, Word b, Word c, Word d WIND);\n\n__attribute__((noinline)) Word dawn(Word n, Word miles, Word a, Word b, Word c, Word d WIND) {\n  if (!n)\n    return miles;\n  TAIL return dusk(n - 1, miles + a + wind, b, c, d, a PASS);\n}\n\n__attribute__((noinline)) Word dusk(Word n, Word miles, Word a, Word b, Word c, Word d WIND) {\n  if (!n)\n    return miles;\n  TAIL return dawn(n - 1, miles + a + wind + 1, b, c, d, a PASS);\n}\n\n// Linux prctl options GET_DUMPABLE=3 and SET_DUMPABLE=4. Also set RLIMIT_CORE externally.\nextern int prctl(int, ...);\nint main(int argc, char **argv) {\n  (void)argv;\n  if (prctl(4, 0UL, 0UL, 0UL, 0UL) || prctl(3, 0UL, 0UL, 0UL, 0UL))\n    return 2;\n  Word turns = argc &gt; 1 ? 10 : 1000000;\n  Word miles = dawn(turns, 0, 1, 2, 3, 4 INITIAL);\n  // Four turns add (1+2+3+4) + four units of wind + two dusk bonuses = 16.\n  return miles != (turns == 10 ? 38UL : 4000000UL);\n}\n&quot;,
+  &quot;sha256&quot;: &quot;76149a45a01615764f3c4d73488c9a3496d0fbc92adb355bca92e223f152b801&quot;,
+  &quot;compilers&quot;: [
+    {
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.1&quot;,
+      &quot;commit&quot;: &quot;a183aae56aafffb2159cfdf58a87d0d84b0f9e51&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.1 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec&quot;
+    },
+    {
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.5&quot;,
+      &quot;commit&quot;: &quot;04df8fc49ed89a7cdd3d308a9ba25953f9fbec10&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.5 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7&quot;
+    }
+  ],
+  &quot;commands&quot;: {
+    &quot;build&quot;: &quot;ftlc &lt;args&gt; tail.c -o probe&quot;,
+    &quot;assembly&quot;: &quot;ftlc &lt;args&gt; -S tail.c -o -&quot;,
+    &quot;strict&quot;: &quot;ftlc &lt;args&gt; -Werror=musttail tail.c -o strict&quot;,
+    &quot;short&quot;: &quot;prlimit --stack=1048576:1048576 --core=0:0 -- ./probe short&quot;,
+    &quot;million&quot;: &quot;prlimit --stack=1048576:1048576 --core=0:0 -- ./probe&quot;
+  },
+  &quot;stackBytes&quot;: 1048576,
+  &quot;shortTurns&quot;: 10,
+  &quot;longTurns&quot;: 1000000,
+  &quot;transfer&quot;: &quot;Both dawn to dusk and dusk to dawn, from paired -S output, not disassembly.&quot;,
+  &quot;caveat&quot;: &quot;SIGSEGV is consistent with exhausting the limited stack; no fault address sampled.&quot;,
+  &quot;runs&quot;: [
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;jmp&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;jmp\tdusk&quot;,
+        &quot;dusk&quot;: &quot;jmp\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;exit 0&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;jmp&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;jmp\tdusk&quot;,
+        &quot;dusk&quot;: &quot;jmp\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;exit 0&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: [
+        &quot;ftlc: warning: unknown warning option '-Werror=musttail'&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;jmp&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;jmp\tdusk&quot;,
+        &quot;dusk&quot;: &quot;jmp\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;exit 0&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: []
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: []
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 2,
+      &quot;diagnostics&quot;: [
+        &quot;tail.c:26:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]&quot;,
+        &quot;tail.c:32:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]&quot;
+      ],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 1,
+      &quot;strictDiagnostics&quot;: [
+        &quot;tail.c:26:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]&quot;,
+        &quot;tail.c:32:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O0&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O0&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: []
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;jmp&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;jmp\tdusk&quot;,
+        &quot;dusk&quot;: &quot;jmp\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;exit 0&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: []
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 6,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=6&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;jmp&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;jmp\tdusk&quot;,
+        &quot;dusk&quot;: &quot;jmp\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;exit 0&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: []
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: true,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=1&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 2,
+      &quot;diagnostics&quot;: [
+        &quot;tail.c:26:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]&quot;,
+        &quot;tail.c:32:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]&quot;
+      ],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 1,
+      &quot;strictDiagnostics&quot;: [
+        &quot;tail.c:26:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]&quot;,
+        &quot;tail.c:32:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]&quot;
+      ]
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;flags&quot;: &quot;-O3&quot;,
+      &quot;arity&quot;: 7,
+      &quot;marked&quot;: false,
+      &quot;args&quot;: [
+        &quot;-std=c11&quot;,
+        &quot;-O3&quot;,
+        &quot;-Wall&quot;,
+        &quot;-Wextra&quot;,
+        &quot;-DARITY=7&quot;,
+        &quot;-DMARKED=0&quot;
+      ],
+      &quot;transfer&quot;: &quot;call&quot;,
+      &quot;assembly&quot;: {
+        &quot;dawn&quot;: &quot;call\tdusk&quot;,
+        &quot;dusk&quot;: &quot;call\tdawn&quot;
+      },
+      &quot;warnings&quot;: 0,
+      &quot;diagnostics&quot;: [],
+      &quot;short&quot;: &quot;exit 0&quot;,
+      &quot;million&quot;: &quot;SIGSEGV&quot;,
+      &quot;strictExit&quot;: 0,
+      &quot;strictDiagnostics&quot;: []
+    }
+  ]
+}
+</template>
+<template id="spawn-data">{
+  &quot;schema&quot;: &quot;motion.spawn.v1&quot;,
+  &quot;issue&quot;: 605,
+  &quot;target&quot;: &quot;x86_64-linux&quot;,
+  &quot;kernel&quot;: &quot;7.3.11-arch1-2&quot;,
+  &quot;hostLibc&quot;: &quot;glibc 2.44&quot;,
+  &quot;source&quot;: &quot;// Launch only via probe_spawn.py, which owns all three standard streams.\n#include &lt;errno.h&gt;\n#include &lt;fcntl.h&gt;\n#include &lt;spawn.h&gt;\n#include &lt;sys/wait.h&gt;\n#include &lt;unistd.h&gt;\n\nstatic int token(int fd, char expected) {\n  char got = 0;\n  return read(fd, &amp;got, 1) == 1 &amp;&amp; got == expected;\n}\n\nstatic int closed(int fd) { return fcntl(fd, F_GETFD) == -1 &amp;&amp; errno == EBADF; }\n\nstatic int child(int first, int cutoff) {\n  // Duplicate 7 onto stdin before closing, or onto 11 after closing.\n  if (!token(0, first ? 'T' : 'I') || (!first &amp;&amp; !token(11, 'T')))\n    return 21;\n  if (CONTROL || !first) {\n    if (!token(7, 'T'))\n      return 22;\n  } else if (!closed(7))\n    return 23;\n  if (CONTROL) {\n    if (!token(cutoff, 'M') || !token(13, 'M'))\n      return 24;\n  } else if (!closed(cutoff) || !closed(13))\n    return 25;\n  if (write(1, \&quot;O\&quot;, 1) != 1 || write(2, \&quot;E\&quot;, 1) != 1)\n    return 26;\n  return 0;\n}\n\nint main(int argc, char **argv) {\n  if (argc != 2 &amp;&amp; argc != 3)\n    return 1;\n  int first = argv[1][0] == 'd'; // dup first vs close first\n  int cutoff = first ? 3 : 8;\n  if (argc == 3)\n    return child(first, cutoff);\n\n  // No other inherited descriptors. 7 carries traffic, cutoff and 13 are inert markers.\n  int marker[2], traffic[2];\n  if (pipe(marker) || pipe(traffic) || marker[0] != 3 || marker[1] != 4 || traffic[0] != 5 ||\n      traffic[1] != 6)\n    return 2;\n  if (write(4, \&quot;MMMM\&quot;, 4) != 4 || write(6, \&quot;TTT\&quot;, 3) != 3 || close(4) || close(6))\n    return 3;\n  if (dup2(5, 7) != 7 || close(5) || dup2(3, 13) != 13 ||\n      (!first &amp;&amp; (dup2(3, cutoff) != cutoff || close(3))))\n    return 4;\n\n  posix_spawn_file_actions_t actions;\n  if (posix_spawn_file_actions_init(&amp;actions))\n    return 5;\n  if (first &amp;&amp; posix_spawn_file_actions_adddup2(&amp;actions, 7, 0))\n    return 6;\n#if !CONTROL\n  if (posix_spawn_file_actions_addclosefrom_np(&amp;actions, cutoff))\n    return 7;\n#endif\n  if (!first &amp;&amp; posix_spawn_file_actions_adddup2(&amp;actions, 7, 11))\n    return 8;\n  pid_t pid;\n  char *args[] = {\&quot;./probe\&quot;, argv[1], \&quot;child\&quot;, NULL};\n  char *env[] = {NULL};\n  if (posix_spawn(&amp;pid, args[0], &amp;actions, NULL, args, env))\n    return 9;\n  int status;\n  if (waitpid(pid, &amp;status, 0) != pid || !WIFEXITED(status) ||\n      posix_spawn_file_actions_destroy(&amp;actions))\n    return 10;\n  if (WEXITSTATUS(status))\n    return WEXITSTATUS(status);\n  if (!token(0, 'I') || !token(7, 'T') || !token(cutoff, 'M') || !token(13, 'M'))\n    return 11;\n  if (write(1, \&quot;P\&quot;, 1) != 1 || write(2, \&quot;P\&quot;, 1) != 1)\n    return 12;\n  return 0;\n}\n&quot;,
+  &quot;sha256&quot;: &quot;b1bfeca01241cc0b0b400b9bb16617a08a3510472d002f6a24362b44fc12718e&quot;,
+  &quot;flags&quot;: [
+    &quot;-D_GNU_SOURCE&quot;,
+    &quot;-std=c11&quot;,
+    &quot;-O0&quot;
+  ],
+  &quot;controlFlag&quot;: &quot;-DCONTROL=1&quot;,
+  &quot;actionFlag&quot;: &quot;-DCONTROL=0&quot;,
+  &quot;stdin&quot;: &quot;II&quot;,
+  &quot;stdoutExpected&quot;: &quot;OP&quot;,
+  &quot;stderrExpected&quot;: &quot;EP&quot;,
+  &quot;drivers&quot;: {
+    &quot;0.5.1&quot;: {
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.1&quot;,
+      &quot;commit&quot;: &quot;a183aae56aafffb2159cfdf58a87d0d84b0f9e51&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.1 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec&quot;
+    },
+    &quot;0.5.5&quot;: {
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.5&quot;,
+      &quot;commit&quot;: &quot;04df8fc49ed89a7cdd3d308a9ba25953f9fbec10&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.5 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7&quot;
+    },
+    &quot;gcc&quot;: {
+      &quot;banner&quot;: &quot;gcc (GCC) 16.2.1 20260810&quot;,
+      &quot;sha256&quot;: &quot;8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287&quot;
+    }
+  },
+  &quot;runs&quot;: [
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;control&quot;: true,
+      &quot;order&quot;: &quot;dup-first&quot;,
+      &quot;cutoff&quot;: null,
+      &quot;markerFds&quot;: [
+        3,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;inherited&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;control&quot;: true,
+      &quot;order&quot;: &quot;close-first&quot;,
+      &quot;cutoff&quot;: null,
+      &quot;markerFds&quot;: [
+        8,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;inherited&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;control&quot;: false,
+      &quot;order&quot;: &quot;dup-first&quot;,
+      &quot;cutoff&quot;: 3,
+      &quot;markerFds&quot;: [
+        3,
+        13
+      ],
+      &quot;buildError&quot;: &quot;use of undeclared identifier 'posix_spawn_file_actions_addclosefrom_np'&quot;,
+      &quot;exit&quot;: null
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.1&quot;,
+      &quot;control&quot;: false,
+      &quot;order&quot;: &quot;close-first&quot;,
+      &quot;cutoff&quot;: 8,
+      &quot;markerFds&quot;: [
+        8,
+        13
+      ],
+      &quot;buildError&quot;: &quot;use of undeclared identifier 'posix_spawn_file_actions_addclosefrom_np'&quot;,
+      &quot;exit&quot;: null
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;control&quot;: true,
+      &quot;order&quot;: &quot;dup-first&quot;,
+      &quot;cutoff&quot;: null,
+      &quot;markerFds&quot;: [
+        3,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;inherited&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;control&quot;: true,
+      &quot;order&quot;: &quot;close-first&quot;,
+      &quot;cutoff&quot;: null,
+      &quot;markerFds&quot;: [
+        8,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;inherited&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;control&quot;: false,
+      &quot;order&quot;: &quot;dup-first&quot;,
+      &quot;cutoff&quot;: 3,
+      &quot;markerFds&quot;: [
+        3,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;closed&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;0.5.5&quot;,
+      &quot;control&quot;: false,
+      &quot;order&quot;: &quot;close-first&quot;,
+      &quot;cutoff&quot;: 8,
+      &quot;markerFds&quot;: [
+        8,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;closed&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;gcc&quot;,
+      &quot;control&quot;: true,
+      &quot;order&quot;: &quot;dup-first&quot;,
+      &quot;cutoff&quot;: null,
+      &quot;markerFds&quot;: [
+        3,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;inherited&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;gcc&quot;,
+      &quot;control&quot;: true,
+      &quot;order&quot;: &quot;close-first&quot;,
+      &quot;cutoff&quot;: null,
+      &quot;markerFds&quot;: [
+        8,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;inherited&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;gcc&quot;,
+      &quot;control&quot;: false,
+      &quot;order&quot;: &quot;dup-first&quot;,
+      &quot;cutoff&quot;: 3,
+      &quot;markerFds&quot;: [
+        3,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;closed&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    },
+    {
+      &quot;compiler&quot;: &quot;gcc&quot;,
+      &quot;control&quot;: false,
+      &quot;order&quot;: &quot;close-first&quot;,
+      &quot;cutoff&quot;: 8,
+      &quot;markerFds&quot;: [
+        8,
+        13
+      ],
+      &quot;exit&quot;: 0,
+      &quot;markers&quot;: &quot;closed&quot;,
+      &quot;traffic&quot;: &quot;received&quot;,
+      &quot;stdio&quot;: &quot;verified&quot;,
+      &quot;parent&quot;: &quot;preserved&quot;
+    }
+  ]
+}
+</template>
+<template id="strip-data">{&quot;schema&quot;:&quot;motion.strip.v1&quot;,&quot;issue&quot;:364,&quot;target&quot;:&quot;wasm32-wasi&quot;,&quot;source&quot;:&quot;// A buoy climbs for 24 frames, then descends over the next 24.\nextern \&quot;C\&quot; __attribute__((export_name(\&quot;buoy_height\&quot;))) int buoy_height(unsigned frame) {\n  const int phase = frame % 48;\n  return 12 + 2 * (phase &lt;= 24 ? phase : 48 - phase);\n}\n&quot;,&quot;sourceSHA256&quot;:&quot;45ed9e5c6fb59dc7bf946561227f217688e34800d9fb001d6c3f2a15cfbd3ce7&quot;,&quot;gzip&quot;:&quot;gzip -9 -n -c&quot;,&quot;runs&quot;:[{&quot;version&quot;:&quot;0.5.1&quot;,&quot;commit&quot;:&quot;a183aae56aafffb2159cfdf58a87d0d84b0f9e51&quot;,&quot;archiveSHA256&quot;:&quot;1db125bd531a63bd1cfcc554bce3353db195c2066579c52ca7a390082117e407&quot;,&quot;hostSHA256&quot;:&quot;13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec&quot;,&quot;gzipVersion&quot;:&quot;gzip 1.15&quot;,&quot;crossBanner&quot;:&quot;ftlc 0.5.1 (wasm32-wasi, experimental)&quot;,&quot;crossSHA256&quot;:&quot;c433775448051175db18fca63a91fba21c32dcbf44e50cabde9c05c78ebbbefa&quot;,&quot;plain&quot;:{&quot;flags&quot;:[&quot;-std=c++23&quot;,&quot;-O3&quot;,&quot;-mexec-model=reactor&quot;],&quot;bytes&quot;:29785,&quot;gzipBytes&quot;:13089,&quot;sha256&quot;:&quot;9100ddd52f9b41f017a95ca72bd369c2f6e50666009442588fb0059979938eaf&quot;,&quot;node&quot;:&quot;v26.15.1&quot;,&quot;sections&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;type&quot;,&quot;bytes&quot;:257},{&quot;id&quot;:2,&quot;name&quot;:&quot;import&quot;,&quot;bytes&quot;:1079},{&quot;id&quot;:3,&quot;name&quot;:&quot;function&quot;,&quot;bytes&quot;:56},{&quot;id&quot;:5,&quot;name&quot;:&quot;memory&quot;,&quot;bytes&quot;:6},{&quot;id&quot;:6,&quot;name&quot;:&quot;global&quot;,&quot;bytes&quot;:26},{&quot;id&quot;:7,&quot;name&quot;:&quot;export&quot;,&quot;bytes&quot;:40},{&quot;id&quot;:10,&quot;name&quot;:&quot;code&quot;,&quot;bytes&quot;:26226},{&quot;id&quot;:11,&quot;name&quot;:&quot;data&quot;,&quot;bytes&quot;:524},{&quot;id&quot;:0,&quot;name&quot;:&quot;name&quot;,&quot;bytes&quot;:1563}],&quot;nameSections&quot;:1,&quot;withoutNameSHA256&quot;:&quot;89d92a4fa1476d5f52e262d6e03683c86d31365998d008cb9796330dd81f0fbd&quot;,&quot;imports&quot;:[{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_dir_name&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;proc_exit&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;random_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;sched_yield&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_set_size&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_renumber&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_write&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_read&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pwrite&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pread&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_close&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_seek&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_open&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_unlink_file&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_remove_directory&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_rename&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_readdir&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_set_flags&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;clock_time_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;poll_oneoff&quot;,&quot;kind&quot;:&quot;function&quot;}],&quot;exports&quot;:[{&quot;name&quot;:&quot;_initialize&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;buoy_height&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;memory&quot;,&quot;kind&quot;:&quot;memory&quot;}],&quot;samples&quot;:[{&quot;frame&quot;:0,&quot;height&quot;:12},{&quot;frame&quot;:24,&quot;height&quot;:60},{&quot;frame&quot;:36,&quot;height&quot;:36}]},&quot;stripped&quot;:{&quot;flags&quot;:[&quot;-std=c++23&quot;,&quot;-O3&quot;,&quot;-mexec-model=reactor&quot;,&quot;-s&quot;],&quot;bytes&quot;:29785,&quot;gzipBytes&quot;:13089,&quot;sha256&quot;:&quot;9100ddd52f9b41f017a95ca72bd369c2f6e50666009442588fb0059979938eaf&quot;,&quot;node&quot;:&quot;v26.15.1&quot;,&quot;sections&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;type&quot;,&quot;bytes&quot;:257},{&quot;id&quot;:2,&quot;name&quot;:&quot;import&quot;,&quot;bytes&quot;:1079},{&quot;id&quot;:3,&quot;name&quot;:&quot;function&quot;,&quot;bytes&quot;:56},{&quot;id&quot;:5,&quot;name&quot;:&quot;memory&quot;,&quot;bytes&quot;:6},{&quot;id&quot;:6,&quot;name&quot;:&quot;global&quot;,&quot;bytes&quot;:26},{&quot;id&quot;:7,&quot;name&quot;:&quot;export&quot;,&quot;bytes&quot;:40},{&quot;id&quot;:10,&quot;name&quot;:&quot;code&quot;,&quot;bytes&quot;:26226},{&quot;id&quot;:11,&quot;name&quot;:&quot;data&quot;,&quot;bytes&quot;:524},{&quot;id&quot;:0,&quot;name&quot;:&quot;name&quot;,&quot;bytes&quot;:1563}],&quot;nameSections&quot;:1,&quot;withoutNameSHA256&quot;:&quot;89d92a4fa1476d5f52e262d6e03683c86d31365998d008cb9796330dd81f0fbd&quot;,&quot;imports&quot;:[{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_dir_name&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;proc_exit&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;random_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;sched_yield&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_set_size&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_renumber&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_write&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_read&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pwrite&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pread&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_close&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_seek&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_open&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_unlink_file&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_remove_directory&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_rename&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_readdir&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_set_flags&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;clock_time_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;poll_oneoff&quot;,&quot;kind&quot;:&quot;function&quot;}],&quot;exports&quot;:[{&quot;name&quot;:&quot;_initialize&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;buoy_height&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;memory&quot;,&quot;kind&quot;:&quot;memory&quot;}],&quot;samples&quot;:[{&quot;frame&quot;:0,&quot;height&quot;:12},{&quot;frame&quot;:24,&quot;height&quot;:60},{&quot;frame&quot;:36,&quot;height&quot;:36}]}},{&quot;version&quot;:&quot;0.5.5&quot;,&quot;commit&quot;:&quot;04df8fc49ed89a7cdd3d308a9ba25953f9fbec10&quot;,&quot;archiveSHA256&quot;:&quot;addbc62ce4bd206a0f689625affc7935bacd4165673aa59520b4ace3d864e7e9&quot;,&quot;hostSHA256&quot;:&quot;2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7&quot;,&quot;gzipVersion&quot;:&quot;gzip 1.15&quot;,&quot;crossBanner&quot;:&quot;ftlc 0.5.5 (wasm32-wasi, experimental)&quot;,&quot;crossSHA256&quot;:&quot;38e9234cf65fbe3e677076557b72b2e98263f50fe2f3de1a590426277e5e381d&quot;,&quot;plain&quot;:{&quot;flags&quot;:[&quot;-std=c++23&quot;,&quot;-O3&quot;,&quot;-mexec-model=reactor&quot;],&quot;bytes&quot;:29759,&quot;gzipBytes&quot;:13070,&quot;sha256&quot;:&quot;506ad680537563e7360694dc851c51c0c40808ddcb1d09401c240445ea98230e&quot;,&quot;node&quot;:&quot;v26.15.1&quot;,&quot;sections&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;type&quot;,&quot;bytes&quot;:257},{&quot;id&quot;:2,&quot;name&quot;:&quot;import&quot;,&quot;bytes&quot;:1079},{&quot;id&quot;:3,&quot;name&quot;:&quot;function&quot;,&quot;bytes&quot;:55},{&quot;id&quot;:5,&quot;name&quot;:&quot;memory&quot;,&quot;bytes&quot;:6},{&quot;id&quot;:6,&quot;name&quot;:&quot;global&quot;,&quot;bytes&quot;:26},{&quot;id&quot;:7,&quot;name&quot;:&quot;export&quot;,&quot;bytes&quot;:40},{&quot;id&quot;:10,&quot;name&quot;:&quot;code&quot;,&quot;bytes&quot;:26220},{&quot;id&quot;:11,&quot;name&quot;:&quot;data&quot;,&quot;bytes&quot;:524},{&quot;id&quot;:0,&quot;name&quot;:&quot;name&quot;,&quot;bytes&quot;:1544}],&quot;nameSections&quot;:1,&quot;withoutNameSHA256&quot;:&quot;7d1415f4ac72a5658ef11750f861025b296fc52342ac3b54566fde6174ab947a&quot;,&quot;imports&quot;:[{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_dir_name&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;proc_exit&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;random_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;sched_yield&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_set_size&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_renumber&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_write&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_read&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pwrite&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pread&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_close&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_seek&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_open&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_unlink_file&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_remove_directory&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_rename&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_readdir&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_set_flags&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;clock_time_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;poll_oneoff&quot;,&quot;kind&quot;:&quot;function&quot;}],&quot;exports&quot;:[{&quot;name&quot;:&quot;_initialize&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;buoy_height&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;memory&quot;,&quot;kind&quot;:&quot;memory&quot;}],&quot;samples&quot;:[{&quot;frame&quot;:0,&quot;height&quot;:12},{&quot;frame&quot;:24,&quot;height&quot;:60},{&quot;frame&quot;:36,&quot;height&quot;:36}]},&quot;stripped&quot;:{&quot;flags&quot;:[&quot;-std=c++23&quot;,&quot;-O3&quot;,&quot;-mexec-model=reactor&quot;,&quot;-s&quot;],&quot;bytes&quot;:28215,&quot;gzipBytes&quot;:12400,&quot;sha256&quot;:&quot;7d1415f4ac72a5658ef11750f861025b296fc52342ac3b54566fde6174ab947a&quot;,&quot;node&quot;:&quot;v26.15.1&quot;,&quot;sections&quot;:[{&quot;id&quot;:1,&quot;name&quot;:&quot;type&quot;,&quot;bytes&quot;:257},{&quot;id&quot;:2,&quot;name&quot;:&quot;import&quot;,&quot;bytes&quot;:1079},{&quot;id&quot;:3,&quot;name&quot;:&quot;function&quot;,&quot;bytes&quot;:55},{&quot;id&quot;:5,&quot;name&quot;:&quot;memory&quot;,&quot;bytes&quot;:6},{&quot;id&quot;:6,&quot;name&quot;:&quot;global&quot;,&quot;bytes&quot;:26},{&quot;id&quot;:7,&quot;name&quot;:&quot;export&quot;,&quot;bytes&quot;:40},{&quot;id&quot;:10,&quot;name&quot;:&quot;code&quot;,&quot;bytes&quot;:26220},{&quot;id&quot;:11,&quot;name&quot;:&quot;data&quot;,&quot;bytes&quot;:524}],&quot;nameSections&quot;:0,&quot;withoutNameSHA256&quot;:&quot;7d1415f4ac72a5658ef11750f861025b296fc52342ac3b54566fde6174ab947a&quot;,&quot;imports&quot;:[{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_prestat_dir_name&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_sizes_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;proc_exit&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;args_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;environ_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;random_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;sched_yield&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_set_size&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_renumber&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_write&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_read&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pwrite&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_pread&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_close&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_seek&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_open&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_unlink_file&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_remove_directory&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_filestat_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;path_rename&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_readdir&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;fd_fdstat_set_flags&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;clock_time_get&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;module&quot;:&quot;wasi_snapshot_preview1&quot;,&quot;name&quot;:&quot;poll_oneoff&quot;,&quot;kind&quot;:&quot;function&quot;}],&quot;exports&quot;:[{&quot;name&quot;:&quot;_initialize&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;buoy_height&quot;,&quot;kind&quot;:&quot;function&quot;},{&quot;name&quot;:&quot;memory&quot;,&quot;kind&quot;:&quot;memory&quot;}],&quot;samples&quot;:[{&quot;frame&quot;:0,&quot;height&quot;:12},{&quot;frame&quot;:24,&quot;height&quot;:60},{&quot;frame&quot;:36,&quot;height&quot;:36}]}}]}
+</template>
+<template id="friends-data">{
+  &quot;schema&quot;: &quot;motion.friends.v1&quot;,
+  &quot;issue&quot;: 867,
+  &quot;target&quot;: &quot;x86_64-linux&quot;,
+  &quot;drivers&quot;: {
+    &quot;0.5.1&quot;: {
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.1&quot;,
+      &quot;commit&quot;: &quot;a183aae56aafffb2159cfdf58a87d0d84b0f9e51&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.1 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec&quot;
+    },
+    &quot;0.5.5&quot;: {
+      &quot;name&quot;: &quot;FTLC&quot;,
+      &quot;version&quot;: &quot;0.5.5&quot;,
+      &quot;commit&quot;: &quot;04df8fc49ed89a7cdd3d308a9ba25953f9fbec10&quot;,
+      &quot;banner&quot;: &quot;ftlc 0.5.5 (x64-linux)&quot;,
+      &quot;sha256&quot;: &quot;2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7&quot;
+    }
+  },
+  &quot;args&quot;: [
+    &quot;-std=c++20&quot;,
+    &quot;-fsyntax-only&quot;,
+    &quot;piers.cpp&quot;
+  ],
+  &quot;generator&quot;: {
+    &quot;declaration&quot;: &quot;class Pier@ { ACCESS: int berth = 17;\n  friend bool operator==(Pier@ left, Pier@ right) { return left.berth == right.berth; }\n};\n&quot;,
+    &quot;start&quot;: &quot;int main() {\n  int mismatches = 0;\n&quot;,
+    &quot;call&quot;: &quot;  mismatches += !(Pier@{} == Pier@{});\n&quot;,
+    &quot;end&quot;: &quot;  return mismatches;\n}\n&quot;,
+    &quot;outsideRead&quot;: &quot;int main() { return Pier0000{}.berth; }\n&quot;,
+    &quot;instructions&quot;: &quot;Concatenate N declarations, start, N calls and end. Replace @ separately in each series with 0000 through N-1 (decimal, padded to four digits). Replace ACCESS with private or public padded on the right to seven characters. For the untimed control use just one declaration and outsideRead. ASCII with LF, no includes.&quot;
+  },
+  &quot;order&quot;: [
+    [
+      &quot;0.5.1&quot;,
+      &quot;0.5.5&quot;
+    ],
+    [
+      &quot;0.5.5&quot;,
+      &quot;0.5.1&quot;
+    ],
+    [
+      &quot;0.5.1&quot;,
+      &quot;0.5.5&quot;
+    ],
+    [
+      &quot;0.5.5&quot;,
+      &quot;0.5.1&quot;
+    ],
+    [
+      &quot;0.5.1&quot;,
+      &quot;0.5.5&quot;
+    ],
+    [
+      &quot;0.5.5&quot;,
+      &quot;0.5.1&quot;
+    ]
+  ],
+  &quot;method&quot;: &quot;In row order, run both drivers serially for each of six pairs. Raw arrays use pair index. Median of six elapsed milliseconds per driver (mean of the middle two). Wall time around subprocess.run includes startup and exit, not generation, writing input, version or SHA-256 checks. New home, temp and cache directories for each invocation; FTLC_NOCACHE=1. Binary read and --version just before timing. Shared machine, no control over scheduling, frequency or OS page cache. No link or execution.&quot;,
+  &quot;control&quot;: &quot;Before timing, both compilers rejected outsideRead for private and accepted public.&quot;,
+  &quot;result&quot;: &quot;All timed commands exited 0 without diagnostics. A synthetic workload, not app timings.&quot;,
+  &quot;cpu&quot;: &quot;AMD Ryzen Threadripper PRO 7975WX 32-Cores&quot;,
+  &quot;startedUtc&quot;: &quot;2026-12-29T17:54:33+00:00&quot;,
+  &quot;runs&quot;: [
+    {
+      &quot;classes&quot;: 500,
+      &quot;access&quot;: &quot;private&quot;,
+      &quot;bytes&quot;: 92058,
+      &quot;sha256&quot;: &quot;9caa4998e4ede5286ccd4be8331ac30bdbd2b07527885794706cd062fd870c7e&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          35.15929,
+          33.696136,
+          37.831041,
+          34.717348,
+          31.369598,
+          36.764831
+        ],
+        &quot;0.5.5&quot;: [
+          11.617661,
+          16.162811,
+          13.187327,
+          11.235721,
+          14.662059,
+          12.561005
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 34.938319,
+        &quot;0.5.5&quot;: 12.874166
+      }
+    },
+    {
+      &quot;classes&quot;: 500,
+      &quot;access&quot;: &quot;public&quot;,
+      &quot;bytes&quot;: 92058,
+      &quot;sha256&quot;: &quot;70d84bccbec87e8a62666a44ac6c86ec55afabd47995f7bdd16067ff9935a505&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          14.540936,
+          12.270424,
+          13.95202,
+          11.815963,
+          10.425409,
+          12.537179
+        ],
+        &quot;0.5.5&quot;: [
+          15.933182,
+          14.098733,
+          11.950868,
+          11.949195,
+          10.074325,
+          9.968734
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 12.403802,
+        &quot;0.5.5&quot;: 11.950031
+      }
+    },
+    {
+      &quot;classes&quot;: 1000,
+      &quot;access&quot;: &quot;private&quot;,
+      &quot;bytes&quot;: 184058,
+      &quot;sha256&quot;: &quot;b3f7ffc66619261c6024cfa059ab8da909ea5adef30e307b2db43800a936e5be&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          165.813432,
+          173.564977,
+          182.755258,
+          185.417674,
+          173.085868,
+          169.815838
+        ],
+        &quot;0.5.5&quot;: [
+          20.858078,
+          20.094158,
+          21.701691,
+          28.735914,
+          22.392592,
+          19.821613
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 173.325423,
+        &quot;0.5.5&quot;: 21.279885
+      }
+    },
+    {
+      &quot;classes&quot;: 1000,
+      &quot;access&quot;: &quot;public&quot;,
+      &quot;bytes&quot;: 184058,
+      &quot;sha256&quot;: &quot;61f9a7a05f6f31857991b011e92823f561e4dc7e306d01f474a676d5584d3b7a&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          18.464089,
+          22.522118,
+          21.179147,
+          22.843878,
+          19.881465,
+          23.452183
+        ],
+        &quot;0.5.5&quot;: [
+          24.649493,
+          26.617504,
+          20.538343,
+          20.068589,
+          20.429047,
+          23.192487
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 21.850632,
+        &quot;0.5.5&quot;: 21.865415
+      }
+    },
+    {
+      &quot;classes&quot;: 2000,
+      &quot;access&quot;: &quot;private&quot;,
+      &quot;bytes&quot;: 368058,
+      &quot;sha256&quot;: &quot;46f038c450b6a60691b1ee9c377df35e27beba97b1f5d14a9f2da6ab30a26ac2&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          1245.236671,
+          1243.939309,
+          1236.495222,
+          1212.475496,
+          1255.2488,
+          1186.152418
+        ],
+        &quot;0.5.5&quot;: [
+          59.20818,
+          55.937737,
+          43.363202,
+          49.59153,
+          41.775889,
+          43.765113
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 1240.217265,
+        &quot;0.5.5&quot;: 46.678321
+      }
+    },
+    {
+      &quot;classes&quot;: 2000,
+      &quot;access&quot;: &quot;public&quot;,
+      &quot;bytes&quot;: 368058,
+      &quot;sha256&quot;: &quot;778bdb30cd11a475342c3c37cf69103fcf7a4bab5bbbdcb6b4d5fd509e4e12b8&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          38.567492,
+          38.445746,
+          42.25719,
+          45.968031,
+          46.119893,
+          48.392217
+        ],
+        &quot;0.5.5&quot;: [
+          37.558246,
+          37.804291,
+          48.586362,
+          41.578168,
+          44.94077,
+          50.119252
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 44.112611,
+        &quot;0.5.5&quot;: 43.259469
+      }
+    },
+    {
+      &quot;classes&quot;: 3000,
+      &quot;access&quot;: &quot;private&quot;,
+      &quot;bytes&quot;: 552058,
+      &quot;sha256&quot;: &quot;5d3cfe5f6ebff6b637a432ac36f1899fc381b85271cd37eb5d2cc6e7d62fbe53&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          4048.76615,
+          4122.370881,
+          4767.085563,
+          4015.023714,
+          4002.469937,
+          3960.700416
+        ],
+        &quot;0.5.5&quot;: [
+          96.960231,
+          95.72318,
+          92.266995,
+          82.155062,
+          77.103063,
+          88.108683
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 4031.894932,
+        &quot;0.5.5&quot;: 90.187839
+      }
+    },
+    {
+      &quot;classes&quot;: 3000,
+      &quot;access&quot;: &quot;public&quot;,
+      &quot;bytes&quot;: 552058,
+      &quot;sha256&quot;: &quot;9b8f0ac7e89a583f11bd47cb14a64ebd54f05cdabc8a2fd07e9eaf012c4acd41&quot;,
+      &quot;rawMs&quot;: {
+        &quot;0.5.1&quot;: [
+          69.814303,
+          68.881464,
+          75.0746,
+          80.86421,
+          68.08274,
+          76.035069
+        ],
+        &quot;0.5.5&quot;: [
+          69.112666,
+          69.10214,
+          90.780565,
+          93.392175,
+          69.830748,
+          78.42999
+        ]
+      },
+      &quot;medianMs&quot;: {
+        &quot;0.5.1&quot;: 72.444451,
+        &quot;0.5.5&quot;: 74.130369
+      }
+    }
+  ]
+}
+</template>
+</main>
+<footer class="sitefoot wrap"><div class="endlinks"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><a href="#top">Back to top ↑</a></div>
+<p>An independent journal by tryingET with AI assistance. Not an official publication of Rysana or FTLC. This edition is a snapshot, not a live feed.</p>
+<div class="row"><a href="sources.html#credits">Credits &amp; corrections</a><a href="sources.html#download">Evidence files</a><a href="https://github.com/rysana-os/ftlc">FTLC upstream ↗</a></div></footer>
+</body></html>

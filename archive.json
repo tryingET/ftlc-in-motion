@@ -1,0 +1,260 @@
+{
+  "schema": "motion.archive.v1",
+  "issue": 220,
+  "target": "x86_64-linux",
+  "sources": {
+    "archive_reader.c": {
+      "source": "// Read a count from a separate object. Only the declaration moves.\n#if !IN_BLOCK\nextern unsigned lanterns_on_pier;\n#endif\n\nstatic int signal_count(void) {\n#if IN_BLOCK\n  extern unsigned lanterns_on_pier;\n#endif\n  return (int)lanterns_on_pier;\n}\n\nint main(void) { return signal_count(); }\n",
+      "sha256": "0a623bb6db13e0db0a0dc804f017165f57bd9126203cb7dc202e262448d78714"
+    },
+    "archive_pier.c": {
+      "source": "// Count supplied either directly or in a one-member archive.\nunsigned lanterns_on_pier = 17u;\n",
+      "sha256": "cfd08ee5e79ca94ea2895c9475d30e4ab6db7fce1190250b694ba1c641e6ecbb"
+    }
+  },
+  "drivers": {
+    "0.5.1": {
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec"
+    },
+    "0.5.5": {
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    "gcc": {
+      "banner": "gcc (GCC) 16.2.1 20260810",
+      "sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287"
+    }
+  },
+  "ar": {
+    "banner": "GNU ar (GNU Binutils) 2.47",
+    "sha256": "41861189eb10fb9fe73ffcb8c82bdbbe5f6084de78e03f15acddd1d33071c3a4"
+  },
+  "compileReader": {
+    "block": [
+      "-std=c11",
+      "-O0",
+      "-c",
+      "-DIN_BLOCK=1",
+      "archive_reader.c",
+      "-o",
+      "reader.o"
+    ],
+    "file": [
+      "-std=c11",
+      "-O0",
+      "-c",
+      "-DIN_BLOCK=0",
+      "archive_reader.c",
+      "-o",
+      "reader.o"
+    ]
+  },
+  "compilePierUnlessMissing": [
+    "-std=c11",
+    "-O0",
+    "-c",
+    "archive_pier.c",
+    "-o",
+    "pier.o"
+  ],
+  "arOnlyForArchive": [
+    "rcsD",
+    "libpier.a",
+    "pier.o"
+  ],
+  "link": {
+    "archive": [
+      "reader.o",
+      "libpier.a",
+      "-o",
+      "signal"
+    ],
+    "direct": [
+      "reader.o",
+      "pier.o",
+      "-o",
+      "signal"
+    ],
+    "missing": [
+      "reader.o",
+      "-o",
+      "signal"
+    ]
+  },
+  "expected": {
+    "archive": "exit 17",
+    "direct": "exit 17",
+    "missing": "link rejection"
+  },
+  "runs": [
+    {
+      "compiler": "0.5.1",
+      "scope": "block",
+      "supply": "archive",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 0
+    },
+    {
+      "compiler": "0.5.1",
+      "scope": "block",
+      "supply": "direct",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.1",
+      "scope": "block",
+      "supply": "missing",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 0
+    },
+    {
+      "compiler": "0.5.1",
+      "scope": "file",
+      "supply": "archive",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.1",
+      "scope": "file",
+      "supply": "direct",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.1",
+      "scope": "file",
+      "supply": "missing",
+      "compile": 0,
+      "link": 1,
+      "diagnosticExcerpt": "'lanterns_on_pier' is declared but never defined",
+      "exit": null
+    },
+    {
+      "compiler": "0.5.5",
+      "scope": "block",
+      "supply": "archive",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.5",
+      "scope": "block",
+      "supply": "direct",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.5",
+      "scope": "block",
+      "supply": "missing",
+      "compile": 0,
+      "link": 1,
+      "diagnosticExcerpt": "'lanterns_on_pier' is declared but never defined",
+      "exit": null
+    },
+    {
+      "compiler": "0.5.5",
+      "scope": "file",
+      "supply": "archive",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.5",
+      "scope": "file",
+      "supply": "direct",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "0.5.5",
+      "scope": "file",
+      "supply": "missing",
+      "compile": 0,
+      "link": 1,
+      "diagnosticExcerpt": "'lanterns_on_pier' is declared but never defined",
+      "exit": null
+    },
+    {
+      "compiler": "gcc",
+      "scope": "block",
+      "supply": "archive",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "gcc",
+      "scope": "block",
+      "supply": "direct",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "gcc",
+      "scope": "block",
+      "supply": "missing",
+      "compile": 0,
+      "link": 1,
+      "diagnosticExcerpt": "undefined reference to `lanterns_on_pier'",
+      "exit": null
+    },
+    {
+      "compiler": "gcc",
+      "scope": "file",
+      "supply": "archive",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "gcc",
+      "scope": "file",
+      "supply": "direct",
+      "compile": 0,
+      "link": 0,
+      "diagnosticExcerpt": null,
+      "exit": 17
+    },
+    {
+      "compiler": "gcc",
+      "scope": "file",
+      "supply": "missing",
+      "compile": 0,
+      "link": 1,
+      "diagnosticExcerpt": "undefined reference to `lanterns_on_pier'",
+      "exit": null
+    }
+  ]
+}

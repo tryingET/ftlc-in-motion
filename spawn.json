@@ -1,0 +1,215 @@
+{
+  "schema": "motion.spawn.v1",
+  "issue": 605,
+  "target": "x86_64-linux",
+  "kernel": "7.3.11-arch1-2",
+  "hostLibc": "glibc 2.44",
+  "source": "// Launch only via probe_spawn.py, which owns all three standard streams.\n#include <errno.h>\n#include <fcntl.h>\n#include <spawn.h>\n#include <sys/wait.h>\n#include <unistd.h>\n\nstatic int token(int fd, char expected) {\n  char got = 0;\n  return read(fd, &got, 1) == 1 && got == expected;\n}\n\nstatic int closed(int fd) { return fcntl(fd, F_GETFD) == -1 && errno == EBADF; }\n\nstatic int child(int first, int cutoff) {\n  // Duplicate 7 onto stdin before closing, or onto 11 after closing.\n  if (!token(0, first ? 'T' : 'I') || (!first && !token(11, 'T')))\n    return 21;\n  if (CONTROL || !first) {\n    if (!token(7, 'T'))\n      return 22;\n  } else if (!closed(7))\n    return 23;\n  if (CONTROL) {\n    if (!token(cutoff, 'M') || !token(13, 'M'))\n      return 24;\n  } else if (!closed(cutoff) || !closed(13))\n    return 25;\n  if (write(1, \"O\", 1) != 1 || write(2, \"E\", 1) != 1)\n    return 26;\n  return 0;\n}\n\nint main(int argc, char **argv) {\n  if (argc != 2 && argc != 3)\n    return 1;\n  int first = argv[1][0] == 'd'; // dup first vs close first\n  int cutoff = first ? 3 : 8;\n  if (argc == 3)\n    return child(first, cutoff);\n\n  // No other inherited descriptors. 7 carries traffic, cutoff and 13 are inert markers.\n  int marker[2], traffic[2];\n  if (pipe(marker) || pipe(traffic) || marker[0] != 3 || marker[1] != 4 || traffic[0] != 5 ||\n      traffic[1] != 6)\n    return 2;\n  if (write(4, \"MMMM\", 4) != 4 || write(6, \"TTT\", 3) != 3 || close(4) || close(6))\n    return 3;\n  if (dup2(5, 7) != 7 || close(5) || dup2(3, 13) != 13 ||\n      (!first && (dup2(3, cutoff) != cutoff || close(3))))\n    return 4;\n\n  posix_spawn_file_actions_t actions;\n  if (posix_spawn_file_actions_init(&actions))\n    return 5;\n  if (first && posix_spawn_file_actions_adddup2(&actions, 7, 0))\n    return 6;\n#if !CONTROL\n  if (posix_spawn_file_actions_addclosefrom_np(&actions, cutoff))\n    return 7;\n#endif\n  if (!first && posix_spawn_file_actions_adddup2(&actions, 7, 11))\n    return 8;\n  pid_t pid;\n  char *args[] = {\"./probe\", argv[1], \"child\", NULL};\n  char *env[] = {NULL};\n  if (posix_spawn(&pid, args[0], &actions, NULL, args, env))\n    return 9;\n  int status;\n  if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status) ||\n      posix_spawn_file_actions_destroy(&actions))\n    return 10;\n  if (WEXITSTATUS(status))\n    return WEXITSTATUS(status);\n  if (!token(0, 'I') || !token(7, 'T') || !token(cutoff, 'M') || !token(13, 'M'))\n    return 11;\n  if (write(1, \"P\", 1) != 1 || write(2, \"P\", 1) != 1)\n    return 12;\n  return 0;\n}\n",
+  "sha256": "b1bfeca01241cc0b0b400b9bb16617a08a3510472d002f6a24362b44fc12718e",
+  "flags": [
+    "-D_GNU_SOURCE",
+    "-std=c11",
+    "-O0"
+  ],
+  "controlFlag": "-DCONTROL=1",
+  "actionFlag": "-DCONTROL=0",
+  "stdin": "II",
+  "stdoutExpected": "OP",
+  "stderrExpected": "EP",
+  "drivers": {
+    "0.5.1": {
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec"
+    },
+    "0.5.5": {
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    },
+    "gcc": {
+      "banner": "gcc (GCC) 16.2.1 20260810",
+      "sha256": "8aac907d6fbf40394b424b5fa4a2ad1aa291dac7d3a0315c5b415c1f5ace1287"
+    }
+  },
+  "runs": [
+    {
+      "compiler": "0.5.1",
+      "control": true,
+      "order": "dup-first",
+      "cutoff": null,
+      "markerFds": [
+        3,
+        13
+      ],
+      "exit": 0,
+      "markers": "inherited",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "0.5.1",
+      "control": true,
+      "order": "close-first",
+      "cutoff": null,
+      "markerFds": [
+        8,
+        13
+      ],
+      "exit": 0,
+      "markers": "inherited",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "0.5.1",
+      "control": false,
+      "order": "dup-first",
+      "cutoff": 3,
+      "markerFds": [
+        3,
+        13
+      ],
+      "buildError": "use of undeclared identifier 'posix_spawn_file_actions_addclosefrom_np'",
+      "exit": null
+    },
+    {
+      "compiler": "0.5.1",
+      "control": false,
+      "order": "close-first",
+      "cutoff": 8,
+      "markerFds": [
+        8,
+        13
+      ],
+      "buildError": "use of undeclared identifier 'posix_spawn_file_actions_addclosefrom_np'",
+      "exit": null
+    },
+    {
+      "compiler": "0.5.5",
+      "control": true,
+      "order": "dup-first",
+      "cutoff": null,
+      "markerFds": [
+        3,
+        13
+      ],
+      "exit": 0,
+      "markers": "inherited",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "0.5.5",
+      "control": true,
+      "order": "close-first",
+      "cutoff": null,
+      "markerFds": [
+        8,
+        13
+      ],
+      "exit": 0,
+      "markers": "inherited",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "0.5.5",
+      "control": false,
+      "order": "dup-first",
+      "cutoff": 3,
+      "markerFds": [
+        3,
+        13
+      ],
+      "exit": 0,
+      "markers": "closed",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "0.5.5",
+      "control": false,
+      "order": "close-first",
+      "cutoff": 8,
+      "markerFds": [
+        8,
+        13
+      ],
+      "exit": 0,
+      "markers": "closed",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "gcc",
+      "control": true,
+      "order": "dup-first",
+      "cutoff": null,
+      "markerFds": [
+        3,
+        13
+      ],
+      "exit": 0,
+      "markers": "inherited",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "gcc",
+      "control": true,
+      "order": "close-first",
+      "cutoff": null,
+      "markerFds": [
+        8,
+        13
+      ],
+      "exit": 0,
+      "markers": "inherited",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "gcc",
+      "control": false,
+      "order": "dup-first",
+      "cutoff": 3,
+      "markerFds": [
+        3,
+        13
+      ],
+      "exit": 0,
+      "markers": "closed",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    },
+    {
+      "compiler": "gcc",
+      "control": false,
+      "order": "close-first",
+      "cutoff": 8,
+      "markerFds": [
+        8,
+        13
+      ],
+      "exit": 0,
+      "markers": "closed",
+      "traffic": "received",
+      "stdio": "verified",
+      "parent": "preserved"
+    }
+  ]
+}

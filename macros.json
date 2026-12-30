@@ -1,0 +1,256 @@
+{
+  "schema": "motion.macros.v1",
+  "issue": 697,
+  "target": "x86_64-linux",
+  "bannerArgs": [
+    "--version"
+  ],
+  "dumpInput": "\n",
+  "selectedNames": [
+    "__FTLC__",
+    "__GNUC__",
+    "__VERSION__",
+    "__FTLC_MAJOR__",
+    "__FTLC_MINOR__",
+    "__FTLC_PATCHLEVEL__"
+  ],
+  "source": "#include <stddef.h>\n#if defined(__FTLC_MAJOR__) && defined(__FTLC_MINOR__) && defined(__FTLC_PATCHLEVEL__)\nsize_t components[] = {__FTLC_MAJOR__, __FTLC_MINOR__, __FTLC_PATCHLEVEL__};\n#else\nsize_t unknown;\n#endif\nconst char *name = __VERSION__;\n",
+  "runs": [
+    {
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec",
+      "languages": [
+        {
+          "language": "c",
+          "dump": [
+            "-dM",
+            "-E",
+            "-x",
+            "c",
+            "-"
+          ],
+          "selectedDefinitions": {
+            "__FTLC__": "1",
+            "__GNUC__": "16",
+            "__VERSION__": "\"ftlc\""
+          },
+          "cases": [
+            {
+              "preprocess": [
+                "-E",
+                "-P",
+                "-x",
+                "c",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t unknown;\nconst char *name = \"ftlc\";\n",
+              "syntax": [
+                "-fsyntax-only",
+                "-x",
+                "c",
+                "-"
+              ],
+              "syntaxExit": 0
+            },
+            {
+              "preprocess": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-E",
+                "-P",
+                "-x",
+                "c",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t unknown;\nconst char *name = \"ftlc\";\n",
+              "syntax": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-fsyntax-only",
+                "-x",
+                "c",
+                "-"
+              ],
+              "syntaxExit": 0
+            }
+          ]
+        },
+        {
+          "language": "c++",
+          "dump": [
+            "-dM",
+            "-E",
+            "-x",
+            "c++",
+            "-"
+          ],
+          "selectedDefinitions": {
+            "__FTLC__": "1",
+            "__GNUC__": "16",
+            "__VERSION__": "\"ftlc\""
+          },
+          "cases": [
+            {
+              "preprocess": [
+                "-E",
+                "-P",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t unknown;\nconst char *name = \"ftlc\";\n",
+              "syntax": [
+                "-fsyntax-only",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "syntaxExit": 0
+            },
+            {
+              "preprocess": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-E",
+                "-P",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t unknown;\nconst char *name = \"ftlc\";\n",
+              "syntax": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-fsyntax-only",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "syntaxExit": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7",
+      "languages": [
+        {
+          "language": "c",
+          "dump": [
+            "-dM",
+            "-E",
+            "-x",
+            "c",
+            "-"
+          ],
+          "selectedDefinitions": {
+            "__FTLC_MAJOR__": "0",
+            "__FTLC_MINOR__": "5",
+            "__FTLC_PATCHLEVEL__": "5",
+            "__FTLC__": "1",
+            "__GNUC__": "16",
+            "__VERSION__": "\"ftlc 0.5.5\""
+          },
+          "cases": [
+            {
+              "preprocess": [
+                "-E",
+                "-P",
+                "-x",
+                "c",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t components[] = {0, 5, 5};\nconst char *name = \"ftlc 0.5.5\";\n",
+              "syntax": [
+                "-fsyntax-only",
+                "-x",
+                "c",
+                "-"
+              ],
+              "syntaxExit": 0
+            },
+            {
+              "preprocess": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-E",
+                "-P",
+                "-x",
+                "c",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t unknown;\nconst char *name = \"ftlc 0.5.5\";\n",
+              "syntax": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-fsyntax-only",
+                "-x",
+                "c",
+                "-"
+              ],
+              "syntaxExit": 0
+            }
+          ]
+        },
+        {
+          "language": "c++",
+          "dump": [
+            "-dM",
+            "-E",
+            "-x",
+            "c++",
+            "-"
+          ],
+          "selectedDefinitions": {
+            "__FTLC_MAJOR__": "0",
+            "__FTLC_MINOR__": "5",
+            "__FTLC_PATCHLEVEL__": "5",
+            "__FTLC__": "1",
+            "__GNUC__": "16",
+            "__VERSION__": "\"ftlc 0.5.5\""
+          },
+          "cases": [
+            {
+              "preprocess": [
+                "-E",
+                "-P",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t components[] = {0, 5, 5};\nconst char *name = \"ftlc 0.5.5\";\n",
+              "syntax": [
+                "-fsyntax-only",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "syntaxExit": 0
+            },
+            {
+              "preprocess": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-E",
+                "-P",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "output": "#include <stddef.h>\nsize_t unknown;\nconst char *name = \"ftlc 0.5.5\";\n",
+              "syntax": [
+                "-U__FTLC_PATCHLEVEL__",
+                "-fsyntax-only",
+                "-x",
+                "c++",
+                "-"
+              ],
+              "syntaxExit": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

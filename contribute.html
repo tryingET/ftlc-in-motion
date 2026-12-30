@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fbf6ea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Give the next reader a test | FTLC in Motion 001</title>
+<meta name="description" content="Independent field journal, Edition 001. Watch one C++ bug, try the programs and meet the people behind FTLC 0.5.2–0.5.5.">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="type.css"><link rel="stylesheet" href="report.css">
+<script defer src="report.js"></script>
+</head><body id="top"><a class="skip" href="#content">Skip to content</a>
+<header class="wrap"><div class="mast"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><nav aria-label="Journal"><a href="index.html">Film</a><a href="index.html#releases">Releases</a><a href="lab.html">Playground</a><a href="observatory.html">People</a><a href="contribute.html" class="current" aria-current="page">Contribute</a><a href="sources.html">Sources</a></nav></div>
+<div class="running"><span class="date">Edition 001 &nbsp; / &nbsp; 29 Dec 2026</span><span>0.5.1 → 0.5.5</span><span>An independent field journal</span></div></header>
+<main id="content"><div class="workshop wrap">
+  <div class="lead duo">
+    <div>
+      <p class="kicker">Contribute / Field notes</p>
+      <h1>Give the next reader a test.</h1>
+      <p class="intro">What did you expect, and what did you see instead? Give someone the smallest example that shows the difference, your compiler version, target and exact command.</p>
+      <p class="quiet">These are informal suggestions from reading reports. They’re neither official rules nor a proven formula for getting a fix.</p>
+    </div>
+    <aside aria-labelledby="report-notes">
+      <h2 id="report-notes" class="kicker">Four moves worth borrowing</h2>
+      <dl>
+        <dt><a href="https://github.com/rysana-os/ftlc/issues/220">#220</a></dt>
+        <dd><strong>Remove one thing.</strong> rosenk’s archive case should return 5 with the definition and fail to link without it. A quiet 0 is wrong either way.</dd>
+        <dt><a href="https://github.com/rysana-os/ftlc/issues/455">#455</a></dt>
+        <dd><strong>Test both sides.</strong> For an interface like tryingET’s <code>openat2</code> case, check field offsets, a call that must work and one that must be refused.</dd>
+        <dt><a href="https://github.com/rysana-os/ftlc/issues/867#issuecomment-8166839427">#867</a></dt>
+        <dd><strong>Show the scale.</strong> In a retest, tomholz used three input sizes and two runs per version. Give timings with units so readers can see the trend. <a href="lab.html#friends">Try our smaller example.</a></dd>
+        <dt><a href="https://github.com/rysana-os/ftlc/issues/706#issuecomment-8160100703">#706</a></dt>
+        <dd><strong>Retest the original.</strong> pakompom linked a proposed patch. After a fix reply, the same account posted a retest credited to GPT-6.3 Astra for reproduction and writing. The maintainer reopened it. Keep new evidence in the same thread.</dd>
+      </dl>
+    </aside>
+  </div>
+  <noscript><p>Use the notes above to write in your own editor. The offline draft tool needs JavaScript.</p></noscript>
+  <section id="report-lab" hidden aria-labelledby="report-heading">
+    <div class="report-bar">
+      <h2 id="report-heading">Draft an issue</h2>
+      <button type="button" id="report-example">Try the #246 example</button>
+    </div>
+    <p class="quiet">This page doesn’t send or save your text. Copy or download it before leaving. Remove secrets and private paths. Search existing reports before opening a new one.</p>
+    <p id="report-sample" hidden><strong>Practice copy.</strong> Our <a href="runs.json">recorded test</a> of <a href="https://github.com/rysana-os/ftlc/issues/246">vittorioromeo’s #246</a> (reduced, tested and written with OpenAI Codex) already passes on 0.5.5. Don’t file it again. Your own draft is set aside while you experiment.</p>
+    <div class="duo report-spread">
+      <div class="report-fields" spellcheck="false">
+        <a class="textlink" href="#report-output">Jump to Markdown</a>
+        <label for="report-kind">What happened?</label>
+        <select id="report-kind" aria-describedby="report-tip" autocomplete="off">
+          <option value="result">Wrong result</option>
+          <option value="build">Build failure</option>
+          <option value="interface">Interface mismatch</option>
+          <option value="timing">Slowdown</option>
+        </select>
+        <p id="report-tip" role="status" class="quiet"></p>
+        <label for="report-title">Title</label>
+        <small id="title-note">Name the symptom and the condition that triggers it.</small>
+        <input id="report-title" maxlength="180" autocomplete="off" aria-describedby="title-note">
+        <label for="report-system">Environment</label>
+        <small id="system-note">FTLC version, OS, target architecture and relevant settings.</small>
+        <textarea id="report-system" rows="2" autocomplete="off" aria-describedby="system-note"></textarea>
+        <label for="report-source">Smallest example</label>
+        <small id="source-note">Include file names and any inputs a reader needs.</small>
+        <textarea id="report-source" rows="7" autocomplete="off" aria-describedby="source-note"></textarea>
+        <label for="report-steps">Steps to reproduce</label>
+        <small id="steps-note">Start in an empty directory. Include commands and flags.</small>
+        <textarea id="report-steps" rows="3" autocomplete="off" aria-describedby="steps-note"></textarea>
+        <label for="report-expected">Expected result and why</label>
+        <textarea id="report-expected" rows="3" autocomplete="off"></textarea>
+        <label for="report-actual">Observed result</label>
+        <small id="actual-note">Include the exact value, diagnostic or timings.</small>
+        <textarea id="report-actual" rows="3" autocomplete="off" aria-describedby="actual-note"></textarea>
+        <label for="report-control">Comparison</label>
+        <small id="control-note"></small>
+        <textarea id="report-control" rows="3" autocomplete="off" aria-describedby="control-note"></textarea>
+      </div>
+      <section class="report-proof">
+        <h3 id="report-output" tabindex="-1">Markdown draft</h3>
+        <p id="report-empty" class="quiet">Type in any field or try the example. Empty sections stay out of the draft.</p>
+        <pre role="region" id="report-preview" tabindex="0" aria-labelledby="report-output"></pre>
+        <div class="report-actions">
+          <button type="button" class="button" id="report-copy" disabled>Copy Markdown</button>
+          <button type="button" id="report-save" disabled>Download .md</button>
+        </div>
+        <p class="quiet" id="report-status" role="status"></p>
+        <h4>What’s on the page?</h4>
+        <p class="quiet">Checks for text, not correctness. Pick a field to revise it.</p>
+        <ul id="report-checks"></ul>
+      </section>
+    </div>
+  </section>
+  <p class="report-end">Want another example? <a href="observatory.html">Explore the reports</a> or <a href="sources.html">check our sources</a>.</p>
+</div>
+</main>
+<footer class="sitefoot wrap"><div class="endlinks"><a class="brand" href="index.html"><img src="mark.svg" width="64" height="64" alt=""><span>FTLC <b>in Motion</b></span></a><a href="#top">Back to top ↑</a></div>
+<p>An independent journal by tryingET with AI assistance. Not an official publication of Rysana or FTLC. This edition is a snapshot, not a live feed.</p>
+<div class="row"><a href="sources.html#credits">Credits &amp; corrections</a><a href="sources.html#download">Evidence files</a><a href="https://github.com/rysana-os/ftlc">FTLC upstream ↗</a></div></footer>
+</body></html>

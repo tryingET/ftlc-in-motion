@@ -1,0 +1,45 @@
+/* Source notes occupy the margin; the evidence stays in a reading column. */
+.notebook{max-width:69rem}
+.notebook .lead nav{margin-top:1.75rem;row-gap:.3rem;column-gap:1.4rem}
+.notebook nav a,.files a{font-weight:630;text-decoration-color:var(--accent);padding-block:.35rem}
+.notebook section{display:grid;grid-template-columns: minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6.6vw,6rem)}
+.notebook section>*{min-width:0;overflow-wrap:anywhere}
+.notebook section>header p:not(.kicker){max-width:33ch;color:var(--muted)}
+.notebook h2{font-size:clamp(2rem,3.8vw,3.45rem)}
+.notebook h3{font-size:clamp(1.43rem,2.4vw,2rem)}
+.notebook p+h3{margin-top:1.25em}
+.notebook section>div>p:first-child,.notebook .hashes dt:first-child{margin-top:0}
+.notebook .files{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,2.35fr)}
+.notebook .files dt,.notebook .files dd{border-bottom:1px solid var(--line);padding:.6rem 0}
+.notebook .files dt{padding-top:1rem;font-weight:690}
+.notebook .files dd{display:flex;flex-wrap:wrap;column-gap:1rem}
+.notebook pre{padding:1rem 1.25rem;font-size:.86rem;background:var(--ink);color:var(--mint);white-space:pre-wrap}
+.notebook details[open] summary{margin-bottom:.4rem}
+.notebook .hashes{font-size:.87rem;line-height:1.45}
+.notebook .hashes dt{font-weight:700;margin-top:.7rem}
+.notebook .hashes dd{color:var(--muted)}
+.notebook .tally{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:1.35rem 0;text-align:center}
+.notebook .tally div+div{border-left:1px solid #547783}
+.notebook .tally dt{font:650 .83rem/1.5 var(--mono);color:var(--mint)}
+.notebook .tally dd{font:700 clamp(1.7rem,3vw,2.45rem)/1.2 var(--serif);margin-top:.18rem}
+.notebook .spoken{border-left:.21rem solid var(--accent);padding-left:clamp(1rem,3.4vw,2.8rem);margin-top:2rem}
+.notebook .spoken p{font-size:1.12rem;margin:.75rem 0;max-width:45ch}
+.notebook aside{padding:clamp(1rem,2.8vw,1.9rem);background:var(--mint);margin-top:2rem}
+@media(max-width:850px){
+ .notebook section{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+ .notebook section>header p:not(.kicker){max-width:none}
+ .notebook section>header details{margin-bottom:.45rem}
+}
+@media(max-width:590px){
+ .notebook .files{grid-template-columns:minmax(0,1fr)}
+ .notebook .files dt{border:0;padding:1rem 0 .1rem}
+ .notebook .files dd{padding:0 0 .6rem}
+ .notebook .files dt:first-child{padding-top:0}
+ .notebook .lead nav{column-gap:1rem}
+ .notebook .tally dt{font-size:.74rem}
+}
+@media print{
+ .notebook section{display:block}
+ .notebook .tally,.notebook pre,.notebook .tally dt{color:black;background:white}
+ .notebook details:not([open])>*{display:block}
+}

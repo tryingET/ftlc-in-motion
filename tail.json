@@ -1,0 +1,466 @@
+{
+  "schema": "motion.tail.v1",
+  "issue": 408,
+  "target": "x86_64-linux",
+  "standard": "c11",
+  "source": "// x86-64 Linux, C11. One crossing per turn. Both harbours have the same signature.\ntypedef unsigned long Word;\n#if ARITY == 7\n#define WIND , Word wind\n#define PASS , wind\n#define INITIAL , 1UL\n#elif ARITY == 6\n#define WIND\n#define PASS\n#define INITIAL\nstatic const Word wind = 1;\n#else\n#error Choose ARITY=6 or ARITY=7\n#endif\n#if MARKED\n#define TAIL __attribute__((musttail))\n#else\n#define TAIL\n#endif\n\n__attribute__((noinline)) Word dusk(Word n, Word miles, Word a, Word b, Word c, Word d WIND);\n\n__attribute__((noinline)) Word dawn(Word n, Word miles, Word a, Word b, Word c, Word d WIND) {\n  if (!n)\n    return miles;\n  TAIL return dusk(n - 1, miles + a + wind, b, c, d, a PASS);\n}\n\n__attribute__((noinline)) Word dusk(Word n, Word miles, Word a, Word b, Word c, Word d WIND) {\n  if (!n)\n    return miles;\n  TAIL return dawn(n - 1, miles + a + wind + 1, b, c, d, a PASS);\n}\n\n// Linux prctl options GET_DUMPABLE=3 and SET_DUMPABLE=4. Also set RLIMIT_CORE externally.\nextern int prctl(int, ...);\nint main(int argc, char **argv) {\n  (void)argv;\n  if (prctl(4, 0UL, 0UL, 0UL, 0UL) || prctl(3, 0UL, 0UL, 0UL, 0UL))\n    return 2;\n  Word turns = argc > 1 ? 10 : 1000000;\n  Word miles = dawn(turns, 0, 1, 2, 3, 4 INITIAL);\n  // Four turns add (1+2+3+4) + four units of wind + two dusk bonuses = 16.\n  return miles != (turns == 10 ? 38UL : 4000000UL);\n}\n",
+  "sha256": "76149a45a01615764f3c4d73488c9a3496d0fbc92adb355bca92e223f152b801",
+  "compilers": [
+    {
+      "name": "FTLC",
+      "version": "0.5.1",
+      "commit": "a183aae56aafffb2159cfdf58a87d0d84b0f9e51",
+      "banner": "ftlc 0.5.1 (x64-linux)",
+      "sha256": "13efc47f86116ba380c9990bad8af4bde88172cb98058be9ff5fe60965a821ec"
+    },
+    {
+      "name": "FTLC",
+      "version": "0.5.5",
+      "commit": "04df8fc49ed89a7cdd3d308a9ba25953f9fbec10",
+      "banner": "ftlc 0.5.5 (x64-linux)",
+      "sha256": "2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7"
+    }
+  ],
+  "commands": {
+    "build": "ftlc <args> tail.c -o probe",
+    "assembly": "ftlc <args> -S tail.c -o -",
+    "strict": "ftlc <args> -Werror=musttail tail.c -o strict",
+    "short": "prlimit --stack=1048576:1048576 --core=0:0 -- ./probe short",
+    "million": "prlimit --stack=1048576:1048576 --core=0:0 -- ./probe"
+  },
+  "stackBytes": 1048576,
+  "shortTurns": 10,
+  "longTurns": 1000000,
+  "transfer": "Both dawn to dusk and dusk to dawn, from paired -S output, not disassembly.",
+  "caveat": "SIGSEGV is consistent with exhausting the limited stack; no fault address sampled.",
+  "runs": [
+    {
+      "compiler": "0.5.1",
+      "flags": "-O0",
+      "arity": 6,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=1"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O0",
+      "arity": 6,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=0"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O0",
+      "arity": 7,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=1"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O0",
+      "arity": 7,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=0"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O3",
+      "arity": 6,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=1"
+      ],
+      "transfer": "jmp",
+      "assembly": {
+        "dawn": "jmp\tdusk",
+        "dusk": "jmp\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "exit 0",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O3",
+      "arity": 6,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=0"
+      ],
+      "transfer": "jmp",
+      "assembly": {
+        "dawn": "jmp\tdusk",
+        "dusk": "jmp\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "exit 0",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O3",
+      "arity": 7,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=1"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.1",
+      "flags": "-O3",
+      "arity": 7,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=0"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": [
+        "ftlc: warning: unknown warning option '-Werror=musttail'"
+      ]
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O0",
+      "arity": 6,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=1"
+      ],
+      "transfer": "jmp",
+      "assembly": {
+        "dawn": "jmp\tdusk",
+        "dusk": "jmp\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "exit 0",
+      "strictExit": 0,
+      "strictDiagnostics": []
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O0",
+      "arity": 6,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=0"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": []
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O0",
+      "arity": 7,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=1"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 2,
+      "diagnostics": [
+        "tail.c:26:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]",
+        "tail.c:32:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]"
+      ],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 1,
+      "strictDiagnostics": [
+        "tail.c:26:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]",
+        "tail.c:32:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]"
+      ]
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O0",
+      "arity": 7,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=0"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": []
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O3",
+      "arity": 6,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=1"
+      ],
+      "transfer": "jmp",
+      "assembly": {
+        "dawn": "jmp\tdusk",
+        "dusk": "jmp\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "exit 0",
+      "strictExit": 0,
+      "strictDiagnostics": []
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O3",
+      "arity": 6,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=6",
+        "-DMARKED=0"
+      ],
+      "transfer": "jmp",
+      "assembly": {
+        "dawn": "jmp\tdusk",
+        "dusk": "jmp\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "exit 0",
+      "strictExit": 0,
+      "strictDiagnostics": []
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O3",
+      "arity": 7,
+      "marked": true,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=1"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 2,
+      "diagnostics": [
+        "tail.c:26:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]",
+        "tail.c:32:19: warning: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Wmusttail]"
+      ],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 1,
+      "strictDiagnostics": [
+        "tail.c:26:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]",
+        "tail.c:32:19: error: FTLC does not make this 'musttail' call a tail call: some of its arguments are passed on the stack [-Werror=musttail]"
+      ]
+    },
+    {
+      "compiler": "0.5.5",
+      "flags": "-O3",
+      "arity": 7,
+      "marked": false,
+      "args": [
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-DARITY=7",
+        "-DMARKED=0"
+      ],
+      "transfer": "call",
+      "assembly": {
+        "dawn": "call\tdusk",
+        "dusk": "call\tdawn"
+      },
+      "warnings": 0,
+      "diagnostics": [],
+      "short": "exit 0",
+      "million": "SIGSEGV",
+      "strictExit": 0,
+      "strictDiagnostics": []
+    }
+  ]
+}
