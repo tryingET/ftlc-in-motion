@@ -81,7 +81,12 @@ def check_card(root, path, item, editions, originals, sources):
     _, number, _, filename = path.split('/')
     kind = item['kind']
     need(kind in FIELDS, 'unknown contribution kind')
-    keys(item, COMMON + FIELDS[kind])
+    extra = ''
+    if 'desk' in item and kind != 'correction' and number != '001':
+        need(item['desk'] in ('community', 'release', 'asking'), 'unknown editorial desk')
+        extra = ' desk'
+    keys(item, COMMON + FIELDS[kind] + extra)
+
     need(item['edition'] == number and slug(item['id']) + '.json' == filename, 'wrong card path')
     byline(item)
     need(editions[number]['written'] <= item['written'], 'card predates edition')

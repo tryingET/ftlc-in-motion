@@ -2,7 +2,7 @@
 
 An independent field journal about the FTLC compiler. A release note says something changed. What can we actually observe?
 
-**[Read Edition 001: The third light](https://tryinget.github.io/ftlc-in-motion/)** · [All editions](https://tryinget.github.io/ftlc-in-motion/archive/) · [Experiments](https://tryinget.github.io/ftlc-in-motion/experiments/) · [People](https://tryinget.github.io/ftlc-in-motion/people/) · [Corrections to 001](https://tryinget.github.io/ftlc-in-motion/editions/001/#corrections)
+**[Open the journal, newest edition first](https://tryinget.github.io/ftlc-in-motion/archive/)** | [Original 001: The third light](https://tryinget.github.io/ftlc-in-motion/) | [Experiments](https://tryinget.github.io/ftlc-in-motion/experiments/) | [People](https://tryinget.github.io/ftlc-in-motion/people/) | [Corrections to 001](https://tryinget.github.io/ftlc-in-motion/editions/001/#corrections)
 
 ## Write for the journal
 

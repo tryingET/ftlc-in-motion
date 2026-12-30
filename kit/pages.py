@@ -4,7 +4,9 @@ from collections import defaultdict
 from html import escape as h
 
 from .common import REPO, encode, sha
-from .display import amendments, card_notice, dispatch, first_edition, later_edition, link, page, report
+from . import doors, front, magazine
+from .display import amendments, card_notice, link, report
+from .press import page
 from .frozen import ORIGINAL
 
 TITLES = {220: 'An archive that reads zero', 605: 'Which files does a child inherit?',
@@ -19,25 +21,6 @@ def url(number):
 
 def jump(card):
     return link('../'+url(card['edition'])+'#card-'+card['id'], card['edition']+' / '+card['title'])
-
-
-def archive(site):
-    parts = []
-    for number, item in reversed(site.editions.items()):
-        tags = ([r['tag'] for r in item['releases']] if number == '001'
-                else [r['tag'] for r in item['delta']['releases']])
-        span = tags[0] if len(tags) == 1 else f'{tags[0]} → {tags[-1]}'
-        count = sum(card['kind'] == 'correction' for card in item['cards'])
-        path = '../' + url(number)
-        parts.append(f'''<article class="entry"><div class="serial">{number}</div>
-<div><div class="tag">FTLC {span}</div><h2>{link(path, item['title'])}</h2>
-<p>By {h(item['author'])} / {item['written'][:10]} / {h(item['assistance'])}</p>
-<p class="refs">{link(path+'#corrections', 'Corrections: '+str(count))} / {link(path+'#contributions', 'Contributions: '+str(len(item['cards'])-count))}</p></div></article>''')
-    return '\n'.join(parts) + '''
-<div class="feature"><div><div class="tag">Next dispatch</div><h2>Pick up a thread</h2>
-<p>Will seven arguments fit on the next compiler? Can you still reproduce the warning? Bring a small test or a careful correction.</p>
-<a class="go" href="../join/">Write for the journal →</a></div>
-<div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div></div>'''
 
 
 def histories(site):
@@ -67,7 +50,23 @@ def histories(site):
     spellings = {login.casefold(): login for login in people}
     extra = []
     for item in site.editions.values():
+        if doors.active(item):
+            reports = {r['number']: r for r in item['snapshot']['issues']}
+            old = {r['number']: r for r in first['snapshot']['issues']}
+            for n, (slug, title, lead) in doors.THREADS.items():
+                path = '../editions/002/'
+                source = next(c for c in item['cards'] if c['id'] == slug)
+                notice = card_notice(item, source, path)
+                state = old[n]['state'].lower()+' → '+reports[n]['state'].lower()
+                trail = f'''<div><div class="tag">001 → 002 / {state}</div>{notice}<p>{h(lead)}</p>
+<p>{link('../issues.tsv', '001 issue list')} / {link(path+'#report-'+str(n), '002 ledger')} /
+{link(path+'#journey-'+str(n), title)}</p></div>'''
+                labs[n].append(trail)
+                name = reports[n]['login']
+                if name in people and old[n]['login'] == name:
+                    people[name].append('<div>'+notice+'<p>'+link(path+'#journey-'+str(n), f'002 / #{n}: '+title)+'</p></div>')
         for card in item['cards']:
+
             notice = card_notice(item, card, '../'+url(item['number']))
             if card['kind'] == 'profile':
                 login = spellings.setdefault(card['login'].casefold(), card['login'])
@@ -98,7 +97,7 @@ def profiles(people):
 <a href="../observatory.html#board">How the original selection worked</a>.</p>
 <div class="filter" hidden><label>Find a person or topic <input type="search"></label><output aria-live="polite"></output></div><div class="grid profiles">''']
     for login in sorted(people, key=str.casefold):
-        output.append(f'<article><h2>{h(login)}</h2>{"".join(people[login])}</article>')
+        output.append(f'<article id="p-{h(login)}"><h2>{h(login)}</h2>{"".join(people[login])}</article>')
     return '\n'.join(output) + '</div>'
 
 
@@ -136,30 +135,31 @@ def later_reports(site, number):
 def render(root, site, sample=False):
     labs, people, extra = histories(site)
     pages = {
-        'archive': ('The editions', 'A compiler changes. What can we see, test and repeat?', archive(site)),
+        'archive': ('All editions', 'An independent journal of FTLC releases, films and experiments.', front.archive(site)),
         'experiments': ('The long test', 'Follow the same question from one release to the next.', experiments(labs, extra)),
         'people': ('Behind the reports', 'Read the test, meet the reporter, follow the evidence.', profiles(people)),
         'join': ('Write for us', 'Add a single observation or edit the next edition.', join()),
     }
-    files = {path+'/index.html': page(path, *values, sample) for path, values in pages.items()}
+    files = {path+'/index.html': page(path, *values, sample, full=path == 'archive') for path, values in pages.items()}
     entries = []
     for number, item in site.editions.items():
         path = url(number)
         if number == '001':
             deck = 'A missing count and four releases, from 0.5.2 through 0.5.5.'
-            story = first_edition(item)
+            builder = magazine.original
             source = 'edition.json'
         else:
             deck = f"Edition {number} / After FTLC {item['delta']['after']} through {item['snapshot']['releases'][-1]['tag']}"
-            story = later_edition(item)
+            builder = magazine.edition
             source = f'journal/{number}/edition.json'
             files[path+'changes.json'] = encode(item['delta'])
-        contents = '<p class="refs"><a href="#corrections">Corrections</a> / <a href="#contributions">Contributions</a></p>'
+        contents = ''
         revisions = [link('#card-'+c['id'], c['title']) for c in item['cards'] if c['kind'] == 'correction']
         if revisions:
             contents += '<p class="errata"><strong>Corrections in this edition:</strong> ' + ' / '.join(revisions) + '</p>'
-        files[path+'index.html'] = page(path[:-1], item['title'], deck,
-                                       contents + later_reports(site, number) + story + dispatch(root, item), sample)
+        contents += later_reports(site, number)
+        story = builder(root, site, item, contents)
+        files[path+'index.html'] = page(path[:-1], item['title'], deck, story, sample, item=item, full=True)
         entries.append(dict(number=number, previous=item['previous'], title=item['title'], path=path,
                             through=item['snapshot']['releases'][-1]['tag'], source=source,
                             delta=None if number == '001' else path+'changes.json',
