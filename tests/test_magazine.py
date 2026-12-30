@@ -73,6 +73,14 @@ class PublishedReader(unittest.TestCase):
         self.assertIn('id="transcript"', self.second)
         self.assertNotIn('two-doors.mp4', self.first)
 
+    def test_thumb_line_sits_beside_its_outputs(self):
+        story = self.second.split('id="card-a-different-door"')[1].split('</article>')[0]
+        left, right = story.split('</div>\n<div>', 1)
+        self.assertIn('with your thumb.</p><p class="calls"><b>pointer</b> 7<br><b>cursor</b> 7</p>', left)
+        self.assertNotIn('class="calls"', right)
+        self.assertTrue(self.second.index('id="film"') < self.second.index('id="card-a-different-door"'))
+        self.assertIn('The film is now at the top of this page: <a href="#film">watch it ↑</a>', right)
+
     def test_observations_not_cross_products(self):
         for slug, count in [('dispatch', 24), ('packet', 27)]:
             rows = load(ROOT/f'journal/002/cards/{slug}.json')['cases']

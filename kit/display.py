@@ -93,7 +93,8 @@ def contribution(root, item, card, *, after='', title=None, spread=False):
     opening = f'<p class="intro">{h(lead)}</p>' if lead else ''
     words = h(story)
     if item['number'] == '002' and title == 'Two doors for seven' and story.startswith('pointer 7\ncursor 7\n\n'):
-        words = '<span class="calls"><b>pointer</b> 7<br><b>cursor</b> 7</span>'+h(story.split('\n\n',1)[1])
+        opening += '<p class="calls"><b>pointer</b> 7<br><b>cursor</b> 7</p>'
+        words = h(story.split('\n\n',1)[1])
     spread_class = 'duo' if spread else 'copy-block'
 
     return f'''<article class="card" id="card-{card['id']}"><div class="{spread_class}">

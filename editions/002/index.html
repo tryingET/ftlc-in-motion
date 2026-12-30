@@ -36,8 +36,8 @@ Two tests for a release: ask a working program which function ran, and keep a fi
 <nav class="row textlink" aria-label="Desks"><a href="#release-desk">From the release desk</a><a href="#community">From the community</a><a href="#asking">Open questions ↓</a><a href="#journeys">Five follow-ups ↓</a></nav></div></section>
 <section id="release-desk"><header class="wrap desk"><p class="kicker">01 / What changed when we rebuilt?</p><h2>From the release desk</h2></header>
 <div class="wrap"><article class="card" id="card-a-different-door"><div class="duo">
-<div><span class="tag">story</span><h3>Two doors for seven</h3><p class="intro">Cover the first word of each line with your thumb.</p><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-written. Nodecode designed and ran the C++20 comparisons.</p></div>
-<div><p class="prose"><span class="calls"><b>pointer</b> 7<br><b>cursor</b> 7</span>That’s what door(numbers.begin()) printed on 0.5.5 and 0.5.6, in that order. Both builds were quiet. Both read the first element of the same vector. The word under your thumb tells you which function got the job.
+<div><span class="tag">story</span><h3>Two doors for seven</h3><p class="intro">Cover the first word of each line with your thumb.</p><p class="calls"><b>pointer</b> 7<br><b>cursor</b> 7</p><p class="fine">By <strong>tryingET</strong> / 2026-12-30T12:50:38Z / AI-written. Nodecode designed and ran the C++20 comparisons.</p></div>
+<div><p class="prose">That’s what door(numbers.begin()) printed on 0.5.5 and 0.5.6, in that order. Both builds were quiet. Both read the first element of the same vector. The word under your thumb tells you which function got the job.
 
 We started with the maintainers’ instruction to rebuild. What could change even after a clean rebuild? For the vector, we gave two functions the same name. One takes an int pointer. The other is a template that reads through whatever we pass it. In the older release, begin() gave us a pointer. Both doors fit exactly, and the non-template won the tie. In the new release, begin() gave us a class object. The template took it directly. We called that door “cursor”.
 
@@ -47,7 +47,7 @@ Suppose only the pointer door counted deliveries. A test for 7 would pass while 
 
 For the maintainers: was this switch to the generic function one of the effects you wanted? Would you keep this call in the release tests?
 
-Follow parcel 7 in the short film below. The animation shows the recorded results, not a live run. Find the commands in “Which door opened?”</p><p><a href="#film">Watch here ↑</a> / <a href="https://github.com/tryingET/ftlc-in-motion/releases/tag/edition-002-film">Film and credits</a></p></div></div>
+Follow parcel 7 in the short film below. The animation shows the recorded results, not a live run. Find the commands in “Which door opened?”</p><p>The film is now at the top of this page: <a href="#film">watch it ↑</a> / <a href="https://github.com/tryingET/ftlc-in-motion/releases/tag/edition-002-film">Film and credits</a></p></div></div>
 <p class="refs">Sources / <a href="https://github.com/tryingET/ftlc-in-motion/releases/tag/edition-002-film">Two doors for seven (46.5 s) | Film, captions and transcript</a> / <a href="https://github.com/rysana-os/ftlc/blob/825858951bcc5445ef3fbf75196cb153b28b83dc/docs/changes.md#L3-L13">0.5.6 release notes</a> / <a href="../../journal/002/cards/a-different-door.json">Card JSON</a></p></article></div><section id="replay" class="on-dark section"><div class="wrap">
 <p class="kicker">Recorded runs &nbsp; / &nbsp; x86-64 Linux &nbsp; / &nbsp; C++20</p>
 <h2>Send the parcel again.</h2><p>Change only the compiler. Then ask for a pointer with <code>data()</code>. These are recorded runs. Nothing compiles here.</p>

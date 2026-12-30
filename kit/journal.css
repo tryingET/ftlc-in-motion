@@ -15,7 +15,8 @@
 .card .duo>div:nth-child(2){font-size:1.06rem}.card .duo p.prose,.read-in p.prose{margin-top:0}
 .card .duo .fine{max-width:46ch}.card .duo .intro{white-space:pre-line;max-width:41ch}
 .card>.refs{max-width:95ch}.card a,.refs a,.fine a{text-decoration-color:var(--accent)}
-.calls{display:block;color:var(--ink);font:700 1.38rem/1.5 var(--mono);margin-bottom:1.6rem}
+.calls{color:var(--ink);font:700 clamp(1.5rem,2.7vw,2.3rem)/1.45 var(--mono);margin:1.4rem 0 1.7rem}
+@media(min-width:821px){.card .duo>div:first-child{position:sticky;top:2rem;align-self:start}}
 .calls b{display:inline-block;width:7ch;color:var(--accent)}
 @media(min-width:821px){.two-doors h1{font-size:min(6.31vw,5.6rem)}}
 @media(max-width:820px){.two-doors h1 span{display:inline-block}}
