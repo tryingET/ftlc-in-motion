@@ -134,7 +134,7 @@ def edition(root, site, item, contents):
             if themed and slug in ('a-different-door', 'a-quiet-build'):
                 title = card['title'].partition(': ')[2]
                 if slug == 'a-different-door':
-                    after = '<p><a href="#film">Watch here ↑</a> / '+link(doors.FILM, 'Film and credits')+'</p>'
+                    after = '<p>The film is now at the top of this page: <a href="#film">watch it ↑</a> / '+link(doors.FILM, 'Film and credits')+'</p>'
             if themed and slug in ('dispatch', 'packet'):
                 output += [card_notice(item, card), doors.bench(card) if slug == 'dispatch' else doors.packet_bench(card)]
             html = contribution(root, item, card, after=after, title=title, spread=card['kind'] != 'experiment')
