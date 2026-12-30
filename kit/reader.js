@@ -119,6 +119,64 @@ if (wire) {
   inspect();
 }
 
+// The picture holds the times and the ledger holds the names. Nothing is stored twice.
+const yours = get('yours');
+if (yours) {
+  const section = get('reports');
+  const marks = [...section.querySelectorAll('.flow [data-n]')];
+  const facts = new Map(marks.filter(m => m.dataset.from).map(m => [m.dataset.n, m.dataset]));
+  const accounts = new Map();
+  for (const node of document.querySelectorAll('.reporter')) {
+    const name = node.querySelector('.who').textContent;
+    accounts.set(name.toLowerCase(), [...node.querySelectorAll('.ids span')].map(s => s.id.replace('report-', '')));
+    get('names').append(new Option(name, name));
+  }
+  const stamp = text => `${text.slice(5, 16).replace('T', ' ')} UTC`;
+  const age = start => {
+    const minutes = Math.floor((new Date(section.dataset.end) - new Date(start)) / 60000);
+    const [days, hours] = [Math.floor(minutes / 1440), Math.floor(minutes % 1440 / 60)];
+    return days ? `${days} d ${hours} h` : `${hours} h ${minutes % 60} min`;
+  };
+  function tell(before, number) {
+    const link = document.createElement('a');
+    const d = facts.get(number);
+    link.href = `https://github.com/rysana-os/ftlc/issues/${number}`;
+    link.textContent = `#${number}`;
+    const comments = d.comments === '1' ? '1 comment' : `${d.comments === '0' ? 'no' : d.comments} comments`;
+    const end = d.to
+      ? `closed ${stamp(d.to)}, counted under ${d.tag} by ${'reply' in d ? 'the maintainer’s reply' : 'date'}.`
+      : `open for ${age(d.from)} at the capture, ${comments}.`;
+    get('told').replaceChildren(before, link, ` filed ${stamp(d.from)}, ${end}`);
+  }
+  function choose() {
+    const term = get('who').value.trim().toLowerCase().replace(/^#(?=\d+$)/, '');
+    const found = accounts.get(term) || (facts.has(term) ? [term] : []);
+    const mine = new Set(found);
+    section.classList.toggle('chosen', mine.size > 0);
+    for (const mark of marks) mark.classList.toggle('me', mine.has(mark.dataset.n));
+    const waiting = found.filter(n => !facts.get(n).to).sort((a, b) => a - b);
+    if (!term) get('told').textContent = 'Tap or point at a thread or a block, or type a name.';
+    else if (!found.length) get('told').textContent = 'No report under that name yet.';
+    else if (found.length === 1) tell('', found[0]);
+    else if (!waiting.length) get('told').textContent = `${found.length} closed, 0 open.`;
+    else tell(`${found.length - waiting.length} closed, ${waiting.length} open. Longest open: `, waiting[0]);
+  }
+  // A click holds the line, so its link can be reached without crossing other threads.
+  let held = false;
+  for (const picture of section.querySelectorAll('.flow')) {
+    picture.addEventListener('pointerover', event => {
+      if (event.target.dataset.n && !held && !get('who').value) tell('', event.target.dataset.n);
+    });
+    picture.addEventListener('click', event => {
+      held = !!event.target.dataset.n;
+      if (held) tell('', event.target.dataset.n);
+    });
+  }
+  get('who').addEventListener('input', () => { held = false; choose(); });
+  yours.hidden = false;
+  choose();
+}
+
 const filters = get('filters');
 function clearFilters() {
   for (const input of filters.querySelectorAll('select')) input.selectedIndex = 0;

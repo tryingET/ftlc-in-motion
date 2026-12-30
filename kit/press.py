@@ -31,7 +31,7 @@ def mast(depth, section, item):
         if 'delta' in item:
             feature = 'Film' if doors.active(item) else 'Cover'
             nav = f'''<a href="#film" class="current" aria-current="page">{feature}</a><a href="#releases">Releases</a><a href="#replay">Playground</a>
-<a href="#board">People</a><a href="#matrix">Matrix</a><a href="#sources">Sources</a>'''
+<a href="#board">People</a><a href="#reports">Reports</a><a href="#matrix">Matrix</a><a href="#sources">Sources</a>'''
     return f'''<header class="wrap"><div class="mast">{brand}<nav aria-label="Journal">{nav}</nav></div>
 <div class="running">{running}</div></header>'''
 

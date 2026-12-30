@@ -17,6 +17,9 @@ THREADS = {
     984: ('counting-replies', 'The other closure', 'The reporter got a good result on 0.5.5. It would be wrong to credit the next release.'),
 }
 
+# Who closed it is public on GitHub, but not part of a capture. Checked by hand on 30 December 2026.
+CLOSED = link('https://github.com/rysana-os/ftlc/issues/267', '#267') + ' closed after just under 6 minutes, by its own reporter. '
+
 
 def active(item):
     return item['number'] == '002' and item.get('snapshotSHA256') == KEY

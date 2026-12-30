@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from html import escape as h
 
+from . import doors, flow
 from .display import link, report
 from .history import attribution
 from .press import date
@@ -193,7 +194,6 @@ def ledger(item, rows, tags, readings):
     for card in item['cards']:
         if card['issue'] and card['kind'] not in ('profile', 'correction'):
             links.setdefault(card['issue'], 'card-'+card['id'])
-    from . import doors
     if doors.active(item):
         links.update({n: 'journey-'+str(n) for n in doors.THREADS})
     keys = {}
@@ -259,7 +259,7 @@ def census(site, previous, item):
         tags.insert(0, 'Earlier')
     opened = [r for r in rows if r['after'] == 'open']
     carried = [r for r in opened if r['before'] == 'open']
-    return f'''<section class="on-dark section" id="matrix"><div class="wrap" id="tide">
+    return f'''{flow.section(item)}<section class="on-dark section" id="matrix"><div class="wrap" id="tide">
 <div class="duo"><div><p class="kicker">The filing tide / {previous['number']} → {item['number']}</p><h2>{len(opened):,} open.<br>{len(carried):,} carried over.</h2>
 <p>Of the reports open at both readings, {sum(r['comments'] for r in carried):,} had a different number of comments. The two captures can’t tell us every event in between.</p>
 <p>{matrix_nav(readings)} / <a href="#board">Find a reporter ↓</a> <a href="#filters" class="filter-link" hidden>Search by issue ↓</a></p></div>
