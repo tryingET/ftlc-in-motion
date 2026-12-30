@@ -48,7 +48,7 @@ class PublishedReader(unittest.TestCase):
         for html in self.first, self.second:
             for sheet in 'cover', 'type', 'people':
                 self.assertIn(f'href="../../{sheet}.css"', html)
-            for anchor in 'matrix', 'people-matrix', 'ledger', 'windows', 'contributions', 'corrections':
+            for anchor in 'matrix', 'stacks', 'ledger', 'windows', 'contributions', 'corrections':
                 self.assertEqual(html.count(f'id="{anchor}"'), 1)
         for label in 'From the release desk', 'From the community', 'Still asking':
             self.assertEqual(self.second.count(f'<h2>{label}</h2>'), 1)
@@ -110,8 +110,8 @@ class PublishedReader(unittest.TestCase):
             self.assertEqual(html.count('id="report-'), total)
             self.assertEqual(html.count('class="reporter"'), people)
             self.assertEqual(html.count('class="tower"'), tags)
-            matrix = html.split('id="people-matrix"')[1].split('</details>')[0]
-            self.assertEqual(matrix.count('href="#account-'), active)
+            piles = re.findall(r'class="stack" href="#[^"]+" data-filed="\d+" data-open="(\d+)"', html)
+            self.assertEqual((len(piles), sum(n != '0' for n in piles)), (people, active))
             self.assertEqual(sum(map(int, re.findall(r'data-open="(\d+)"', html))), opened)
             self.assertEqual(sum(map(int, re.findall(r'(\d+) open reports"', html))), opened)
         self.assertEqual(self.first.count('<circle '), 570)
@@ -140,10 +140,12 @@ class PublishedReader(unittest.TestCase):
 
     def test_links_follow_numbers_not_people(self):
         for origin, target in [(self.first, '002'), (self.second, '001')]:
-            matches = re.findall(rf'id="report-(\d+)">[^\n]*?href="../{target}/#report-(\d+)"',
-                                 origin.replace('</span>', '</span>\n'))
-            self.assertEqual(len(matches), 1077)
-            self.assertTrue(all(left == right for left, right in matches))
+            other = {str(r['number']) for r in self.site.editions[target]['snapshot']['issues']}
+            for card in re.findall(r'<details class="reporter".*?</details>', origin, re.S):
+                shared = [n for n in re.findall(r'id="report-(\d+)"', card) if n in other]
+                jumps = re.findall(rf'href="../{target}/#report-(\d+)"', card)
+                self.assertEqual(len(jumps), bool(shared))
+                self.assertTrue(set(jumps) <= set(shared))
         self.assertNotIn('../001/#report-1385', self.second)
         for number in [32, 408, 410, 853, 984]:
             for where in ('journey', 'report'):

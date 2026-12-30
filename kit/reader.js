@@ -246,78 +246,108 @@ if (yours) {
   choose();
 }
 
-const filters = get('filters');
-function clearFilters() {
-  for (const input of filters.querySelectorAll('select')) input.selectedIndex = 0;
-  get('find').value = '';
-}
-if (filters) {
-  const container = get('ledger');
-  const reporters = [...container.children].map(node => ({
-    node,
-    name: node.querySelector('.who').textContent.toLowerCase(),
-    lines: [...node.querySelectorAll('li')].map(line => ({line, items: [...line.querySelectorAll('span')]}))
-  }));
-  let order = 'matches';
-  function renderLedger() {
-    const term = get('find').value.trim().toLowerCase();
-    const number = /^#?\d+$/.test(term) ? term.replace(/^#/, '') : '';
-    const tag = get('when').value;
-    const route = get('route').value;
-    const sort = get('sort').value;
-    const visible = reporters.slice();
-    if (sort === 'name') visible.sort((a,b) => a.name.localeCompare(b.name, 'en'));
-    if (sort === 'open') visible.sort((a,b) => b.node.dataset.open - a.node.dataset.open);
-    let total = 0, accounts = 0;
-    for (const {node, name, lines} of visible) {
-      if (sort !== order) container.append(node);
-      let found = 0;
-      for (const {line, items} of lines) {
-        const d = line.dataset;
-        const keep = (!term || number || name.includes(term)) && (!tag || tag === d.tag) &&
-          (!route || route === `${d.from}-${d.to}`);
-        let count = 0;
-        for (const item of items) {
-          item.hidden = !!number && item.id !== `report-${number}`;
-          if (keep && !item.hidden) count++;
-        }
-        line.hidden = !count;
-        found += count;
-      }
-      node.hidden = !found;
-      if (found) {
-        total += found;
-        node.querySelector('.rank').textContent = ++accounts;
-        if (number) node.open = true;
-      }
-    }
-    order = sort;
-    const noun = accounts === 1 ? container.dataset.noun.slice(0, -1) : container.dataset.noun;
-    get('visible').textContent = `${total.toLocaleString('en')} ${total === 1 ? 'report' : 'reports'} across ${accounts} ${noun}. Bars show totals before filtering.`;
-
+// People. The card opens under the row of the chosen stack. After a search it opens on top.
+let meet = person => { person.open = true; };
+const stacks = get('stacks');
+if (stacks) {
+  const board = get('board');
+  const card = get('card');
+  const all = [...stacks.children].map(node => ({node, person: get(node.hash.slice(1)), d: node.dataset,
+    name: node.querySelector('span').textContent.toLowerCase()}));
+  const spot = document.createComment('');
+  let chosen = null, onTop = false;
+  function place() {
+    if (!chosen) return;
+    card.remove();
+    const nodes = [...stacks.children];
+    const line = chosen.node.getBoundingClientRect().bottom + 2;
+    const next = onTop ? nodes[0] : nodes.slice(nodes.indexOf(chosen.node)).find(n => n.getBoundingClientRect().bottom > line);
+    stacks.insertBefore(card, next || null);
   }
-  filters.addEventListener('input', renderLedger);
-  filters.addEventListener('change', renderLedger);
-  get('clear').addEventListener('click', () => {
-    clearFilters();
-    reporters.forEach(({node}) => { node.open = false; });
-    renderLedger();
-    get('find').focus();
+  function closeCard() {
+    if (!chosen) return;
+    chosen.node.classList.remove('on');
+    chosen.person.open = false;
+    spot.replaceWith(chosen.person);
+    card.remove();
+    chosen = null;
+  }
+  function openCard(entry, top = false) {
+    closeCard();
+    chosen = entry;
+    onTop = top;
+    entry.node.classList.add('on');
+    entry.person.replaceWith(spot);
+    entry.person.open = true;
+    card.append(entry.person);
+    card.hidden = false;
+    place();
+  }
+  function narrow() {
+    const term = get('find').value.trim().toLowerCase().replace(/^#(?=\d+$)/, '');
+    const which = get('which').value;
+    const report = /^\d+$/.test(term) && get(`report-${term}`);
+    const kind = d => +d.open === 0 ? 'done' : d.open === d.filed ? 'none' : 'some';
+    const hits = all.filter(({name, person, d}) =>
+      (!term || (report ? person.contains(report) : name.includes(term))) &&
+      (!which || (which === 'new' ? +d.new > 0 : kind(d) === which)));
+    for (const entry of all) entry.node.classList.toggle('dim', !hits.includes(entry));
+    const exact = term && (hits.find(e => e.name === term) || (hits.length === 1 && hits[0]));
+    if (exact) { if (chosen !== exact || !onTop) openCard(exact, true); } else if (onTop) closeCard();
+    get('visible').textContent = !term && !which ? '' : !hits.length ? 'No report under that name yet.' : `${hits.length} of ${all.length} people.`;
+  }
+  get('find').addEventListener('input', narrow);
+  get('which').addEventListener('input', narrow);
+  get('sort').addEventListener('input', () => {
+    const key = get('sort').value;
+    const sorted = all.slice().sort((a, b) => key === 'name' ? a.name.localeCompare(b.name, 'en')
+      : key === 'first' ? a.d.first.localeCompare(b.d.first) : b.d[key] - a.d[key]);
+    card.remove();
+    stacks.append(...sorted.map(entry => entry.node));
+    place();
   });
-  filters.hidden = false;
-  for (const jump of document.querySelectorAll('.filter-link')) jump.hidden = false;
-  renderLedger();
+  stacks.addEventListener('click', event => {
+    const node = event.target.closest('.stack');
+    if (!node || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (chosen && chosen.node === node) { closeCard(); return; }
+    openCard(all.find(entry => entry.node === node));
+    history.replaceState(null, '', node.hash);
+    const top = card.getBoundingClientRect().top;
+    if (top > innerHeight * .5) window.scrollBy({top: top - innerHeight * .35});
+    card.focus({preventScroll: true});
+  });
+  const leave = () => { const node = chosen.node; closeCard(); node.focus(); };
+  get('shut').addEventListener('click', leave);
+  card.addEventListener('keydown', event => { if (event.key === 'Escape') leave(); });
+  const lights = [...board.querySelectorAll('[data-light]')];
+  for (const light of lights) light.addEventListener('click', () => {
+    const on = light.getAttribute('aria-pressed') !== 'true';
+    for (const other of lights) other.setAttribute('aria-pressed', on && other === light);
+    stacks.classList.toggle('lit', on);
+    for (const path of stacks.querySelectorAll('.stack path')) path.classList.toggle('lit', on && path.dataset.tag === light.dataset.light);
+  });
+  for (const button of board.querySelectorAll('[data-show]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      get('who').value = button.dataset.show;
+      get('who').dispatchEvent(new Event('input'));
+      get('reports').scrollIntoView();
+    });
+  }
+  let width = innerWidth;
+  window.addEventListener('resize', () => { if (width !== innerWidth) { width = innerWidth; place(); } });
+  meet = person => { const entry = all.find(e => e.person === person); if (chosen !== entry) openCard(entry); };
+  get('ledger').hidden = true;
+  card.remove();
+  for (const id of ['seek', 'lights']) get(id).hidden = false;
 }
 
 function reveal() {
   const target = get(location.hash.slice(1));
   if (!target) return;
   const reporter = target.closest('.reporter');
-  if (reporter && filters) {
-    clearFilters();
-    filters.dispatchEvent(new Event('input'));
-    reporter.open = true;
-  }
+  if (reporter) meet(reporter);
   if (target.matches('details')) target.open = true;
   for (const tower of document.querySelectorAll('.quay a')) {
     tower.classList.toggle('selected', tower.hash === location.hash);
@@ -328,5 +358,5 @@ window.addEventListener('hashchange', reveal);
 window.addEventListener('load', reveal);
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
-  if (link && link.hash && link.href === location.href) reveal();
+  if (link && link.hash && link.href === location.href && !event.defaultPrevented) reveal();
 });
